@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import SimplePage from '../../components/SimplePage';
+import Caricature from '../../components/Caricature';
 import { Search, Brain, Zap, Target, Layers, Shield, Users, BarChart, Workflow, Compass, Wrench, Lightbulb, Star } from 'lucide-react';
 import { PRACTITIONERS_25 } from './practitioners25';
 import { MODEL_DETAILS } from './modelDetails';
@@ -529,6 +530,7 @@ const MentalModels: React.FC = () => {
   return (
     <SimplePage
       title="Mental Models for Engineering Leaders"
+      illustration="naval-idea"
       subtitle="A library of frameworks for thinking, deciding and solving problems, organised by the situation you are in."
     >
       {/* The Practitioner's 25: pinned shortlist */}
@@ -700,6 +702,7 @@ const MentalModels: React.FC = () => {
 
         {filteredModels.length === 0 && (
           <div className="text-center py-20">
+            <Caricature name="naval-confused" className="w-40 mx-auto mb-4" />
             <p className="text-slate-500">No mental models match. Try another word, or choose All.</p>
           </div>
         )}

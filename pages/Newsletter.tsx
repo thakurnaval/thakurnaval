@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, ArrowRight, Clock, BookOpen, Wrench, Sparkles, Calendar } from 'lucide-react';
+import Caricature from '../components/Caricature';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import NewsletterSignup from '../components/NewsletterSignup';
@@ -99,7 +100,8 @@ const Newsletter: React.FC = () => {
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-primary to-secondary/20 opacity-80"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl flex items-center justify-between gap-10">
+          <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
             <Mail size={14} /> Bi-weekly · Free
           </div>
@@ -120,6 +122,8 @@ const Newsletter: React.FC = () => {
               </div>
             ))}
           </div>
+          </div>
+          <Caricature name="naval-relaxed" className="hidden lg:block w-60 shrink-0 self-end -mb-24" />
         </div>
       </div>
 

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Filter, HelpCircle, Timer, Archive, Layers, Star } from 'lucide-react';
 import SimplePage from '../../components/SimplePage';
+import Caricature from '../../components/Caricature';
 import { BIAS_PROBLEMS, BIAS_GROUPS, type BiasProblemId } from './biasData';
 import { BIAS_ENTRIES, BIAS_COUNT, MODELS_PATH, biasBySlug, isBias, libraryHref, resolveAnchor, type BiasEntry } from './library';
 import { MODEL_DETAILS } from './modelDetails';
@@ -179,6 +180,7 @@ const CognitiveBiases: React.FC = () => {
   return (
     <SimplePage
       title="Cognitive Biases for Engineering Leaders"
+      illustration="naval-confused"
       subtitle="The predictable ways good engineers and leaders misjudge, organised by the problem our minds are trying to solve, with what each looks like in a team and what to do about it."
     >
       {/* Intro: how biases relate to mental models */}
@@ -281,6 +283,7 @@ const CognitiveBiases: React.FC = () => {
 
         {filtered.length === 0 && (
           <div className="text-center py-20">
+            <Caricature name="naval-sad" className="w-40 mx-auto mb-4" />
             <p className="text-slate-500">No biases match. Try another word, or choose All.</p>
           </div>
         )}

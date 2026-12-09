@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Caricature from '../components/Caricature';
 import {
   GraduationCap, FileText, MessageSquare, Users, Calendar, ArrowRight,
   CheckCircle2, Globe, Award, Heart
@@ -87,14 +88,17 @@ const Community: React.FC = () => {
 
       {/* Hero */}
       <div className="bg-primary text-white py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-bold uppercase tracking-wider mb-4">
-            Giving Back
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-10">
+          <div>
+            <div className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+              Giving Back
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Community & Free Mentoring</h1>
+            <p className="text-xl text-slate-100 max-w-2xl leading-relaxed">
+              Most of what Naval knows came from generous people who shared their time. This is how he pays that forward.
+            </p>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Community & Free Mentoring</h1>
-          <p className="text-xl text-slate-100 max-w-2xl leading-relaxed">
-            Most of what Naval knows came from generous people who shared their time. This is how he pays that forward.
-          </p>
+          <Caricature name="naval-whiteboard" className="hidden lg:block w-64 shrink-0 self-end -mb-20" />
         </div>
       </div>
 

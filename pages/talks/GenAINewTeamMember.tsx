@@ -1,6 +1,7 @@
 import React from 'react';
 import { Brain, Cpu, Zap, Shield, MessageSquare, Terminal, BarChart, Search } from 'lucide-react';
 import SimplePage from '../../components/SimplePage';
+import Caricature from '../../components/Caricature';
 
 const GenAINewTeamMember: React.FC = () => {
   return (
@@ -25,6 +26,11 @@ const GenAINewTeamMember: React.FC = () => {
             <p className="text-sm text-slate-600 dark:text-slate-400">Using LLMs to summarize incidents and suggest root causes in seconds.</p>
           </div>
         </div>
+
+        <figure className="not-prose my-12">
+          <Caricature name="cartoon-teamwork" className="w-full max-w-xl mx-auto shadow-lg" />
+          <figcaption className="text-center text-sm text-slate-500 dark:text-slate-400 mt-3">GenAI works best as a teammate: it reads the telemetry, you make the call.</figcaption>
+        </figure>
 
         <h2 className="text-3xl font-bold mt-12 mb-6">The Shift from Automation to Augmentation</h2>
         <p>
