@@ -1,6 +1,7 @@
 /**
  * Toolkits: mental models combined into a method for a recurring situation.
- * Model references are [anchor, display name]; anchors must exist on /explore/mental-models.
+ * Model references are [anchor, display name]; anchors must exist on /explore/mental-models
+ * or /explore/cognitive-biases (links are resolved with libraryHref).
  */
 export interface ToolkitStep {
   title: string;
@@ -387,7 +388,7 @@ export const TOOLKITS: Toolkit[] = [
         title: 'Measure the baseline before you build',
         what: 'For each chosen use case, measure how the work performs today: time taken, error rate, cost and satisfaction. Without a baseline, a pilot cannot prove value.',
         prompts: ['How long does this task take today, and how often does it happen?', 'What does success look like in numbers, and by when?', 'What would make us stop the pilot?'],
-        models: [['minimum-viable-product', 'Minimum Viable Product (MVP)'], ['falsification-confirmation-bias', 'Falsification / Confirmation Bias']],
+        models: [['minimum-viable-product', 'Minimum Viable Product (MVP)'], ['falsification', 'Falsification']],
       },
       {
         title: 'Pilot small, then scale or stop',

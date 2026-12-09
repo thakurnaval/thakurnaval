@@ -1,7 +1,9 @@
 import type { TopicContent } from '../../components/TopicArticle';
+import { libraryLink } from '../explore/library';
 
 const parent = { label: 'AI in SDLC', to: '/ai-sdlc' };
-const mm = (anchor: string, label: string) => ({ label: `Mental model: ${label}`, to: `/explore/mental-models#${anchor}` });
+/** Link to a mental model or cognitive bias card; the label prefix and page follow the anchor. */
+const mm = libraryLink;
 const guide = { label: 'AI-Native SDLC Field Guide (free PDF)', to: '/ai-sdlc/field-guide' };
 const assess = { label: 'GenAI Readiness Assessment', to: '/genai/assessment' };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, TrendingUp, BrainCircuit, CheckCircle2, Terminal, Users, Lightbulb, Layers, GraduationCap, FileText, MessageSquare, Cpu, Brain, Star } from 'lucide-react';
+import { ArrowRight, ShieldCheck, TrendingUp, BrainCircuit, CheckCircle2, Terminal, Users, Lightbulb, Layers, GraduationCap, FileText, MessageSquare, Cpu, Brain, Star, Shield, Filter, HelpCircle, Timer, Archive } from 'lucide-react';
 import Section from '../components/Section';
 import NewsletterSignup from '../components/NewsletterSignup';
 import Testimonials from '../components/Testimonials';
@@ -10,6 +10,8 @@ import { SocialIcons } from '../components/SocialLinks';
 import { PRACTITIONERS_25 } from './explore/practitioners25';
 import { MODEL_COUNT, modelBySlug } from './explore/MentalModels';
 import { TOOLKITS } from './explore/toolkitData';
+import { BIAS_PROBLEMS, type BiasProblemId } from './explore/biasData';
+import { BIAS_COUNT, BIAS_ENTRIES, BIASES_PATH, biasBySlug } from './explore/library';
 
 /** Mental models featured on the home page: a spread from the Practitioner's 25, with Naval's "How I use it" note. */
 const FEATURED_MODEL_SLUGS = ['inversion', 'second-order-thinking', 'theory-of-constraints', 'conways-law', 'goodharts-law', 'pre-mortem'];
@@ -20,6 +22,24 @@ const FEATURED_MODELS = FEATURED_MODEL_SLUGS.map(slug => {
   return { slug, name: model.name, howIUse: pick.howIUse, rank: PRACTITIONERS_25.indexOf(pick) + 1 };
 });
 import ProjectCard from '../components/ProjectCard';
+
+/** Cognitive biases featured on the home page: three well-known examples for each of the four problems. */
+const FEATURED_BIAS_SLUGS: Record<Exclude<BiasProblemId, 'biases-combine'>, string[]> = {
+  'too-much-information': ['anchoring', 'confirmation-bias', 'framing-effect'],
+  'not-enough-meaning': ['planning-fallacy', 'automation-bias', 'curse-of-knowledge'],
+  'need-to-act-fast': ['sunk-cost-fallacy', 'overconfidence-effect', 'law-of-triviality'],
+  'what-to-remember': ['peak-end-rule', 'serial-position-effect', 'misinformation-effect'],
+};
+const PROBLEM_ICONS = { 'too-much-information': Filter, 'not-enough-meaning': HelpCircle, 'need-to-act-fast': Timer, 'what-to-remember': Archive };
+const FEATURED_BIAS_PROBLEMS = BIAS_PROBLEMS.filter(p => p.id !== 'biases-combine').map(p => {
+  const id = p.id as keyof typeof FEATURED_BIAS_SLUGS;
+  const examples = FEATURED_BIAS_SLUGS[id].map(slug => {
+    const b = biasBySlug(slug);
+    if (!b || b.problem !== id) throw new Error(`Home: featured bias "${slug}" not found under "${id}"`);
+    return b;
+  });
+  return { ...p, id, Icon: PROBLEM_ICONS[id], examples, count: BIAS_ENTRIES.filter(b => b.problem === id).length };
+});
 
 const Home: React.FC = () => {
   // Fallback covers for articles without their own image (all checked to load).
@@ -361,8 +381,54 @@ const Home: React.FC = () => {
         </div>
       </Section>
 
-      {/* Career Guidance Section */}
+      {/* Featured Cognitive Biases */}
       <Section bg="white">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-12">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-primary dark:text-secondary text-xs font-bold uppercase tracking-wider mb-4">
+              <Shield size={14} /> Cognitive Biases
+            </div>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Thinking Traps to Watch For</h2>
+            <p className="text-slate-600 dark:text-slate-400">
+              Mental models are the tools; biases are the traps they help you avoid. A library of {BIAS_COUNT} cognitive biases, grouped by the four problems our minds are trying to solve, each with what it looks like in an engineering team and what to do about it.
+            </p>
+          </div>
+          <Link to={BIASES_PATH} className="hidden md:flex items-center font-medium text-primary dark:text-secondary hover:text-primary/80 dark:hover:text-secondary-hover flex-shrink-0">
+            Browse all {BIAS_COUNT} biases <ArrowRight size={16} className="ml-1" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {FEATURED_BIAS_PROBLEMS.map(p => (
+            <div key={p.id} className="bg-slate-50 dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col h-full">
+              <div className="w-10 h-10 rounded-lg bg-secondary/10 text-primary dark:text-secondary flex items-center justify-center mb-4">
+                <p.Icon size={20} />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                <Link to={`${BIASES_PATH}#${p.id}`} className="hover:text-primary dark:hover:text-secondary hover:underline">{p.title}</Link>
+              </h3>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 flex-grow">{p.blurb}</p>
+              <ul className="space-y-1 text-sm mb-4">
+                {p.examples.map(b => (
+                  <li key={b.slug}>
+                    <Link to={`${BIASES_PATH}#${b.slug}`} className="font-medium text-primary dark:text-secondary hover:underline">{b.name}</Link>
+                  </li>
+                ))}
+              </ul>
+              <Link to={`${BIASES_PATH}#${p.id}`} className="flex items-center text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-secondary mt-auto">
+                All {p.count} <ArrowRight size={14} className="ml-1" />
+              </Link>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <Link to={BIASES_PATH} className="inline-flex items-center justify-center px-6 py-3 rounded-md font-bold text-white bg-primary hover:bg-primary/90 transition-colors">
+            Explore the biases <ArrowRight size={16} className="ml-2" />
+          </Link>
+        </div>
+      </Section>
+
+      {/* Career Guidance Section */}
+      <Section bg="gray">
         <div className="text-center max-w-3xl mx-auto mb-12">
            <div className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-primary dark:text-secondary text-xs font-bold uppercase tracking-wider mb-4">
              Giving Back

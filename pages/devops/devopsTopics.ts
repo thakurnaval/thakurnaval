@@ -1,7 +1,9 @@
 import type { TopicContent } from '../../components/TopicArticle';
+import { libraryLink } from '../explore/library';
 
 const parent = { label: 'DevOps', to: '/devops' };
-const mm = (anchor: string, label: string) => ({ label: `Mental model: ${label}`, to: `/explore/mental-models#${anchor}` });
+/** Link to a mental model or cognitive bias card; the label prefix and page follow the anchor. */
+const mm = libraryLink;
 
 export const DEVOPS_TOPICS: Record<string, TopicContent> = {
   sre: {

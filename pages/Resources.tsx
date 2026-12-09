@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ClipboardCheck, FileText, Boxes, Library } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { MODEL_COUNT } from './explore/MentalModels';
+import { BIAS_COUNT } from './explore/library';
 
 interface Resource { title: string; to: string; format: string; desc: string }
 
@@ -48,7 +50,8 @@ const GROUPS: { title: string; intro: string; icon: React.ElementType; items: Re
     intro: 'Browse any time, no sign-up.',
     icon: Library,
     items: [
-      { title: 'Mental Models', to: '/explore/mental-models', format: 'Library', desc: '214 thinking tools organised by the situation you are in, each with when to use it, how to apply it and what to watch out for.' },
+      { title: 'Mental Models', to: '/explore/mental-models', format: 'Library', desc: `${MODEL_COUNT} thinking tools organised by the situation you are in, each with when to use it, how to apply it and what to watch out for.` },
+      { title: 'Cognitive Biases', to: '/explore/cognitive-biases', format: 'Library', desc: `${BIAS_COUNT} predictable thinking traps, grouped by the problem our minds are solving, each with what it looks like in a team and what to do about it.` },
       { title: 'Toolkits', to: '/explore/toolkits', format: '7 toolkits', desc: 'Step-by-step methods with templates: incident review, architecture decisions, platform strategy, better meetings, FinOps cost review, AI use-case selection and team health checks.' },
       { title: 'Book Summaries', to: '/explore/books', format: 'Library', desc: 'Key ideas from the books that shaped how I lead and build.' },
       { title: 'The CognitiveOps Brief', to: '/newsletter', format: 'Newsletter', desc: 'One practical lesson every two weeks.' },
@@ -60,7 +63,7 @@ const Resources: React.FC = () => (
   <>
     <SEO
       title="Free Resources — Guides, Templates & Assessments | Naval Thakur"
-      description="Free playbooks, PDF guides, Terraform and Bicep templates, maturity assessments and a mental-models library for engineering leaders working on DevOps, SecOps, FinOps and GenAI."
+      description="Free playbooks, PDF guides, Terraform and Bicep templates, maturity assessments, and libraries of mental models and cognitive biases for engineering leaders working on DevOps, SecOps, FinOps and GenAI."
     />
     <div className="bg-primary text-white py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">

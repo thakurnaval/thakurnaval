@@ -3,8 +3,9 @@ import SimplePage from '../../components/SimplePage';
 import { Search, Brain, Zap, Target, Layers, Shield, Users, BarChart, Workflow, Compass, Wrench, Lightbulb, Star } from 'lucide-react';
 import { PRACTITIONERS_25 } from './practitioners25';
 import { MODEL_DETAILS } from './modelDetails';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { TOOLKITS } from './toolkitData';
+import { slugOf, biasBySlug, isBias, libraryHref, resolveAnchor, BIAS_COUNT, BIAS_ENTRIES, BIASES_PATH } from './library';
 
 interface MentalModel {
   name: string;
@@ -24,7 +25,7 @@ const MENTAL_MODELS: MentalModel[] = [
   // Logic & Decision Making
   { name: "Occam’s Razor (Principle of Parsimony)", category: "Logic", description: "The simplest explanation is usually the correct one. Avoid unnecessary complexity.", example: "If a system fails after a small config change, the change is likely the cause, not a sudden hardware failure." },
   { name: "Hanlon's Razor", category: "Logic", description: "Never attribute to malice that which is adequately explained by stupidity or neglect.", example: "A colleague missing a deadline is likely overwhelmed, not trying to sabotage your project." },
-  { name: "Falsification / Confirmation Bias", category: "Logic", description: "The tendency to search for information that confirms our beliefs. Falsification is the act of trying to prove your own hypothesis wrong.", example: "Instead of looking for reasons why your architecture is good, try to find the scenarios where it breaks." },
+  { name: "Falsification", category: "Logic", description: "Karl Popper's test of a good theory: it must be possible to prove it wrong. Instead of collecting evidence that supports your idea, look for the evidence that would disprove it. The antidote to confirmation bias.", example: "Instead of looking for reasons why your architecture is good, try to find the scenarios where it breaks." },
   { name: "Circle of Competence", category: "Decision Making", description: "Knowing the limits of your knowledge and staying within them to avoid costly mistakes.", example: "A backend engineer should be cautious when making critical UI/UX decisions without consulting experts." },
   { name: "Expected Value", category: "Decision Making", description: "Calculating the average outcome of a decision by weighing all possible outcomes by their probability.", example: "Deciding whether to invest in a new tool based on the probability of it saving X hours vs the cost of implementation." },
   
@@ -43,9 +44,6 @@ const MENTAL_MODELS: MentalModel[] = [
 
   // Psychology
   { name: "Incentives", category: "Psychology", description: "Understanding that people respond to rewards and punishments. 'Show me the incentive and I will show you the outcome.'", example: "If developers are measured solely on story points, they may prioritize quantity over quality." },
-  { name: "Social Proof", category: "Psychology", description: "The tendency to follow the actions of others in an attempt to reflect correct behavior.", example: "Adopting a technology just because 'everyone else is using it' (Hype Driven Development)." },
-  { name: "Availability Bias", category: "Psychology", description: "Overestimating the importance of information that is most available or recent in our minds.", example: "Thinking a specific type of bug is common just because it happened yesterday." },
-  { name: "Sunk Cost Fallacy", category: "Psychology", description: "Continuing an endeavor as a result of previously invested resources (time, money), even if it's no longer the best option.", example: "Refusing to switch to a better framework because you've already spent 6 months on the current one." },
 
   // Business & Strategy
   { name: "Opportunity Costs", category: "Strategy", description: "The value of the next best alternative foregone as a result of making a decision.", example: "Spending 2 weeks on a minor UI tweak means you can't spend those 2 weeks on a critical security patch." },
@@ -91,8 +89,6 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Black Swan", category: "Strategy", description: "An unpredictable event that is beyond what is normally expected of a situation and has potentially severe consequences.", example: "The 2008 financial crisis or the COVID-19 pandemic." },
   { name: "Margin of Safety in Investing", category: "Strategy", description: "The difference between the intrinsic value of an asset and the price you pay. Buying well below your estimate of value leaves room for your estimate to be wrong.", example: "Approving a platform investment only if the conservative-case savings still cover its cost, so the business case survives optimistic assumptions turning out wrong." },
   
-  // Cognitive & Communication
-  
   // Leadership & Management (Dalio / Munger)
   { name: "Radical Transparency", category: "Leadership", description: "The practice of being completely open and honest about everything within an organization.", example: "Recording all meetings and making them available to everyone in the company (Ray Dalio's approach)." },
   { name: "Idea Meritocracy", category: "Leadership", description: "A system where the best ideas win, regardless of who they come from.", example: "A junior developer's architectural suggestion being chosen over a senior's because it's objectively better." },
@@ -132,16 +128,9 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Simpson’s Paradox", category: "Math", description: "A phenomenon in which a trend appears in several groups of data but disappears or reverses when these groups are combined.", example: "A feature appearing to improve conversion in every individual country but showing a decrease when looking at global data due to varying sample sizes." },
 
   // Decision Making (Extended)
-  { name: "Loss Aversion", category: "Decision Making", description: "The tendency to prefer avoiding losses to acquiring equivalent gains.", example: "Being more afraid of losing 10% of users due to a bug than excited about gaining 10% from a new feature." },
   { name: "Prioritize by Value of Information", category: "Decision Making", description: "Deciding whether to gather more data based on how much that data would actually change your decision.", example: "Running a 1-day spike to see if a technology is viable before committing to a 3-month project." },
   { name: "Simplify!", category: "Decision Making", description: "The act of reducing a problem or system to its most essential parts.", example: "Removing unused features to reduce the cognitive load and maintenance surface of a product." },
 
-  // Psychology (Extended)
-  { name: "Denial", category: "Psychology", description: "Refusing to acknowledge a painful or inconvenient reality.", example: "Ignoring the fact that a project is 3 months behind schedule and hoping 'it will just work out'." },
-  { name: "Representativeness Heuristic", category: "Psychology", description: "Estimating the likelihood of an event by comparing it to an existing prototype in our minds.", example: "Hiring a candidate because they 'look and act like a great engineer' rather than based on their actual skills." },
-  { name: "Narrative Instinct", category: "Psychology", description: "The human tendency to turn random events into a cohesive story.", example: "Creating a post-hoc explanation for why a marketing campaign failed, even if it was just bad luck." },
-  { name: "Hindsight Bias", category: "Psychology", description: "The tendency to see past events as being predictable at the time they happened.", example: "Saying 'I knew that server would crash' after it happens, even if you didn't raise any concerns beforehand." },
-  { name: "Survivorship Bias", category: "Psychology", description: "Focusing on the people or things that made it past some selection process and overlooking those that did not.", example: "Studying only successful startups to learn 'how to succeed' while ignoring the thousands that failed doing the exact same things." },
 
   // Productivity & Management
   { name: "Eisenhower Matrix", category: "Management", description: "A tool for prioritizing tasks by urgency and importance.", example: "Focusing on 'Important but Not Urgent' tasks (like refactoring) to prevent them from becoming 'Important and Urgent' (like outages)." },
@@ -152,7 +141,6 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Reversible vs Irreversible Decisions", category: "Management", description: "One-way doors (irreversible) vs two-way doors (reversible).", example: "Choosing a cloud provider is a one-way door; choosing a library for a small utility is a two-way door." },
 
   // Advanced Frameworks & Tendencies
-  { name: "Lollapalooza Tendency", category: "Psychology", description: "The confluence of multiple mental biases acting in the same direction, leading to extreme outcomes.", example: "A high-pressure sales environment combining social proof, authority influence, and scarcity to drive impulsive purchases." },
   { name: "Game Theory", category: "Strategy", description: "The study of mathematical models of strategic interaction among rational decision-makers.", example: "Analyzing how two competing companies might set prices or release features based on each other's likely actions." },
   { name: "Zero-sum vs Non-zero-sum", category: "Strategy", description: "Zero-sum: one person's gain is another's loss. Non-zero-sum: both can win (win-win) or both can lose.", example: "A salary negotiation is often seen as zero-sum, but a collaborative project is non-zero-sum." },
   { name: "Unintended Consequences", category: "Systems", description: "Outcomes of a purposeful action that are not intended or foreseen.", example: "Implementing a strict bug-count quota that leads developers to hide bugs or stop reporting them." },
@@ -183,10 +171,6 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Information Asymmetry", category: "Economics", description: "When one party in a transaction has more or better information than the other.", example: "A developer knowing a codebase is a mess while the manager thinks it's high quality." },
   { name: "Externalities", category: "Economics", description: "A consequence of an industrial or commercial activity which affects other parties without this being reflected in market prices.", example: "A team shipping a feature quickly but leaving technical debt for another team to maintain." },
 
-  // Psychology & Behavior (Extended)
-  { name: "Authority Bias", category: "Psychology", description: "The tendency to attribute greater accuracy to the opinion of an authority figure.", example: "Agreeing with a CTO's technical choice even if you know it's wrong because of their title." },
-  { name: "Commitment & Consistency Bias", category: "Psychology", description: "The tendency to be consistent with what we have previously said or done.", example: "Refusing to admit a project is failing because you publicly championed it." },
-  { name: "Envy & Jealousy", category: "Psychology", description: "The tendency to want what others have or to feel resentful of their success.", example: "A team being reluctant to adopt a tool built by another team due to 'Not Invented Here' syndrome." },
 
   // Management & Leadership (Extended)
   { name: "Directly Responsible Individual (DRI)", category: "Management", description: "A single person who is ultimately responsible for the success or failure of a project or task.", example: "Apple's management style where every task has one owner." },
@@ -216,7 +200,6 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Strategy vs Tactics", category: "Strategy", description: "Strategy is the long-term plan; tactics are the specific actions taken to achieve that plan.", example: "Strategy: Move to the cloud. Tactics: Migrate the user database to RDS this week." },
   { name: "Deliberate Practice", category: "Psychology", description: "Purposeful and systematic practice aimed at improving performance.", example: "A developer spending time specifically on learning a new language or framework through focused projects." },
   { name: "Imposter Syndrome", category: "Psychology", description: "The persistent inability to believe that one's success is deserved or has been legitimately achieved.", example: "A senior engineer feeling like they don't belong in their role despite a track record of success." },
-  { name: "Dunning-Kruger Effect", category: "Psychology", description: "A cognitive bias where people with low ability at a task overestimate their ability.", example: "A junior developer thinking they can rewrite the entire core engine in a weekend." },
   { name: "Makers vs Manager’s Schedule", category: "Management", description: "Makers need long blocks of uninterrupted time; managers work in 30-60 minute intervals.", example: "Ensuring developers have 'no-meeting days' to allow for deep work." },
   { name: "Murphy’s Law", category: "Engineering", description: "Anything that can go wrong will go wrong.", example: "Designing systems with the assumption that every component will eventually fail." },
   { name: "Parkinson’s Law", category: "Management", description: "Work expands so as to fill the time available for its completion.", example: "Setting tight but realistic deadlines to prevent a project from dragging on indefinitely." },
@@ -237,7 +220,6 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Boiling Frog Symbol", category: "Systems", description: "The idea that a gradual change can go unnoticed until it's too late.", example: "Technical debt slowly accumulating until the system becomes impossible to maintain." },
 
   // Final Specific Models
-  { name: "Default Status", category: "Decision Making", description: "The tendency to stick with the pre-set option because it's the path of least resistance.", example: "Users rarely changing the default settings of an application, making those defaults incredibly powerful." },
   { name: "Making Mistakes", category: "Core Thinking", description: "Recognizing that mistakes are an essential part of the learning and evolution process.", example: "A team that celebrates 'smart failures' as opportunities to learn and improve their systems." },
   { name: "Scenario Analysis", category: "Strategy", description: "A process of analyzing possible future events by considering alternative possible outcomes.", example: "Planning for three different scenarios: high growth, steady state, and market downturn." },
   { name: "Sensitivity Analysis", category: "Math", description: "The study of how the uncertainty in the output of a mathematical model or system can be apportioned to different sources of uncertainty in its inputs.", example: "Determining which variable (e.g., server cost vs. user growth) has the biggest impact on a project's budget." },
@@ -306,6 +288,55 @@ const MENTAL_MODELS: MentalModel[] = [
   { name: "Wardley Mapping", category: "Strategy", description: "Simon Wardley's strategy maps: plot the components of a value chain by visibility to the user (vertical) and by evolution from Genesis through Custom-built and Product to Commodity (horizontal). Everything moves right over time, which shows what to build, buy, rent or outsource.", example: "Mapping a platform shows compute and databases are commodities (use the cloud), while a domain-specific risk engine is still custom and is where engineering effort should go." },
   { name: "Conway's Law", category: "Systems", description: "Organisations design systems that mirror their own communication structures (Melvin Conway, 1967). The Inverse Conway Manoeuvre deliberately shapes teams to get the architecture you want.", example: "Three teams that rarely talk produce three loosely integrated services with a messy shared database; organising teams around business domains leads to cleaner, domain-aligned services." },
   { name: "Goodhart's Law", category: "Economics", description: "When a measure becomes a target, it ceases to be a good measure. People optimise the number instead of the outcome it was meant to reflect.", example: "Targeting 90% code coverage produces tests that execute lines without checking behaviour; tracking change failure rate alongside coverage keeps the measure honest." },
+  // Learning how to learn
+  { name: "Chunking", category: "Learning", description: "Grouping pieces of information into larger, meaningful units so working memory can hold more. Experts see patterns where novices see a mass of detail.", example: "A senior engineer reads a stack trace as 'connection pool exhausted' while a new joiner sees forty lines of noise." },
+  { name: "Spaced Repetition (Forgetting Curve)", category: "Learning", description: "Ebbinghaus showed that we forget most new information within days unless we revisit it. Reviewing at growing intervals makes knowledge stick with far less effort than cramming.", example: "Revisiting incident-response training after a week, a month and a quarter, rather than once a year." },
+  { name: "Retrieval Practice (Testing Effect)", category: "Learning", description: "Actively recalling information strengthens memory far more than re-reading it. Testing is a way to learn, not just a way to measure.", example: "Game days and on-call drills where people work from memory first, instead of reading the runbook again." },
+  { name: "Cognitive Load (Working Memory Limits)", category: "Learning", description: "Working memory holds only a handful of items at once (Miller's 'seven, plus or minus two'; later research suggests nearer four). Overload it and learning, quality and judgement all drop.", example: "Team Topologies sizes each team's responsibilities to fit its cognitive load: give a team too many services and quality suffers everywhere." },
+  { name: "Elaborative Interrogation", category: "Learning", description: "Learning by asking 'why is this true?' and 'how does it connect to what I already know?'. Explaining the reasons behind a fact makes it easier to remember and apply.", example: "Instead of memorising that a cache reduces latency, asking why, and when it would make things worse." },
+  { name: "Metacognition", category: "Learning", description: "Thinking about your own thinking: knowing what you know, what you don't, and how you learn best.", example: "Noticing you understand Kubernetes networking well enough to follow a tutorial but not to debug it, and planning your learning accordingly." },
+  { name: "Landscape Learning", category: "Learning", description: "Surveying a whole field before going deep: its main ideas, open debates and how the parts connect, so new detail has somewhere to land.", example: "Spending a day mapping the AI tooling landscape (models, frameworks, evaluation, governance) before choosing one area to learn in depth." },
+  // Goals and prioritisation
+  { name: "BHAG (Big Hairy Audacious Goal)", category: "Management", description: "Collins and Porras's term for a bold, long-term goal that unites people's effort. It should be clear, compelling and a real stretch, but not a fantasy.", example: "'Any engineer can ship a change to production safely in under an hour' as a multi-year platform goal." },
+  { name: "North Star Metric", category: "Management", description: "The single metric that best captures the value customers get from your product, used to align teams. It is supported by input metrics that teams can move directly.", example: "A platform team's north star might be weekly successful deploys by product teams, with lead time and change failure rate as inputs." },
+  { name: "ICE Scoring (Impact, Confidence, Ease)", category: "Management", description: "A quick way to prioritise: score each idea from 1 to 10 for impact, confidence and ease, then rank by the combined score.", example: "Ranking twenty platform improvement ideas in an hour at quarterly planning." },
+  { name: "The One Thing", category: "Management", description: "Gary Keller's focusing question: what is the one thing I can do such that, by doing it, everything else becomes easier or unnecessary?", example: "Instead of ten reliability initiatives, a team picks automated rollback, which reduces the impact of every other failure." },
+  { name: "First Things First (Big Rocks)", category: "Management", description: "Stephen Covey's principle: schedule your priorities rather than prioritising your schedule. Put the big rocks in the jar first, or the small stuff fills it.", example: "Blocking time for architecture and coaching before the week fills up with meetings." },
+  { name: "Critical Path Method", category: "Management", description: "Finding the longest chain of dependent tasks in a project. It sets the earliest possible finish date, and any delay on it delays everything.", example: "In a data-centre exit, network cutover waits on firewall approvals; speeding up app testing won't help if approvals are on the critical path." },
+  { name: "Satisficing vs Maximising", category: "Decision Making", description: "Herbert Simon's distinction: maximisers search for the best option, satisficers choose the first one that meets their criteria. For most decisions, satisficing is the better use of time.", example: "Choosing a logging library that meets the requirements in a day, rather than spending a month comparing them all." },
+  { name: "Hurdle Rate", category: "Economics", description: "The minimum return an investment must offer to be worth doing, given its risk and the alternatives.", example: "A platform investment must save at least three times its cost within two years to beat spending the same on product features." },
+  { name: "Barbell Strategy", category: "Strategy", description: "Nassim Taleb's approach to uncertainty: put most resources into very safe bets and a small share into high-risk, high-upside ones, and avoid the fragile middle.", example: "Run most workloads on boring, proven infrastructure while a small share of effort goes on bold AI experiments." },
+  { name: "Luck Surface Area", category: "Strategy", description: "Jason Roberts' idea that luck grows with how much you do and how many people you tell about it. Opportunity is a catalyst you can cultivate.", example: "Writing about what your team learned and speaking at meetups brings hires, partners and offers you could never have planned." },
+  // Cause and effect
+  { name: "Proximate vs Root Cause", category: "Problem Solving", description: "The proximate cause is the immediate trigger of an event; root causes are the deeper conditions that made it possible. Fix only the proximate cause and it will happen again.", example: "The proximate cause was a bad config push; the root causes were no config validation and no staged rollout." },
+  { name: "Multiple Causation", category: "Systems", description: "In complex systems most outcomes have several contributing causes acting together, rather than a single root cause.", example: "An outage needed a bad deploy, a missing alert and an exhausted on-call engineer at the same time; removing any one would have prevented or shortened it." },
+  { name: "Top-down vs Bottom-up Causation", category: "Systems", description: "Behaviour can be driven from the parts upward (individual actions adding up) or from the whole downward (structures, rules and culture shaping what individuals do).", example: "Engineers skipping tests can look like individual carelessness (bottom-up) but be caused by a deadline culture (top-down)." },
+  { name: "Common Cause vs Special Cause Variation", category: "Math", description: "Deming's distinction: common-cause variation is the normal noise of a stable process; special-cause variation comes from a specific, unusual event. Treating one as the other makes things worse.", example: "Reacting to every small latency blip as an incident tampers with a stable system, while a real regression can hide in the noise." },
+  { name: "Tipping Point", category: "Systems", description: "The threshold at which a small change produces a large and often irreversible shift in a system.", example: "A database copes at 70% CPU and falls over at 85% as queues build up; an internal platform's adoption suddenly takes off once a few respected teams use it." },
+  { name: "Probabilistic Thinking", category: "Probability", description: "Thinking in likelihoods and ranges rather than certainties: estimating how probable outcomes are and updating as evidence arrives.", example: "Saying 'about a 70% chance we hit the date, and the vendor API is the main risk' instead of 'we'll make it'." },
+  { name: "Leverage Points", category: "Systems", description: "Donella Meadows' places to intervene in a system, from weakest (numbers such as budgets and targets) to strongest (the rules, the goals and the mindset the system grows from).", example: "Adding headcount to an overloaded team is a weak lever; changing the goal from features shipped to customer outcomes changes everything downstream." },
+  // Technology
+  { name: "Moore's Law", category: "Engineering", description: "Gordon Moore's observation that the number of transistors on a chip doubled about every two years. More broadly, the steady exponential fall in the cost of computing that makes yesterday's impossible ideas cheap.", example: "Running an AI model on every request was unaffordable a few years ago and is now routine as the cost of compute falls." },
+  // Behaviour change
+  { name: "Tiny Habits (Fogg Behaviour Model)", category: "Psychology", description: "BJ Fogg's model: a behaviour happens when motivation, ability and a prompt come together (B = MAP). Make the new habit tiny and anchor it to something you already do.", example: "'After I merge a pull request, I update the changelog' sticks far better than 'write better documentation'." },
+  { name: "The Procrastination Equation", category: "Psychology", description: "Piers Steel's model: motivation = (expectancy × value) ÷ (impulsiveness × delay). We put off tasks we doubt we can do, don't value, or whose reward is far away.", example: "Breaking a vague 'improve observability' goal into small, visible wins raises expectancy and shortens the delay to the reward." },
+  { name: "Manage Energy, Not Time", category: "Psychology", description: "Attention and energy rise and fall through the day in cycles of roughly 90 minutes. Matching work to energy (deep work at your peak, admin in the troughs) achieves more than adding hours.", example: "Protecting the first two hours of the day for design work and scheduling meetings in the afternoon." },
+  // Persuasion and networks
+  { name: "Cialdini's Principles of Influence", category: "Communication", description: "Robert Cialdini's principles of persuasion: reciprocity, commitment and consistency, social proof, authority, liking and scarcity (he later added unity). Use them to persuade ethically and to notice when they are being used on you.", example: "A vendor offers free training (reciprocity), a 'this quarter only' discount (scarcity) and a slide of famous customer logos (social proof)." },
+  { name: "Wisdom of Crowds", category: "Networks", description: "James Surowiecki's observation that the combined independent estimates of many people are often more accurate than any single expert, provided the group is diverse, the estimates are independent and they are aggregated well.", example: "Planning poker works because everyone estimates independently before the discussion starts." },
+  { name: "Small-World Networks", category: "Networks", description: "Most people are linked through a few intermediaries ('six degrees of separation') because networks combine tight clusters with a few long-range connections.", example: "The quickest route to an expert in another division is usually one well-connected colleague." },
+  { name: "Structural Holes (Brokerage and Closure)", category: "Networks", description: "Ronald Burt's idea that people who bridge otherwise disconnected groups (brokers) see more ideas and opportunities, while dense, closed groups build trust and coordinate well.", example: "An engineer who works with both the data science and platform teams spots integration problems before either team does." },
+  { name: "Network Centrality", category: "Networks", description: "How connected and influential someone is in a network: how many direct links they have, how close they are to everyone else, and how often they sit on the paths between others.", example: "The person everyone asks about the legacy billing system is a hub, and a single point of failure if they leave." },
+  { name: "Givers, Takers and Matchers", category: "Networks", description: "Adam Grant's research on reciprocity styles: givers help without keeping score, takers try to get more than they give, matchers trade evenly. Givers end up at both the top and the bottom; the successful ones protect their time.", example: "The engineer who reviews everyone's code becomes the most trusted person in the organisation, as long as they set boundaries." },
+  { name: "Vulnerability-Based Trust", category: "Leadership", description: "Patrick Lencioni's foundation of a working team: people trust each other when they can admit mistakes, weaknesses and uncertainty without fear. It is the base of psychological safety.", example: "A lead who opens an incident review with 'here's what I missed' makes it safe for everyone else to be honest." },
+  // Problem-solving
+  { name: "Problem Framing", category: "Problem Solving", description: "Defining the problem before solving it: what is happening, for whom, why it matters and what success looks like. The way you frame a problem decides which solutions you can see.", example: "'We need Kubernetes' reframed as 'teams wait two weeks for an environment' opens up cheaper options." },
+  { name: "Crowdsourcing", category: "Creative Thinking", description: "Drawing ideas, work or answers from a large group rather than a few experts.", example: "An internal hackathon or open idea board to surface the most painful toil across engineering." },
+  // Scientific method
+  { name: "Controlled Experiment (A/B Testing)", category: "Scientific", description: "Changing one variable while holding everything else constant, and comparing against a control group, to find out whether the change really causes a difference.", example: "Sending half of traffic through a new caching layer and comparing its latency with the other half." },
+  { name: "Randomisation and Blinding", category: "Scientific", description: "Assigning subjects to groups at random removes selection bias; hiding who is in which group (blinding) stops expectations from skewing the results.", example: "Randomly choosing which teams trial an AI coding assistant, and having reviewers rate code without knowing which team wrote it." },
+  { name: "Replication (Reproducibility)", category: "Scientific", description: "A result counts when others can repeat it and get the same answer. One impressive run is an anecdote.", example: "A benchmark showing a threefold speed-up is rerun by another engineer on a clean environment before anyone rewrites the service." },
+  { name: "Peer Review", category: "Scientific", description: "Having qualified peers scrutinise work before it is accepted, to catch errors and test the reasoning.", example: "Code review and design review are peer review; their value depends on reviewers feeling free to challenge." },
 ];
 
 /** Situations a reader arrives with; the primary way to browse the library. */
@@ -317,7 +348,7 @@ const SITUATIONS = [
   'Lead and influence people',
   'Think strategically',
   'Understand systems and risk',
-  'Understand people and bias',
+  'Understand people',
   'Think clearly',
   'Generate ideas',
   'Grow yourself',
@@ -329,7 +360,7 @@ const SITUATION_BY_CATEGORY: Record<string, Situation> = {
   'Agile & Lean': 'Improve flow and delivery',
   'Biology': 'Understand systems and risk',
   'Cognitive': 'Think clearly',
-  'Communication': 'Lead and influence people',
+  'Communication': 'Understand people',
   'Core Thinking': 'Think clearly',
   'Creative Thinking': 'Generate ideas',
   'Decision Making': 'Make a decision',
@@ -343,7 +374,9 @@ const SITUATION_BY_CATEGORY: Record<string, Situation> = {
   'Physics': 'Think strategically',
   'Probability': 'Make a decision',
   'Problem Solving': 'Diagnose a problem',
-  'Psychology': 'Understand people and bias',
+  'Psychology': 'Understand people',
+  'Learning': 'Grow yourself',
+  'Networks': 'Understand people',
   'Purpose': 'Grow yourself',
   'Scientific': 'Think clearly',
   'Strategy': 'Think strategically',
@@ -367,7 +400,6 @@ const SITUATION_OVERRIDES: [string, Situation][] = [
   ['Pareto Principle', 'Plan and prioritise'],
   ['Technical Debt', 'Plan and prioritise'],
   ['Reversible vs Irreversible', 'Make a decision'],
-  ['Sunk Cost', 'Make a decision'],
   ['Scenario Analysis', 'Make a decision'],
   ['Peter Principle', 'Lead and influence people'],
   ['Directly Responsible Individual', 'Lead and influence people'],
@@ -390,18 +422,23 @@ const SITUATION_OVERRIDES: [string, Situation][] = [
   ['Pre-mortem', 'Understand systems and risk'],
   ['FMEA', 'Understand systems and risk'],
   ['Swiss Cheese', 'Understand systems and risk'],
+  ['Tiny Habits', 'Grow yourself'],
+  ['The Procrastination Equation', 'Grow yourself'],
+  ['Manage Energy', 'Grow yourself'],
+  ['Luck Surface Area', 'Grow yourself'],
+  ['Hurdle Rate', 'Make a decision'],
+  ['Multiple Causation', 'Diagnose a problem'],
+  ['Common Cause vs Special Cause', 'Diagnose a problem'],
+  ['Critical Path', 'Improve flow and delivery'],
+  ['Peer Review', 'Improve flow and delivery'],
+  ["Moore's Law", 'Think strategically'],
+  ['Vulnerability-Based Trust', 'Lead and influence people'],
 ];
 
 const situationOf = (m: MentalModel): Situation =>
-  SITUATION_OVERRIDES.find(([prefix, s]) => m.name.startsWith(prefix) && !(prefix === 'Sunk Cost' && m.category === 'Psychology'))?.[1]
+  SITUATION_OVERRIDES.find(([prefix]) => m.name.startsWith(prefix))?.[1]
   ?? SITUATION_BY_CATEGORY[m.category] ?? 'Think clearly';
 
-/** Stable anchor id for linking to one model, e.g. #six-thinking-hats. */
-const slugOf = (name: string) => name.toLowerCase()
-  .replace(/[’']/g, '')
-  .replace(/\(.*?\)/g, '')
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-+|-+$/g, '');
 
 const situationIcon = (s: Situation) => {
   switch (s) {
@@ -412,7 +449,7 @@ const situationIcon = (s: Situation) => {
     case 'Lead and influence people': return <Users className="w-5 h-5" />;
     case 'Think strategically': return <Zap className="w-5 h-5" />;
     case 'Understand systems and risk': return <Layers className="w-5 h-5" />;
-    case 'Understand people and bias': return <Shield className="w-5 h-5" />;
+    case 'Understand people': return <Shield className="w-5 h-5" />;
     case 'Think clearly': return <Brain className="w-5 h-5" />;
     case 'Generate ideas': return <Lightbulb className="w-5 h-5" />;
     case 'Grow yourself': return <Compass className="w-5 h-5" />;
@@ -427,6 +464,9 @@ const MODELS = MENTAL_MODELS.map(m => {
 });
 
 const NAME_BY_SLUG = new Map(MODELS.map(m => [m.slug, m.name]));
+
+/** Display name for a related anchor, whether it is a model here or a bias on the biases page. */
+const relatedName = (anchor: string) => NAME_BY_SLUG.get(resolveAnchor(anchor)) ?? biasBySlug(resolveAnchor(anchor))?.name;
 
 /** Total models in the library, and a lookup by anchor, for teasers elsewhere (e.g. the home page). */
 export const MODEL_COUNT = MODELS.length;
@@ -443,11 +483,16 @@ const MentalModels: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selected, setSelected] = useState<'All' | typeof TOP_FILTER | Situation>('All');
   const [highlight, setHighlight] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   // Opening /explore/mental-models#six-thinking-hats scrolls to and highlights that card.
+  // Biases moved to their own page, and some anchors were renamed: old links are forwarded.
   useEffect(() => {
     const open = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      const raw = decodeURIComponent(window.location.hash.slice(1));
+      if (raw && isBias(raw)) { navigate(libraryHref(raw), { replace: true }); return; }
+      const id = resolveAnchor(raw);
+      if (id !== raw && MODELS.some(m => m.slug === id)) { window.history.replaceState(null, '', `#${id}`); }
       if (!id || !MODELS.some(m => m.slug === id)) return;
       setSelected('All');
       setSearchTerm('');
@@ -457,7 +502,7 @@ const MentalModels: React.FC = () => {
     open();
     window.addEventListener('hashchange', open);
     return () => window.removeEventListener('hashchange', open);
-  }, []);
+  }, [navigate]);
 
   const counts = useMemo(() => {
     const c = new Map<string, number>();
@@ -470,6 +515,7 @@ const MentalModels: React.FC = () => {
     (selected === 'All' || selected === TOP_FILTER || model.situation === selected) &&
     (!q || model.name.toLowerCase().includes(q) || model.description.toLowerCase().includes(q) || model.category.toLowerCase().includes(q)
       || (model.top?.howIUse.toLowerCase().includes(q) ?? false)));
+  const matchingBiases = q ? BIAS_ENTRIES.filter(b => b.name.toLowerCase().includes(q) || b.description.toLowerCase().includes(q)).length : 0;
 
   const chip = (label: string, active: boolean, onClick: () => void, count: number) => (
     <button key={label} type="button" onClick={onClick} aria-pressed={active}
@@ -527,6 +573,21 @@ const MentalModels: React.FC = () => {
         </div>
       </section>
 
+      {/* Pointer to the companion biases library */}
+      <section aria-labelledby="biases-pointer-title" className="mb-12 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="max-w-2xl">
+          <h2 id="biases-pointer-title" className="text-lg font-bold text-primary dark:text-white flex items-center gap-2">
+            <Shield className="w-5 h-5 text-secondary-dark dark:text-secondary" /> Looking for biases?
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Mental models are tools you pick up. Cognitive biases are the traps they help you avoid, such as anchoring, sunk cost and confirmation bias. All {BIAS_COUNT} have their own library, each with what it looks like in a team and what to do about it.
+          </p>
+        </div>
+        <Link to={BIASES_PATH} className="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary/90 dark:bg-secondary dark:text-primary">
+          Cognitive Biases →
+        </Link>
+      </section>
+
       <div className="mb-12 space-y-6">
         {/* Search and situation filter */}
         <div className="relative">
@@ -551,6 +612,7 @@ const MentalModels: React.FC = () => {
         </div>
         <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
           Showing {filteredModels.length} of {MODELS.length} models
+          {matchingBiases > 0 && <> · <Link to={BIASES_PATH} className="font-semibold text-primary dark:text-secondary hover:underline">{matchingBiases} matching {matchingBiases === 1 ? 'bias' : 'biases'} on the Cognitive Biases page →</Link></>}
         </p>
 
         {/* Grid of models */}
@@ -623,9 +685,9 @@ const MentalModels: React.FC = () => {
                       <div>
                         <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Related</h4>
                         <p className="flex flex-wrap gap-x-3 gap-y-1">
-                          {d.related.filter(r => NAME_BY_SLUG.has(r)).map(r => (
-                            <a key={r} href={`#${r}`} className="text-primary dark:text-secondary hover:underline">{NAME_BY_SLUG.get(r)}</a>
-                          ))}
+                          {d.related.filter(r => relatedName(r)).map(r => isBias(r)
+                            ? <Link key={r} to={libraryHref(r)} className="text-primary dark:text-secondary hover:underline">{relatedName(r)} <span className="text-xs text-slate-500 dark:text-slate-400">(bias)</span></Link>
+                            : <a key={r} href={`#${resolveAnchor(r)}`} className="text-primary dark:text-secondary hover:underline">{relatedName(r)}</a>)}
                         </p>
                       </div>
                     </div>
