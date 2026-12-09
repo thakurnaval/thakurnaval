@@ -225,15 +225,15 @@ const Community: React.FC = () => {
         </div>
       </Section>
 
-      {/* Mentorship Alumni — placeholder for future testimonials */}
+      {/* Mentee stories: invites outcomes until real testimonials are collected */}
       <Section bg="white">
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-primary dark:text-secondary text-xs font-bold uppercase tracking-wider mb-4">
-            Alumni Stories
+            Mentee Stories
           </div>
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">What Mentees Say</h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mb-10">
-            [ Replace this section with real mentee testimonials once collected. Even 2–3 short outcomes — "landed at X", "got promoted to Y" — carry enormous weight here. ]
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Mentored by Naval?</h2>
+          <p className="text-slate-600 dark:text-slate-400 mb-10">
+            If a session helped you land a role, earn a promotion or make a career decision, I'd love to hear how it went. And if you're weighing up whether to reach out, the sessions are free.
           </p>
           <Link
             to="/contact?topic=Mentorship"

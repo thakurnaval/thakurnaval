@@ -10,7 +10,7 @@ This is the single source of truth for all outstanding action items across the w
 | Area | Status |
 |------|--------|
 | Website — core platform | ✅ Complete |
-| Website — social proof | ✅ Testimonials complete |
+| Website — social proof | ⏳ No real testimonials yet: placeholder quotes removed from the home page (Dec 2026) |
 | Website — assessments | ✅ All 8 built + hub page at `/assessments` |
 | Website — assessment separation | ✅ DevOps standalone · CognitiveOps standalone at `/cognitiveops/assessment` |
 | Website — SEO/AEO | ✅ FAQPage + Article JSON-LD on all 4 articles · HowTo on 2 articles |
@@ -44,11 +44,13 @@ This is the single source of truth for all outstanding action items across the w
 
 ## 1 — Website: Remaining Build Work
 
-### P0 — Real Testimonials ✅ COMPLETE
-- [x] Collect 3–5 written quotes from colleagues, mentees, or C-suite peers
+### P0 — Real Testimonials ⏳ OPEN
+The quotes that were on the home page were placeholders with invented attributions, so they were removed in Dec 2026 along with the `Testimonials` component. Bring the section back only with real, permissioned quotes.
+- [ ] Collect 3–5 written quotes from colleagues, mentees, or C-suite peers, with permission to publish name, title and company
   - Target: one senior peer (director/VP level), one team member, one mentee
   - Suggested ask: "3 sentences on working together and one specific result"
-- [x] Replace placeholder entries in `pages/home/Testimonials.tsx`
+- [ ] Re-add a testimonials section to the home page (restore `components/Testimonials.tsx` from git history as a starting point)
+- [ ] Replace the "Mentored by Naval?" invitation on `/community` with real mentee outcomes
 
 ### P2 — Project Logos (BookEx + TrueNorth) ✅ COMPLETE
 - [x] Logos in `public/assets/img/gallery/` and wired into `PROJECTS` (see Completed table)
@@ -370,7 +372,6 @@ These items are done. Listed here for context only.
 | Assessment CTAs added to DevOps, FinOps, SecOps, GenAI, Architecture pages | Apr 2026 |
 | Sessionize URL added to Talks + WorkWithMe pages | Apr 2026 |
 | SpeakerProfile.md created with 8 session abstracts | Apr 2026 |
-| Real testimonials collected and wired into Testimonials.tsx | Apr 2026 |
 | Project logos (bookex.png + TrueNorth.png) wired into constants.ts | Apr 2026 |
 | Newsletter page built at `/newsletter` — hero, 6 issue cards, "every issue includes" grid, CTAs | Apr 2026 |
 | CognitiveOps Playbook lead magnet page built at `/cognitiveops/playbook` — email gate + client-side PDF | Apr 2026 |

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, TrendingUp, BrainCircuit, CheckCircle2, Terminal, Users, Lightbulb, Layers, GraduationCap, FileText, MessageSquare, Cpu, Brain, Star, Shield, Filter, HelpCircle, Timer, Archive } from 'lucide-react';
 import Section from '../components/Section';
 import NewsletterSignup from '../components/NewsletterSignup';
-import Testimonials from '../components/Testimonials';
 import SEO from '../components/SEO';
 import { FEATURED_ARTICLES, RECENT_TALKS, PROFILE_IMAGE_URL, PROJECTS, SOCIAL_LINKS } from '../constants';
 import { SocialIcons } from '../components/SocialLinks';
@@ -233,20 +232,6 @@ const Home: React.FC = () => {
             </div>
           </div>
         </div>
-      </Section>
-
-      {/* Testimonials */}
-      <Section bg="gray">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-primary dark:text-secondary text-xs font-bold uppercase tracking-wider mb-4">
-            What People Say
-          </div>
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Trusted by Engineers & Leaders</h2>
-          <p className="text-slate-600 dark:text-slate-400">
-            Feedback from the teams, peers, and mentees Naval has worked with across 20+ years.
-          </p>
-        </div>
-        <Testimonials />
       </Section>
 
       {/* Talks & Webinars Teaser */}
