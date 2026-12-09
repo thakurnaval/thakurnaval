@@ -1,7 +1,9 @@
 import type { TopicContent } from '../../components/TopicArticle';
+import { libraryLink } from '../explore/library';
 
 const parent = { label: 'GenAI', to: '/genai' };
-const mm = (anchor: string, label: string) => ({ label: `Mental model: ${label}`, to: `/explore/mental-models#${anchor}` });
+/** Link to a mental model or cognitive bias card; the label prefix and page follow the anchor. */
+const mm = libraryLink;
 const assess = { label: 'GenAI Readiness Assessment', to: '/genai/assessment' };
 const framework = { label: 'GenAI Adoption Framework (free PDF)', to: '/genai/adoption-framework' };
 
@@ -74,7 +76,7 @@ export const GENAI_TOPICS: Record<string, TopicContent> = {
       'Quality on your evaluation sets per model.',
       'Cost per task or per user.',
     ],
-    related: [{ label: 'AI Use-Case Selection Toolkit', to: '/explore/toolkits/ai-use-case-selection' }, assess, framework, { label: 'Prompt Engineering', to: '/genai/prompt-engineering' }, mm('the-map-is-not-the-territory', 'The Map Is Not the Territory'), mm('falsification-confirmation-bias', 'Confirmation Bias'), mm('circle-of-competence', 'Circle of Competence')],
+    related: [{ label: 'AI Use-Case Selection Toolkit', to: '/explore/toolkits/ai-use-case-selection' }, assess, framework, { label: 'Prompt Engineering', to: '/genai/prompt-engineering' }, mm('the-map-is-not-the-territory', 'The Map Is Not the Territory'), mm('confirmation-bias', 'Confirmation Bias'), mm('circle-of-competence', 'Circle of Competence')],
   },
 
   'prompt-engineering': {

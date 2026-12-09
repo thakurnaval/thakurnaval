@@ -35,6 +35,7 @@ test.describe('pages render', () => {
     ['/devops', /DevOps/i],
     ['/genai', /AI/i],
     ['/explore/mental-models', /Mental Models/i],
+    ['/explore/cognitive-biases', /Cognitive Biases/i],
     ['/explore/toolkits/finops-cost-review', /FinOps Cost Review/i],
     ['/articles', /Articles|Insights/i],
     ['/articles/choosing-ai-use-cases', /AI Use Cases/i],
@@ -128,6 +129,28 @@ test('home features mental models that open the right card', async ({ page }) =>
   await cards.first().click();
   await expect(page).toHaveURL(/\/explore\/mental-models#inversion$/);
   await expect(page.locator('#inversion')).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
+test('home features cognitive biases that open the right card', async ({ page }) => {
+  const { errors } = await prepare(page);
+  await page.goto('/');
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Thinking Traps to Watch For' }) });
+  await expect(section.locator('h3')).toHaveCount(4);
+  await section.getByRole('link', { name: 'Anchoring' }).click();
+  await expect(page).toHaveURL(/\/explore\/cognitive-biases#anchoring$/);
+  await expect(page.locator('#anchoring')).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
+test('old mental-model links to biases forward to the biases page', async ({ page }) => {
+  const { errors } = await prepare(page);
+  await page.goto('/explore/mental-models#sunk-cost-fallacy');
+  await expect(page).toHaveURL(/\/explore\/cognitive-biases#sunk-cost-fallacy$/);
+  await expect(page.locator('#sunk-cost-fallacy')).toBeInViewport();
+  await page.goto('/explore/mental-models#falsification-confirmation-bias');
+  await expect(page).toHaveURL(/\/explore\/mental-models#falsification$/);
+  await expect(page.locator('#falsification')).toBeInViewport();
   expect(errors).toEqual([]);
 });
 

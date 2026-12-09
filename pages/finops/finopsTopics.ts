@@ -1,7 +1,9 @@
 import type { TopicContent } from '../../components/TopicArticle';
+import { libraryLink } from '../explore/library';
 
 const parent = { label: 'FinOps', to: '/finops' };
-const mm = (anchor: string, label: string) => ({ label: `Mental model: ${label}`, to: `/explore/mental-models#${anchor}` });
+/** Link to a mental model or cognitive bias card; the label prefix and page follow the anchor. */
+const mm = libraryLink;
 const assess = { label: 'FinOps Maturity Assessment', to: '/finops/assessment' };
 const thirtyDays = { label: '30 Days of FinOps (free guide)', to: '/finops/30-day-guide' };
 

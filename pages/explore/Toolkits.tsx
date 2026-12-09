@@ -7,7 +7,7 @@ import { TOOLKITS, type Toolkit } from './toolkitData';
 import NotFound from '../NotFound';
 
 const BASE = 'https://nthakur.com/explore/toolkits';
-const modelHref = (anchor: string) => `/explore/mental-models#${anchor}`;
+import { libraryHref as modelHref } from './library';
 
 const Hero: React.FC<{ eyebrow: string; title: string; intro: string; children?: React.ReactNode }> = ({ eyebrow, title, intro, children }) => (
   <div className="relative bg-primary text-white py-20 overflow-hidden">

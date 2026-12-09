@@ -11,6 +11,7 @@ const PAGES = [
   '/secops/devsecops-playbook',
   '/devops/assessment',
   '/explore/mental-models',
+  '/explore/cognitive-biases',
   '/articles/choosing-ai-use-cases',
   '/devops/sre',
   '/this-page-does-not-exist',

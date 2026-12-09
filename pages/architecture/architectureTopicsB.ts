@@ -341,7 +341,7 @@ export const ARCHITECTURE_TOPICS_B: Record<string, TopicContent> = {
       'Incidents caused by environment differences.',
       'Secrets found in code or images (aim for zero).',
     ],
-    related: [{ label: 'Cloud Architecture', to: '/architecture/cloud-architecture' }, { label: 'Microservices', to: '/architecture/microservices' }, { label: 'Terraform & Bicep templates', to: '/architecture/iac-templates' }, mm('kiss-principle', 'KISS Principle'), mm('the-lindy-effect', 'Lindy Effect'), mm('default-status', 'Default Status')],
+    related: [{ label: 'Cloud Architecture', to: '/architecture/cloud-architecture' }, { label: 'Microservices', to: '/architecture/microservices' }, { label: 'Terraform & Bicep templates', to: '/architecture/iac-templates' }, mm('kiss-principle', 'KISS Principle'), mm('the-lindy-effect', 'Lindy Effect'), mm('default-effect', 'Default Effect')],
   },
 
   'software-engineering': {

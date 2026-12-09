@@ -1,7 +1,9 @@
 import type { TopicContent } from '../../components/TopicArticle';
+import { libraryLink } from '../explore/library';
 
 const parent = { label: 'SecOps', to: '/secops' };
-const mm = (anchor: string, label: string) => ({ label: `Mental model: ${label}`, to: `/explore/mental-models#${anchor}` });
+/** Link to a mental model or cognitive bias card; the label prefix and page follow the anchor. */
+const mm = libraryLink;
 const playbook = { label: 'The DevSecOps Playbook (free PDF)', to: '/secops/devsecops-playbook' };
 const assess = { label: 'Cloud Security Assessment', to: '/secops/assessment' };
 
@@ -225,7 +227,7 @@ export const SECOPS_TOPICS: Record<string, TopicContent> = {
       'Share of namespaces with network policies.',
       'Age of base images in production.',
     ],
-    related: [playbook, { label: 'Cloud Security', to: '/secops/cloud-security' }, { label: 'Terraform & Bicep templates', to: '/architecture/iac-templates' }, mm('swiss-cheese-model', 'Swiss Cheese Model'), mm('default-status', 'Default Status'), mm('redundancy', 'Redundancy')],
+    related: [playbook, { label: 'Cloud Security', to: '/secops/cloud-security' }, { label: 'Terraform & Bicep templates', to: '/architecture/iac-templates' }, mm('swiss-cheese-model', 'Swiss Cheese Model'), mm('default-effect', 'Default Effect'), mm('redundancy', 'Redundancy')],
   },
 
   'sast-dast': {
@@ -375,7 +377,7 @@ export const SECOPS_TOPICS: Record<string, TopicContent> = {
       'Share of services meeting secure-by-default baselines.',
       'Time to revoke access when someone leaves or a key leaks.',
     ],
-    related: [assess, { label: 'Cloud Security', to: '/secops/cloud-security' }, { label: 'Threat Modelling', to: '/secops/threat-modeling' }, mm('swiss-cheese-model', 'Swiss Cheese Model'), mm('default-status', 'Default Status'), mm('inversion', 'Inversion')],
+    related: [assess, { label: 'Cloud Security', to: '/secops/cloud-security' }, { label: 'Threat Modelling', to: '/secops/threat-modeling' }, mm('swiss-cheese-model', 'Swiss Cheese Model'), mm('default-effect', 'Default Effect'), mm('inversion', 'Inversion')],
   },
 
   'cloud-security': {
@@ -447,7 +449,7 @@ export const SECOPS_TOPICS: Record<string, TopicContent> = {
       'Critical misconfigurations open, and time to fix.',
       'Share of accounts or subscriptions on the landing-zone baseline.',
     ],
-    related: [assess, playbook, { label: 'Terraform & Bicep templates', to: '/architecture/iac-templates' }, mm('default-status', 'Default Status'), mm('the-map-is-not-the-territory', 'The Map Is Not the Territory'), mm('forcing-function', 'Forcing Function')],
+    related: [assess, playbook, { label: 'Terraform & Bicep templates', to: '/architecture/iac-templates' }, mm('default-effect', 'Default Effect'), mm('the-map-is-not-the-territory', 'The Map Is Not the Territory'), mm('forcing-function', 'Forcing Function')],
   },
 
   automation: {
@@ -683,7 +685,7 @@ export const SECOPS_TOPICS: Record<string, TopicContent> = {
       'Vulnerabilities found in production versus earlier stages.',
       'Lead time and change failure rate alongside security metrics.',
     ],
-    related: [playbook, { label: 'Continuous Security', to: '/secops/continuous-security' }, assess, mm('default-status', 'Default Status'), mm('incentives', 'Incentives'), mm('kaizen', 'Kaizen')],
+    related: [playbook, { label: 'Continuous Security', to: '/secops/continuous-security' }, assess, mm('default-effect', 'Default Effect'), mm('incentives', 'Incentives'), mm('kaizen', 'Kaizen')],
   },
 
   'cognitive-devsecops': {

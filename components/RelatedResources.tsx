@@ -2,13 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, ClipboardCheck, Wrench, Brain } from 'lucide-react';
 import Section from './Section';
+import { libraryHref } from '../pages/explore/library';
 
 type Topic = 'devops' | 'secops' | 'finops' | 'genai' | 'ai-sdlc' | 'architecture' | 'cognitiveops';
 
 interface Item { label: string; to: string }
 interface Block { guides: Item[]; assessment: Item; toolkit: Item; models: Item[] }
 
-const mm = (anchor: string, label: string): Item => ({ label, to: `/explore/mental-models#${anchor}` });
+const mm = (anchor: string, label: string): Item => ({ label, to: libraryHref(anchor) });
 
 /** The next steps offered at the bottom of each topic page. */
 const BLOCKS: Record<Topic, Block> = {

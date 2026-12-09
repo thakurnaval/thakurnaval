@@ -1,7 +1,9 @@
 import type { TopicContent } from '../../components/TopicArticle';
+import { libraryLink } from '../explore/library';
 
 export const parent = { label: 'Architecture', to: '/architecture' };
-export const mm = (anchor: string, label: string) => ({ label: `Mental model: ${label}`, to: `/explore/mental-models#${anchor}` });
+/** Link to a mental model or cognitive bias card; the label prefix and page follow the anchor. */
+export const mm = libraryLink;
 export const assess = { label: 'Well-Architected Assessment', to: '/architecture/assessment' };
 export const adr = { label: 'Architecture Decisions Toolkit', to: '/explore/toolkits/architecture-decisions' };
 
@@ -491,6 +493,6 @@ export const ARCHITECTURE_TOPICS_A: Record<string, TopicContent> = {
       'Long-lived credentials remaining, trending to zero.',
       'Time to investigate security events using available logs.',
     ],
-    related: [{ label: 'Security Principles', to: '/secops/principles' }, { label: 'Threat Modelling', to: '/secops/threat-modeling' }, { label: 'DevSecOps Playbook', to: '/secops/devsecops-playbook' }, mm('swiss-cheese-model', 'Swiss Cheese Model'), mm('inversion', 'Inversion'), mm('default-status', 'Default Status')],
+    related: [{ label: 'Security Principles', to: '/secops/principles' }, { label: 'Threat Modelling', to: '/secops/threat-modeling' }, { label: 'DevSecOps Playbook', to: '/secops/devsecops-playbook' }, mm('swiss-cheese-model', 'Swiss Cheese Model'), mm('inversion', 'Inversion'), mm('default-effect', 'Default Effect')],
   },
 };

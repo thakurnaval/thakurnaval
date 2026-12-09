@@ -119,6 +119,7 @@ const SITEMAP_ROUTES: SitemapRoute[] = [
   { path: '/explore/books',              priority: 0.7, changefreq: 'monthly' },
   { path: '/explore/certifications',     priority: 0.7, changefreq: 'monthly' },
   { path: '/explore/mental-models',      priority: 0.75, changefreq: 'monthly' },
+  { path: '/explore/cognitive-biases',   priority: 0.75, changefreq: 'monthly' },
   { path: '/explore/toolkits',           priority: 0.75, changefreq: 'monthly' },
   { path: '/explore/toolkits/incident-review',        priority: 0.75, changefreq: 'monthly' },
   { path: '/explore/toolkits/architecture-decisions', priority: 0.75, changefreq: 'monthly' },

@@ -11,6 +11,7 @@ const SUGGESTIONS = [
   { label: 'Maturity assessments', to: '/assessments' },
   { label: 'Articles', to: '/articles' },
   { label: 'Mental models', to: '/explore/mental-models' },
+  { label: 'Cognitive biases', to: '/explore/cognitive-biases' },
   { label: 'Free resources', to: '/resources' },
   { label: 'Contact Naval', to: '/contact' },
 ];

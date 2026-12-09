@@ -587,7 +587,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
     watchOut: 'Simple is the best first guess, not proof. Distributed systems do fail in complex ways; follow the evidence.',
     related: ['kiss-principle', 'hanlons-razor', 'root-cause-analysis'],
   },
-  'falsification-confirmation-bias': {
+  'falsification': {
     whenToUse: 'Reviewing your own design, a vendor evaluation, an incident hypothesis, or results from an AI pilot you championed.',
     howTo: [
       'Write down what you believe and what evidence would prove it wrong.',
@@ -595,7 +595,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Run the test that could fail, not the demo that is sure to succeed.',
     ],
     watchOut: 'Teams naturally share evidence that supports the plan. Invite and reward people who bring disconfirming data.',
-    related: ['scientific-method', 'survivorship-bias', 'pre-mortem'],
+    related: ['scientific-method', 'confirmation-bias', 'pre-mortem'],
   },
   'expected-value': {
     whenToUse: 'Deciding whether to invest in reliability work, a migration, or an experiment where outcomes are uncertain.',
@@ -655,7 +655,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Weigh lessons from failures as heavily as lessons from successes.',
     ],
     watchOut: 'Post-mortems of successes are rare and rosy. A practice that worked for one famous company may have failed quietly at many others.',
-    related: ['selection-bias', 'falsification-confirmation-bias', 'social-proof'],
+    related: ['selection-bias', 'confirmation-bias', 'social-proof'],
   },
   'hindsight-bias': {
     whenToUse: 'Incident reviews and project retrospectives, where the outcome is known and the decisions now look obviously wrong.',
@@ -685,7 +685,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Frame change in terms of risks avoided as well as benefits gained, and offer a trial or a way back.',
     ],
     watchOut: 'Loss aversion also keeps leaders in failing projects. Pair it with a sunk-cost check.',
-    related: ['sunk-cost-fallacy', 'default-status', 'reversible-vs-irreversible-decisions'],
+    related: ['sunk-cost-fallacy', 'default-effect', 'reversible-vs-irreversible-decisions'],
   },
   'local-vs-global-optimum': {
     whenToUse: 'When a team optimises its own metric at the expense of the whole system, or when incremental tuning has stopped producing gains.',
@@ -1057,7 +1057,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Look at trends over several periods, not one.',
     ],
     watchOut: 'A new process introduced right after a terrible month will often look like it worked. Check before celebrating.',
-    related: ['scientific-method', 'falsification-confirmation-bias', 'law-of-large-numbers'],
+    related: ['scientific-method', 'falsification', 'law-of-large-numbers'],
   },
   'scientific-method': {
     whenToUse: 'Debugging, performance tuning, evaluating AI prompts and models, and testing process changes.',
@@ -1067,7 +1067,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Keep notes, and accept the result even when it disappoints.',
     ],
     watchOut: 'Changing several things at once makes it impossible to know what worked. Be patient and isolate variables.',
-    related: ['falsification-confirmation-bias', 'pdca', 'regression-to-the-mean'],
+    related: ['falsification', 'pdca', 'regression-to-the-mean'],
   },
   // ── Wave 4 (part 1): probability, strategy and economics ────────────────
   'bayesian-updating': {
@@ -1078,7 +1078,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Update in proportion to the strength of the evidence, then repeat as new data arrives.',
     ],
     watchOut: 'Strong priors can make you dismiss real evidence; weak priors can make you overreact to noise. Write both down so the update is visible.',
-    related: ['scientific-method', 'falsification-confirmation-bias', 'expected-value'],
+    related: ['scientific-method', 'confirmation-bias', 'expected-value'],
   },
   'power-laws': {
     whenToUse: 'Analysing incidents, cloud spend, traffic, bugs or customer usage, where a few items dominate the total.',
@@ -1138,7 +1138,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Measure time to first success, and keep reducing it.',
     ],
     watchOut: 'Lowering activation energy gets people started; it doesn\'t keep them. Pair it with ongoing value.',
-    related: ['catalysts', 'default-status', 'forcing-function'],
+    related: ['catalysts', 'default-effect', 'forcing-function'],
   },
   'inertia': {
     whenToUse: 'Planning change in organisations and systems that resist it: legacy platforms, long-standing processes, established habits.',
@@ -1148,7 +1148,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Use inertia in your favour once change starts: make the new way the default.',
     ],
     watchOut: 'Inertia also protects what works. Not every old process is wrong; check before forcing change.',
-    related: ['default-status', 'loss-aversion', 'activation-energy'],
+    related: ['default-effect', 'loss-aversion', 'activation-energy'],
   },
   'game-theory': {
     whenToUse: 'Negotiations with vendors, cross-team agreements, shared budgets and on-call arrangements, where everyone\'s best move depends on others.',
@@ -1506,7 +1506,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
     watchOut: 'Research that wouldn\'t change the decision is waste, however interesting.',
     related: ['expected-value', 'unknown-unknowns', 'sensitivity-analysis'],
   },
-  'default-status': {
+  'default-effect': {
     whenToUse: 'Designing platforms, policies and tools, where most people will accept the default setting.',
     howTo: [
       'Identify the decisions people make by not deciding.',
@@ -1544,7 +1544,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Make it safe, for yourself and others, to change your mind publicly.',
     ],
     watchOut: 'Changing your mind on evidence is a strength. Leaders who model it make it easier for everyone.',
-    related: ['sunk-cost-fallacy', 'falsification-confirmation-bias', 'loss-aversion'],
+    related: ['sunk-cost-fallacy', 'confirmation-bias', 'loss-aversion'],
   },
   'idea-meritocracy': {
     whenToUse: 'Building a team culture where the best ideas win, regardless of seniority.',
@@ -1755,7 +1755,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Use the finding to write a better, bounded rule.',
     ],
     watchOut: 'Use it to improve ideas, not to ridicule people. Pair it with Rapoport\'s rules in discussions.',
-    related: ['rapoports-rules', 'falsification-confirmation-bias', 'thought-experiments'],
+    related: ['rapoports-rules', 'falsification', 'thought-experiments'],
   },
   'rapoports-rules': {
     whenToUse: 'Critiquing a design, proposal or someone else\'s argument in a review.',
@@ -2007,7 +2007,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Consider alternative stories that fit the same facts.',
     ],
     watchOut: 'Stories persuade more than data. Use them to communicate evidence, not to replace it.',
-    related: ['hindsight-bias', 'falsification-confirmation-bias', 'representativeness-heuristic'],
+    related: ['hindsight-bias', 'confirmation-bias', 'representativeness-heuristic'],
   },
   'lollapalooza-tendency': {
     whenToUse: 'Understanding extreme outcomes, such as a runaway project, an over-hyped technology bet or a major incident, where several biases combined.',
@@ -2057,7 +2057,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Allow alternatives for special cases, with clear guidance.',
     ],
     watchOut: 'Too few choices frustrate advanced users. Curate the defaults, but don\'t block justified exceptions.',
-    related: ['default-status', 'simplify', 'kiss-principle'],
+    related: ['default-effect', 'simplify', 'kiss-principle'],
   },
   'response-bias': {
     whenToUse: 'Running engineering surveys, developer experience surveys and feedback forms.',
