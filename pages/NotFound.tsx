@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import Caricature from '../components/Caricature';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 
@@ -28,9 +29,7 @@ const NotFound: React.FC = () => (
     </Helmet>
     <Section bg="white">
       <div className="max-w-2xl mx-auto text-center py-12">
-        <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-primary/5 dark:bg-slate-800 flex items-center justify-center">
-          <Compass className="w-8 h-8 text-primary dark:text-secondary" />
-        </div>
+        <Caricature name="naval-sad" className="w-48 mx-auto mb-6" />
         <p className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">404</p>
         <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">Page not found</h1>
         <p className="text-lg text-slate-600 dark:text-slate-400 mb-10">

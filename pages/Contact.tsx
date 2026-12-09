@@ -3,7 +3,8 @@ import React, { useState, useEffect } from 'react';
 import { trackLead } from '../src/services/analytics';
 import PrivacyNote from '../components/PrivacyNote';
 import { useLocation } from 'react-router-dom';
-import { Mail, MapPin, Send, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, Send, Loader2, AlertCircle } from 'lucide-react';
+import Caricature from '../components/Caricature';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 
@@ -147,9 +148,7 @@ const Contact: React.FC = () => {
           <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 transition-all">
              {status === 'success' ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center animate-in fade-in zoom-in duration-300">
-                  <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4">
-                    <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
-                  </div>
+                  <Caricature name="naval-thumbs-up" className="w-48 mb-4" />
                   <h3 className="text-2xl font-bold text-primary dark:text-white mb-2">Message Sent!</h3>
                   <p className="text-slate-600 dark:text-slate-400 max-w-xs mx-auto">
                     Thanks for reaching out. I'll get back to you as soon as possible.

@@ -28,3 +28,6 @@ Thumbs.db
 # Playwright
 test-results/
 playwright-report/
+
+# Local-only source images (original sheets, full-size cut-outs); not committed
+assets-src/
