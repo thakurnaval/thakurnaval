@@ -467,6 +467,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   { id: 22, title: 'The 7 Cs of DevOps',                      location: 'Pune, India',                src: '/assets/img/gallery/Session-The journey of 7-Cs.jpg' },
   { id: 23, title: 'The 7 Cs of DevOps',                      location: 'Pune, India',                src: '/assets/img/gallery/Session-The journey of 7-Cs-2.jpg' },
   { id: 24, title: 'The 7 Cs of DevOps',                      location: 'Pune, India',                src: '/assets/img/gallery/Session-The journey of 7-Cs-3.jpg' },
+  { id: 25, title: '7 Habits of Effective DevOps Teams',      location: 'Pune, India',                src: '/assets/img/gallery/naval-seven-habits-session.webp' },
+  { id: 26, title: 'Cloud FinOps with Azure, Global Azure 2023', location: 'Pune User Group, Pune, India', src: '/assets/img/gallery/cloud-finops-with-azure-talk.webp' },
 ];
 
 export const FINOPS_DATA: FinOpsChartData[] = [

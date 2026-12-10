@@ -54,9 +54,23 @@ const Caricature: React.FC<CaricatureProps> = ({ name, className = '', alt = '' 
       aria-hidden={alt ? undefined : true}
       loading="lazy"
       decoding="async"
-      className={`${name.startsWith('cartoon-') ? 'rounded-2xl' : ''} h-auto select-none ${className}`}
+      className={`${name.startsWith('cartoon-') ? 'rounded-2xl' : ''} ${/(^|\s)h-/.test(className) ? '' : 'h-auto'} select-none ${className}`}
     />
   );
 };
 
 export default Caricature;
+
+/**
+ * A caricature placed in a dark page banner. Give the banner `relative overflow-hidden`.
+ * Cut-outs stand on the banner's bottom edge; framed cartoons sit centred on the right.
+ * Shown only on wide screens, where it clears the banner text.
+ */
+export const HeroCaricature: React.FC<{ name: CaricatureName; show?: string; className?: string }> = ({ name, show = 'xl:block', className = '' }) => (
+  <Caricature
+    name={name}
+    className={`pointer-events-none absolute hidden ${show} right-8 2xl:right-[8%] ${
+      name.startsWith('cartoon-') ? 'top-[12%] h-[76%] w-auto shadow-2xl ring-1 ring-white/10' : 'bottom-0 w-52'
+    } ${className}`}
+  />
+);

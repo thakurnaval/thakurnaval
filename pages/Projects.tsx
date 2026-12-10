@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Code, Github, ExternalLink, Search, Filter } from 'lucide-react';
 import { PROJECTS } from '../constants';
 import ProjectCard from '../components/ProjectCard';
+import Caricature from '../components/Caricature';
 import SEO from '../components/SEO';
 
 const Projects: React.FC = () => {
@@ -51,7 +52,7 @@ const Projects: React.FC = () => {
       />
     <div className="min-h-screen pt-24 pb-20">
       {/* Hero Section */}
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 flex items-center justify-between gap-10">
         <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -66,6 +67,7 @@ const Projects: React.FC = () => {
             </p>
           </motion.div>
         </div>
+        <Caricature name="naval-coding" className="hidden lg:block w-64 shrink-0" />
       </section>
 
       {/* Filters & Search */}

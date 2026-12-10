@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Code, TestTube, FileText, CheckCircle, Rocket, Activity, Lightbulb, TrendingUp, AlertTriangle, Brain } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { HeroCaricature } from '../components/Caricature';
 
 const AIinSDLC: React.FC = () => {
   const caseStudies = [
@@ -34,7 +35,8 @@ const AIinSDLC: React.FC = () => {
         title="AI in SDLC | Transforming Software Development Lifecycle with AI"
         description="Leverage Generative AI to accelerate every stage of the SDLC. From AI-powered coding to intelligent testing and automated deployment."
       />
-      <div className="bg-primary text-white py-20">
+      <div className="relative overflow-hidden bg-primary text-white py-20">
+        <HeroCaricature name="cartoon-coding-pro" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">AI in SDLC</h1>
           <p className="text-xl text-slate-100 max-w-2xl">

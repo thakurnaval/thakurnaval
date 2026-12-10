@@ -88,6 +88,84 @@ const BookSummaries: React.FC = () => {
              author: "Casey Rosenthal and Nora Jones",
              desc: "The definitive guide to Chaos Engineering — building resilient systems by proactively injecting failure to understand how systems actually behave under stress.",
              cover: "/assets/img/gallery/chaos-engineering.jpg"
+           },
+           {
+             title: "The Unicorn Project: A Novel about Developers, Digital Disruption, and Thriving in the Age of Data",
+             author: "Gene Kim",
+             desc: "The developer's-eye sequel to The Phoenix Project, built around five ideals: locality and simplicity, focus and flow, improving daily work, psychological safety, and customer focus.",
+             cover: "/assets/img/gallery/The-Unicorn-Project.jpg"
+           },
+           {
+             title: "The DevOps Adoption Playbook: A Guide to Adopting DevOps in a Multi-Speed IT Enterprise",
+             author: "Sanjeev Sharma",
+             desc: "A practical guide to rolling out DevOps in a large enterprise where fast-moving and legacy systems have to coexist.",
+             cover: "/assets/img/gallery/the-devops-adoption-playbook.jpg"
+           },
+           {
+             title: "Infrastructure as Code: Dynamic Systems for the Cloud Age",
+             author: "Kief Morris",
+             desc: "Patterns and practices for defining, testing and changing infrastructure as code, so environments stay consistent as they grow.",
+             cover: "/assets/img/gallery/infrastructure-as-code.jpeg"
+           },
+           {
+             title: "Building Secure and Reliable Systems: Best Practices for Designing, Implementing, and Maintaining Systems",
+             author: "Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea and Adam Stubblefield",
+             desc: "Google's SRE and security teams on why security and reliability are one design problem, from least privilege to recovery planning.",
+             cover: "/assets/img/gallery/building-secure-and-reliable-systems.jpeg"
+           },
+           {
+             title: "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
+             author: "Robert C. Martin",
+             desc: "The principles behind structures that keep business rules independent of frameworks, databases and UI, so systems stay cheap to change.",
+             cover: "/assets/img/gallery/Clean-Architecture.jpg"
+           },
+           {
+             title: "Patterns of Enterprise Application Architecture",
+             author: "Martin Fowler",
+             desc: "The classic catalogue of patterns for layering, domain logic, data access and concurrency in business applications.",
+             cover: "/assets/img/gallery/Patterns-of-Enterprise-Application-Architecture.jpg"
+           },
+           {
+             title: "Monolith to Microservices: Evolutionary Patterns to Transform Your Monolith",
+             author: "Sam Newman",
+             desc: "How to break a monolith apart a step at a time, including when not to, with patterns for splitting code and data safely.",
+             cover: "/assets/img/gallery/Monolith-to-MicroServices.jpg"
+           },
+           {
+             title: "The Goal: A Process of Ongoing Improvement",
+             author: "Eliyahu M. Goldratt and Jeff Cox",
+             desc: "A novel about a failing factory that introduces the Theory of Constraints: find the bottleneck, and improve the whole system around it.",
+             cover: "/assets/img/gallery/The-Goal.jpg"
+           },
+           {
+             title: "What Is This Thing Called Theory of Constraints and How Should It Be Implemented?",
+             author: "Eliyahu M. Goldratt",
+             desc: "Goldratt's short, direct explanation of the Theory of Constraints and its five focusing steps.",
+             cover: "/assets/img/gallery/Theory-of-Constraints.jpeg"
+           },
+           {
+             title: "The Principles of Product Development Flow: Second Generation Lean Product Development",
+             author: "Donald G. Reinertsen",
+             desc: "An economics-first case for managing queues, batch sizes and cost of delay in product development.",
+             cover: "/assets/img/gallery/Flow.jpeg"
+           },
+           {
+             title: "Scrum: The Art of Doing Twice the Work in Half the Time",
+             author: "Jeff Sutherland and J.J. Sutherland",
+             desc: "The co-creator of Scrum on where it came from and why short cycles, small teams and constant feedback work.",
+             cover: "/assets/img/gallery/Scrum-TheArtOfDoingTwiceTheWork.jpg"
+           },
+           {
+             title: "Measure What Matters: OKRs, the Simple Idea That Drives 10x Growth",
+             author: "John Doerr",
+             desc: "How Objectives and Key Results align teams on a few measurable goals, with examples from Intel, Google and others.",
+             cover: "/assets/img/gallery/Measure-What-Matters.jpeg"
+           },
+           {
+             title: "Leading Change",
+             author: "John P. Kotter",
+             desc: "Kotter's eight-stage process for organisational change, from creating urgency to anchoring new approaches in the culture.",
+             cover: "/assets/img/gallery/Leading-Change.jpg"
            }
          ].map((book, i) => (
            <div key={i} className="flex flex-col border border-slate-200 dark:border-slate-700 rounded-xl hover:border-secondary transition-all bg-white dark:bg-slate-800 shadow-sm hover:shadow-md overflow-hidden">

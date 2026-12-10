@@ -5,6 +5,7 @@ import Section from '../components/Section';
 import SEO from '../components/SEO';
 import { MODEL_COUNT } from './explore/MentalModels';
 import { BIAS_COUNT } from './explore/library';
+import { HeroCaricature } from '../components/Caricature';
 
 interface Resource { title: string; to: string; format: string; desc: string }
 
@@ -65,7 +66,8 @@ const Resources: React.FC = () => (
       title="Free Resources — Guides, Templates & Assessments | Naval Thakur"
       description="Free playbooks, PDF guides, Terraform and Bicep templates, maturity assessments, and libraries of mental models and cognitive biases for engineering leaders working on DevOps, SecOps, FinOps and GenAI."
     />
-    <div className="bg-primary text-white py-20">
+    <div className="relative overflow-hidden bg-primary text-white py-20">
+        <HeroCaricature name="naval-amazed" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
           <BookOpen size={14} /> Free resources

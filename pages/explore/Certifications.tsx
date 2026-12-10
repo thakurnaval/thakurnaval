@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, Award } from 'lucide-react';
 import Section from '../../components/Section';
 import SEO from '../../components/SEO';
+import { HeroCaricature } from '../../components/Caricature';
 
 interface Cert {
   name: string;
@@ -68,6 +69,7 @@ const CERT_GROUPS: CertGroup[] = [
   {
     category: 'Governance & ITSM',
     certs: [
+      { name: 'Planisware Enterprise Administrator Expert', issuer: 'Planisware', year: 'Expired 2026', badge: '/assets/img/gallery/planisware-expert.webp' },
       { name: 'COBIT® 2019 Foundation Certificate', issuer: 'ISACA', year: 'Nov 2019', badge: '/assets/img/gallery/ISACA_COBIT.png', credlyUrl: 'https://www.youracclaim.com/users/naval-thakur/badges' },
       { name: 'ITIL v3 Foundation', issuer: 'AXELOS / EXIN-ISEB', year: '2009', badge: '/assets/img/gallery/itilv3.jpg' },
     ],
@@ -124,7 +126,8 @@ const Certifications: React.FC = () => {
         title="Certifications | Naval Thakur"
         description="Naval Thakur's professional certifications across Microsoft Azure, Google Cloud, FinOps, Scrum, SAFe, IBM Blockchain, Oracle, and ISACA COBIT."
       />
-      <div className="bg-primary text-white py-20">
+      <div className="relative overflow-hidden bg-primary text-white py-20">
+        <HeroCaricature name="cartoon-confident" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Certifications</h1>
           <p className="text-xl text-slate-100 max-w-2xl">
