@@ -39,6 +39,7 @@ test.describe('pages render', () => {
     ['/cognitiveops/agentic-devops', /Agentic DevOps/i],
     ['/cognitiveops/layers/intelligent', /Intelligent Operations/i],
     ['/cognitiveops/agentic-devops/playbook', /Agentic DevOps Playbook/i],
+    ['/newsletter/devops-to-cognitiveops', /From DevOps to CognitiveOps/i],
     ['/explore/toolkits/finops-cost-review', /FinOps Cost Review/i],
     ['/articles', /Articles|Insights/i],
     ['/articles/choosing-ai-use-cases', /AI Use Cases/i],
@@ -217,6 +218,17 @@ test('agentic devops phase and layer selection is kept in the URL', async ({ pag
   await page.reload();
   await expect(phases.getByRole('tab', { name: /Operate/ })).toHaveAttribute('aria-selected', 'true');
   expect(errors).toEqual([]);
+});
+
+test('newsletter archive lists every issue and hides email-only lines', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/newsletter');
+  await expect(page.getByRole('link', { name: /Read issue/ })).toHaveCount(6);
+  await page.goto('/newsletter/devops-to-cognitiveops');
+  await expect(page.locator('article')).not.toContainText('Your example');
+  await expect(page.locator('article')).not.toContainText(/reply/i);
+  const res = await page.goto('/newsletter/not-an-issue');
+  expect(res?.status()).toBe(404);
 });
 
 test('unknown CognitiveOps layer shows the 404 page', async ({ page }) => {

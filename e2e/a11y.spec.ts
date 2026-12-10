@@ -16,6 +16,7 @@ const PAGES = [
   '/explore/cognitive-biases/sunk-cost-fallacy',
   '/cognitiveops/agentic-devops',
   '/cognitiveops/layers/intelligent',
+  '/newsletter/devops-to-cognitiveops',
   '/articles/choosing-ai-use-cases',
   '/devops/sre',
   '/this-page-does-not-exist',

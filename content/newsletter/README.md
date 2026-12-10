@@ -1,6 +1,8 @@
 # The CognitiveOps Brief: issue drafts
 
-Drafts of the first six issues, ready to edit and send. One issue every two weeks, under five minutes to read.
+The first six issues. One issue every two weeks, under five minutes to read.
+
+**Each file is both the email and the web page.** `pages/newsletter/newsletterIssues.ts` builds `/newsletter/<slug>` from it, so edit the file once and both stay in step. The web version leaves out the greeting, the sign-off, the closing "reply" question, the unsubscribe footer and any `*Your example: ...*` note. To add issue 7, create `issue-07.md` in the same format and add one line to `SOURCES` in that file, plus its route in `vite.config.ts` (`SITEMAP_ROUTES`).
 
 | # | File | Subject | Pairs with |
 |---|------|---------|-----------|
@@ -13,7 +15,8 @@ Drafts of the first six issues, ready to edit and send. One issue every two week
 
 **Before sending each one**
 - Add one real example from your own work where the draft says *Your example*. That line is what makes the issue yours; without it, it reads like generic content. Remove the marker before sending.
-- Send through the existing Apps Script list (or the email platform once [#34](https://github.com/thakurnaval/thakurnaval/issues/34) is done).
-- After sending, tick the issue in [#22](https://github.com/thakurnaval/thakurnaval/issues/22) and mark it as sent on `/newsletter`.
+- Publish as a LinkedIn newsletter edition, linking back to the issue page on nthakur.com.
+- Send to the email list once there is a proper email platform ([#34](https://github.com/thakurnaval/thakurnaval/issues/34)).
+- Tick the issue in [#22](https://github.com/thakurnaval/thakurnaval/issues/22).
 
 Format: plain text with links, so it renders the same in every mail client.
