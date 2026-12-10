@@ -36,6 +36,9 @@ test.describe('pages render', () => {
     ['/genai', /AI/i],
     ['/explore/mental-models', /Mental Models/i],
     ['/explore/cognitive-biases', /Cognitive Biases/i],
+    ['/cognitiveops/agentic-devops', /Agentic DevOps/i],
+    ['/cognitiveops/layers/intelligent', /Intelligent Operations/i],
+    ['/cognitiveops/agentic-devops/playbook', /Agentic DevOps Playbook/i],
     ['/explore/toolkits/finops-cost-review', /FinOps Cost Review/i],
     ['/articles', /Articles|Insights/i],
     ['/articles/choosing-ai-use-cases', /AI Use Cases/i],
@@ -201,4 +204,23 @@ test('social links appear in the hero, at the end of articles and in the footer'
     await page.goto(path);
     await expect(page.getByRole('complementary', { name: 'Follow Naval' }).locator(linkedin)).toBeVisible();
   }
+});
+
+test('agentic devops phase and layer selection is kept in the URL', async ({ page }) => {
+  const { errors } = await prepare(page);
+  await page.goto('/cognitiveops/agentic-devops');
+  const phases = page.getByRole('tablist', { name: 'SDLC phases' });
+  await phases.getByRole('tab', { name: /Operate/ }).click();
+  await page.getByRole('button', { name: 'Layer 3', exact: true }).click();
+  await expect(page).toHaveURL(/phase=operate/);
+  await expect(page).toHaveURL(/layer=3/);
+  await page.reload();
+  await expect(phases.getByRole('tab', { name: /Operate/ })).toHaveAttribute('aria-selected', 'true');
+  expect(errors).toEqual([]);
+});
+
+test('unknown CognitiveOps layer shows the 404 page', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/cognitiveops/layers/not-a-layer');
+  await expect(page.getByRole('heading', { name: /not found/i })).toBeVisible();
 });
