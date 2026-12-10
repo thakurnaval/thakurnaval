@@ -25,6 +25,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nthakur.com/newsletter/devops-to-cognitiveops</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/newsletter/finops-after-the-first-savings-win</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/newsletter/measuring-devops-maturity-without-gaming-metrics</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/newsletter/hidden-cost-of-good-enough-architecture</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/newsletter/genai-in-operations-mistakes</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/newsletter/roi-of-well-architected-reviews</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nthakur.com/resources</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

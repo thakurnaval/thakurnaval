@@ -5,68 +5,18 @@ import Caricature from '../components/Caricature';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import NewsletterSignup from '../components/NewsletterSignup';
+import { NEWSLETTER_ISSUES, issuePath } from './newsletter/newsletterIssues';
 
-interface Issue {
-  number: number;
-  title: string;
-  preview: string;
-  tag: string;
-  tagColor: string;
-  date?: string;
-  status: 'published' | 'coming-soon';
-  link?: string;
-}
+const TAG_COLOURS: Record<string, string> = {
+  CognitiveOps: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200',
+  DevOps: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200',
+  FinOps: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200',
+  Architecture: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200',
+  GenAI: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200',
+};
 
-const ISSUES: Issue[] = [
-  {
-    number: 1,
-    title: 'From DevOps to CognitiveOps: What Changes, Really?',
-    preview: 'Most organisations think upgrading their CI/CD pipeline gets them to the next level. It doesn\'t. Here\'s what actually has to change — and why culture is the last upgrade, not the first.',
-    tag: 'DevOps',
-    tagColor: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-    status: 'coming-soon',
-  },
-  {
-    number: 2,
-    title: 'Why Most FinOps Efforts Fail After the First Savings Win',
-    preview: 'Your team gets a 30% cost reduction in Q1. Six months later, spend is back. What happened? The answer is almost always the same — and it has nothing to do with tagging strategy.',
-    tag: 'FinOps',
-    tagColor: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
-    status: 'coming-soon',
-  },
-  {
-    number: 3,
-    title: 'How to Measure DevOps Maturity Without Gaming the Metrics',
-    preview: 'Deployment frequency goes up. MTTR goes down. Incidents stay the same. Every team knows how to optimise for DORA metrics without actually improving. Here\'s how to measure what matters instead.',
-    tag: 'DevOps',
-    tagColor: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
-    status: 'coming-soon',
-  },
-  {
-    number: 4,
-    title: 'The Hidden Cost of "Good Enough" Cloud Architecture',
-    preview: 'You built it to last. It\'s been running for 3 years. But now every new feature costs twice as much to build and three times as long to ship. This is what "good enough" architecture actually costs you.',
-    tag: 'Architecture',
-    tagColor: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
-    status: 'coming-soon',
-  },
-  {
-    number: 5,
-    title: 'What Enterprise Teams Get Wrong About GenAI in Operations',
-    preview: 'The mistake isn\'t adopting GenAI too fast. The mistake is using it as a smarter search engine. Here\'s what the gap between Layer 2 and Layer 3 actually looks like in practice.',
-    tag: 'GenAI',
-    tagColor: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
-    status: 'coming-soon',
-  },
-  {
-    number: 6,
-    title: 'The Real ROI of Well-Architected Reviews',
-    preview: 'Everyone agrees Well-Architected reviews are a good idea. Nobody does them. Here\'s what they actually surface, what they cost, and why the teams that run them quarterly outperform the ones that don\'t.',
-    tag: 'Architecture',
-    tagColor: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
-    status: 'coming-soon',
-  },
-];
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -134,21 +84,20 @@ const Newsletter: React.FC = () => {
         </div>
       </Section>
 
-      {/* Upcoming Issues */}
-      <Section bg="white">
+      {/* Issue archive */}
+      <Section bg="white" id="issues">
         <div>
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Upcoming Issues</h2>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
-              First issue dropping soon
-            </span>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">All issues</h2>
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{NEWSLETTER_ISSUES.length} issues</span>
           </div>
 
           <div className="space-y-4">
-            {ISSUES.map((issue) => (
-              <div
+            {[...NEWSLETTER_ISSUES].reverse().map((issue) => (
+              <Link
                 key={issue.number}
-                className="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 hover:border-secondary/50 dark:hover:border-secondary/40 hover:shadow-md transition-all"
+                to={issuePath(issue.slug)}
+                className="group block bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 hover:border-secondary/50 dark:hover:border-secondary/40 hover:shadow-md transition-all"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center shrink-0 font-bold text-primary dark:text-white text-sm">
@@ -156,42 +105,30 @@ const Newsletter: React.FC = () => {
                   </div>
                   <div className="flex-grow min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded ${issue.tagColor}`}>
+                      <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded ${TAG_COLOURS[issue.tag] ?? TAG_COLOURS.DevOps}`}>
                         {issue.tag}
                       </span>
-                      {issue.status === 'coming-soon' && (
-                        <span className="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
-                          <Calendar size={11} /> Coming soon
-                        </span>
-                      )}
-                      {issue.date && (
-                        <span className="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
-                          <Calendar size={11} /> {issue.date}
-                        </span>
-                      )}
+                      <span className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
+                        <Calendar size={11} aria-hidden="true" /> {formatDate(issue.date)}
+                      </span>
                     </div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary dark:group-hover:text-secondary transition-colors">
                       {issue.title}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       {issue.preview}
                     </p>
-                    {issue.link && (
-                      <Link
-                        to={issue.link}
-                        className="inline-flex items-center mt-3 text-sm font-semibold text-secondary-dark dark:text-secondary hover:underline"
-                      >
-                        Read issue <ArrowRight size={13} className="ml-1" />
-                      </Link>
-                    )}
+                    <span className="inline-flex items-center mt-3 text-sm font-semibold text-secondary-dark dark:text-secondary group-hover:underline">
+                      Read issue <ArrowRight size={13} className="ml-1" aria-hidden="true" />
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
           <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-            Subscribe above to get each issue in your inbox the day it publishes.
+            Subscribe above to get each new issue in your inbox.
           </p>
         </div>
       </Section>

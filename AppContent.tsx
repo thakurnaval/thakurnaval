@@ -116,6 +116,7 @@ import AgenticDevOpsPlaybook from './pages/cognitiveops/AgenticDevOpsPlaybook';
 import AgenticDevOpsKit from './pages/cognitiveops/AgenticDevOpsKit';
 import CognitiveOpsLayer from './pages/cognitiveops/CognitiveOpsLayer';
 import Newsletter from './pages/Newsletter';
+import NewsletterIssue from './pages/newsletter/NewsletterIssue';
 
 // Explore Subpages
 import BookSummaries from './pages/explore/BookSummaries';
@@ -308,6 +309,7 @@ const AppContent: React.FC = () => (
         <Route path="/cognitiveops/agentic-devops/implementation-kit" element={<AgenticDevOpsKit />} />
         <Route path="/cognitiveops/layers/:slug" element={<CognitiveOpsLayer />} />
         <Route path="/newsletter" element={<Newsletter />} />
+        <Route path="/newsletter/:slug" element={<NewsletterIssue />} />
 
         {/* Core Pages */}
         <Route path="/about" element={<About />} />
