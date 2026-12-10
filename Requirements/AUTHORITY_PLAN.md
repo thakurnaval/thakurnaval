@@ -5,7 +5,7 @@
 
 ## Status at 24 Nov 2026
 
-This is the strategy document. Website tasks live in `MASTER_ACTION_PLAN.md` and are not repeated here. Items marked *(to confirm)* happen off-site and can't be checked from this repo.
+This is the strategy document. Website tasks live in `MASTER_ACTION_PLAN.md`, and open to-dos are GitHub Issues on the nThakur-dot-com project board; neither is repeated here. Items marked *(to confirm)* happen off-site and can't be checked from this repo.
 
 **Website: ahead of plan**
 - 8 assessments live, each with per-pillar results, layer-specific recommendations and a PDF report (the Q1 2027 "result pages" deliverable).
@@ -552,11 +552,10 @@ Track these numbers monthly. Review quarterly against milestones.
 
 | Document | Scope | Relationship to this plan |
 |----------|-------|--------------------------|
-| `MASTER_ACTION_PLAN.md` | Task-level build work for the website | Task execution layer — implements the website actions in Section 4.1 |
-| `SPEC_KIT.md` | Technical spec for nthakur.com | Engineering reference — not an authority plan input |
+| `MASTER_ACTION_PLAN.md` | Website plan, status and decisions | Execution layer — implements the website actions in Section 4.1 |
+| GitHub Issues (project nThakur-dot-com) | Every open to-do, labelled `site`, `content`, `needs-naval`, `later` | Where work is tracked and closed by pull requests |
 | `SpeakerProfile.md` | Speaker bio, abstracts, past appearances | Content library for Sessionize strategy in Section 4.3 |
 | `MEASUREMENT.md` | GA4 events, consent, Search Console setup | How the website metrics in Section 8 are collected |
-| `CONTENT_REVIEW.md` | Review list of guides and plans on the site | Source material for articles and newsletter issues |
 | `PRACTITIONERS_25.md` | The 25 core mental models | Source material for LinkedIn posts and X threads |
 | `ARTICLE_TEMPLATE.md` | Structure for new articles | Use for every article in Section 4.1 |
 | This document | Authority strategy across all 5 channels | The strategy layer. Informs what to build, write, and submit |

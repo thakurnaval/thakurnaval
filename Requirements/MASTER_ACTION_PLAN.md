@@ -1,7 +1,7 @@
 # Naval Thakur — Master Action Plan
-*Last updated: 24 November 2026*
+*Last updated: 10 December 2026*
 
-This is the single source of truth for all outstanding action items across the website, LinkedIn, content, assessments, and newsletter. Check items off as they're completed.
+This file holds the plan: priorities, status and decisions across the website, LinkedIn, content, assessments and newsletter. **Open to-dos live in [GitHub Issues](https://github.com/thakurnaval/thakurnaval/issues) on the project board nThakur-dot-com**, labelled `site`, `content`, `needs-naval`, `tech-debt`, `performance` and `later`. A pull request closes its issue; this file links to the issues instead of repeating them.
 
 ---
 
@@ -10,7 +10,7 @@ This is the single source of truth for all outstanding action items across the w
 | Area | Status |
 |------|--------|
 | Website — core platform | ✅ Complete |
-| Website — social proof | ⏳ No real testimonials yet: placeholder quotes removed from the home page (Dec 2026) |
+| Website — social proof | ⏳ No real testimonials yet: placeholder quotes removed from the home page (Dec 2026) · [#25](https://github.com/thakurnaval/thakurnaval/issues/25) |
 | Website — assessments | ✅ All 8 built + hub page at `/assessments` |
 | Website — assessment separation | ✅ DevOps standalone · CognitiveOps standalone at `/cognitiveops/assessment` |
 | Website — SEO/AEO | ✅ FAQPage + Article JSON-LD on all 4 articles · HowTo on 2 articles |
@@ -18,20 +18,23 @@ This is the single source of truth for all outstanding action items across the w
 | Website — newsletter archive | ✅ Newsletter page built at `/newsletter` · 6 upcoming issues listed |
 | Website — Sessionize integration | ✅ Added to Talks page + WorkWithMe page |
 | LinkedIn — tagline & About | ✅ Content ready — apply manually |
-| LinkedIn — Featured section | 🔲 Not updated |
+| LinkedIn — Featured section | 🔲 Not updated · [#29](https://github.com/thakurnaval/thakurnaval/issues/29) |
 | Content publishing | ✅ 11 articles live (7 Nov 2026 articles approved) — next titles in `ARTICLE_BACKLOG.md` |
 | Website — brand | ✅ DevOpsism emblem as logo and favicon; profile photo at `gallery/profile.jpg`; unused images removed |
-| Newsletter issues | 🔲 6 draft topics identified — none written |
-| Conference CFP | 🔲 Not submitted |
+| Newsletter issues | 🔲 6 draft topics identified — none written · [#22](https://github.com/thakurnaval/thakurnaval/issues/22) |
+| Conference CFP | 🔲 Not submitted · [#24](https://github.com/thakurnaval/thakurnaval/issues/24) · [#30](https://github.com/thakurnaval/thakurnaval/issues/30) |
 | Speaker profile (Sessionize) | ✅ Profile live + `SpeakerProfile.md` created |
-| SPEC_KIT.md | ✅ Created — full technical spec for the project |
 | CI/CD pipeline | ✅ Pipeline verified · Actions bumped to Node.js 24-compatible versions · `id: deploy` fix applied |
 | AUTHORITY_PLAN.md | ✅ Created — full authority building strategy across all 5 channels |
 | Website — digital products (Tier 1) | ✅ All 5 Tier 1 products live — CognitiveOps Playbook, 30 Days of FinOps, DevOps Roadmap, FinOps Cert Prep, 7 Cs of DevOps |
 | Website — digital products (Tier 2 free) | ✅ AI-Native SDLC Field Guide, DevSecOps Playbook, GenAI Adoption Framework, Terraform & Bicep templates (Nov 2026) |
 | Website — Free Resources hub | ✅ `/resources` lists every guide, template, assessment and library; in the Insights menu |
 | Website — assessment results | ✅ Pillar-by-pillar plans (80) in DevOps, FinOps, SecOps, GenAI and CognitiveOps results and PDFs |
-| Website — mental models | ✅ 214 models, all with detail; Practitioner's 25 pinned; 7 toolkits at `/explore/toolkits` |
+| Website — mental models | ✅ 240 models and 136 cognitive biases, each with its own page; filters in the URL; Practitioner's 25; 7 toolkits · bias–model pairs [#15](https://github.com/thakurnaval/thakurnaval/issues/15) |
+| Website — CognitiveOps depth | ✅ A page per layer (`/cognitiveops/layers/*`), comparison matrix; Agentic DevOps model, gated playbook, kit interest capture (Dec 2026) · paid kit [#36](https://github.com/thakurnaval/thakurnaval/issues/36) |
+| Website — performance | ✅ Bundle split per route (Dec 2026); Lighthouse re-run [#13](https://github.com/thakurnaval/thakurnaval/issues/13) |
+| Website — tech debt | 🔲 One constant for the form URL [#17](https://github.com/thakurnaval/thakurnaval/issues/17) · forms report real failures [#18](https://github.com/thakurnaval/thakurnaval/issues/18) · ESLint [#19](https://github.com/thakurnaval/thakurnaval/issues/19) |
+| Off-site — recognition and Topmate | 🔲 MVP nomination and other targets [#31](https://github.com/thakurnaval/thakurnaval/issues/31) · Topmate profile [#32](https://github.com/thakurnaval/thakurnaval/issues/32) |
 | Website — premium report | 🟡 Interest capture live at `/cognitiveops/premium-report`; build on first customer request |
 | Website — DevOpsism page | ✅ Book page + early-reader list at `/devopsism` |
 | Website — projects | ✅ GaadiGanit live at gg.nthakur.com; home page shows 4 projects |
@@ -46,11 +49,7 @@ This is the single source of truth for all outstanding action items across the w
 
 ### P0 — Real Testimonials ⏳ OPEN
 The quotes that were on the home page were placeholders with invented attributions, so they were removed in Dec 2026 along with the `Testimonials` component. Bring the section back only with real, permissioned quotes.
-- [ ] Collect 3–5 written quotes from colleagues, mentees, or C-suite peers, with permission to publish name, title and company
-  - Target: one senior peer (director/VP level), one team member, one mentee
-  - Suggested ask: "3 sentences on working together and one specific result"
-- [ ] Re-add a testimonials section to the home page (restore `components/Testimonials.tsx` from git history as a starting point)
-- [ ] Replace the "Mentored by Naval?" invitation on `/community` with real mentee outcomes
+- → Tracked in [#25](https://github.com/thakurnaval/thakurnaval/issues/25)
 
 ### P2 — Project Logos (BookEx + TrueNorth) ✅ COMPLETE
 - [x] Logos in `public/assets/img/gallery/` and wired into `PROJECTS` (see Completed table)
@@ -93,15 +92,10 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 ### Immediate (this week)
 - [x] Apply the new tagline: *"Transforming Enterprises Through DevSecOps, FinOps & GenAI | Practice Manager, SLB | Thought Leader & Practitioner | 39+ Certifications | 3,500+ Followers | nThakur.com"*
 - [x] Apply the new About section (rewritten version from April 2026 session)
-- [ ] Update LinkedIn Featured section with:
-  - Link to `/cognitiveops`
-  - Link to best published article on nthakur.com
-  - Link to `/assessments` (new — good lead gen hook: "Find your maturity layer")
-  - Link to speaker kit PDF
+- → Tracked in [#29](https://github.com/thakurnaval/thakurnaval/issues/29)
 
 ### Testimonials / Social Proof
-- [ ] DM 5–8 former colleagues requesting a written LinkedIn recommendation
-  - Targets: SLB peers, Genpact leadership, mentees with career outcomes to cite
+- → Tracked in [#29](https://github.com/thakurnaval/thakurnaval/issues/29)
 
 ---
 
@@ -115,7 +109,7 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 - Nov 2026, one per toolkit (sources in `content/articles/*.md`, regenerate with `node scripts/generate-article.mjs`): BlamelessIncidentReview, ArchitectureDecisionRecords, PlatformEngineeringStrategy, BetterTechnicalReviewsAndMeetings, MonthlyFinopsCostReview, ChoosingAiUseCases, TeamHealthCheck. *(Reviewed and approved by Naval, 25 Nov 2026.)*
 
 ### Next Articles — Keep the Cadence
-- [ ] Article 12 — next piece. Still missing from the Q3 plan: a SecOps and a CognitiveOps article.
+- → Tracked in [#20](https://github.com/thakurnaval/thakurnaval/issues/20) · [#21](https://github.com/thakurnaval/thakurnaval/issues/21)
 - Titles, order and search targets for future articles: **`ARTICLE_BACKLOG.md`** (38 titles, about 19 months at 2 a month, including 7 on AI-native engineering and 6 on AI tooling ecosystems and tokenomics). Write from the top.
 
 ### Ongoing Content Cadence
@@ -149,12 +143,7 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 
 ### YouTube channel launch — when ready *(parked; reviewed 25 Nov 2026)*
 The old DevOpsism channel art and 39-second intro video were reviewed and deleted from the site. Recreate them before launch:
-- [ ] **Decide the name.** A personal name ("Naval Thakur") builds authority faster than a concept name; use DevOpsism as the show or series title, which also supports the book. The site already links to a YouTube channel (footer): check whether to reuse it.
-- [ ] **Banner (2560×1440).** Keep everything important inside the central ~1546×423 px safe area; phones and laptops crop the rest. Use the X logo, not the old Twitter bird, or drop it. Use one handle everywhere (the site uses `@nthakur_dot_com`; old art said `@DevOpsism`). Don't promise "New Video Every Week" unless that is the real pace. Pick one palette across banner, site and logo (site: deep blue #271789 + turquoise #00f1d4; logo: DevOpsism emblem).
-- [ ] **Intro.** A 3–5 second logo sting at most, or none: open each video with the hook instead. Viewers decide in the first 5–10 seconds.
-- [ ] **Channel trailer (30–60 s).** Naval on camera: who the channel is for and what they'll get. Not slides.
-- [ ] **Rights.** Use only graphics and music you're licensed for (the old intro used stock-looking icons and a music track).
-- [ ] **First five videos**, each paired with an article from `ARTICLE_BACKLOG.md`: From DevOps to CognitiveOps (#1) · Why FinOps Efforts Fail After the First Savings Win (#3) · How to Measure DevOps Maturity Without Gaming the Metrics (#4) · The Autonomy Slider (#26) · Tokenomics: The FinOps of LLMs (#37).
+- → Tracked in [#33](https://github.com/thakurnaval/thakurnaval/issues/33)
 
 ---
 
@@ -163,12 +152,7 @@ The old DevOpsism channel art and 39-second intro video were reviewed and delete
 Six draft topics are ready. The goal is one issue every 2 weeks, under 5 minutes to read.
 
 ### Draft Issues
-- [ ] **Issue 1** — From DevOps to CognitiveOps: What Changes, Really?
-- [ ] **Issue 2** — Why Most FinOps Efforts Fail After the First Savings Win
-- [ ] **Issue 3** — How to Measure DevOps Maturity Without Gaming the Metrics
-- [ ] **Issue 4** — The Hidden Cost of "Good Enough" Cloud Architecture
-- [ ] **Issue 5** — What Enterprise Teams Get Wrong About GenAI in Operations
-- [ ] **Issue 6** — The Real ROI of Well-Architected Reviews
+- → Tracked in [#22](https://github.com/thakurnaval/thakurnaval/issues/22)
 
 **Issue template:**
 1. Subject line
@@ -178,8 +162,7 @@ Six draft topics are ready. The goal is one issue every 2 weeks, under 5 minutes
 5. One CTA (reply, subscribe, or book time)
 
 **Build tasks:**
-- [ ] Write all 6 issues as drafts (Word/Notion/anywhere)
-- [ ] Publish to email list via existing Google Apps Script setup
+- → Tracked in [#22](https://github.com/thakurnaval/thakurnaval/issues/22)
 - [x] Add newsletter archive page to site (see Section 1 P3)
 
 ---
@@ -192,10 +175,7 @@ Six draft topics are ready. The goal is one issue every 2 weeks, under 5 minutes
 - ✅ 8 sessions catalogued in `Requirements/SpeakerProfile.md`
 
 ### Target Events (pick 1–2 this year)
-- [ ] **FinOps X** — FinOps practitioner community, high fit for cloud cost angle
-- [ ] **DevOps Enterprise Summit** — transformation + CognitiveOps narrative
-- [ ] **KubeCon India / CNCF local chapters** — GenAI + DevOps intersection
-- [ ] **Google Cloud Next** — GenAI Leader cert is a strong credential anchor
+- → Tracked in [#24](https://github.com/thakurnaval/thakurnaval/issues/24) · [#30](https://github.com/thakurnaval/thakurnaval/issues/30)
 
 **Suggested CFP angle:** *"From DevOps to CognitiveOps: What the Next 5 Years Look Like"*  
 This positions Naval as ahead of the industry conversation rather than reporting on it.
@@ -214,7 +194,7 @@ Ordered by effort-to-impact. Build Tier 1 first — these come directly from exi
 - [x] **7 Cs of DevOps Mini-Guide** — Based on the 2018 internal session. Short, shareable PDF. Live at `/devops/7cs`.
 
 ### Tier 2 — Medium effort
-- [ ] **Premium CognitiveOps Assessment Report** — Enhanced version of the existing assessment with team scoring, benchmarking, and a detailed PDF. Priced at $199–$499 per report. *Interest capture live at `/cognitiveops/premium-report` (Nov 2026); build the product when the first customer asks. Open decisions: payment provider, price tiers, team-scoring storage, benchmark data.*
+- → Tracked in [#35](https://github.com/thakurnaval/thakurnaval/issues/35)
 - [x] **DevSecOps Playbook** — Free, email-gated 6-page PDF. Live at `/secops/devsecops-playbook` (Nov 2026).
 - [x] **GenAI Adoption Framework for Enterprise Teams** — Free, email-gated 5-page PDF. Live at `/genai/adoption-framework` (Nov 2026).
 - [x] **IaC Starter Templates** — Five Terraform/Bicep/GitHub Actions starters with copy and download, email-gated. Live at `/architecture/iac-templates` (Nov 2026).
@@ -222,15 +202,10 @@ Ordered by effort-to-impact. Build Tier 1 first — these come directly from exi
 - [x] **Detailed assessment results** — Pillar-by-pillar plans in the five flagship assessments (results screen and PDF).
 
 ### Tier 3 — Courses (high effort, recurring revenue)
-- [ ] **CognitiveOps Foundations** ($99–$199)
-- [ ] **FinOps for Engineers** ($149–$249)
-- [ ] **DevSecOps in Practice** ($149–$299)
-- [ ] **GenAI for Engineering Leaders** ($199–$299)
+- → Tracked in [#37](https://github.com/thakurnaval/thakurnaval/issues/37)
 
 ### Tier 4 — Subscription / Community (ongoing)
-- [ ] **CognitiveOps Brief — Paid tier** ($10–$20/month) — Premium issues with deeper case studies
-- [ ] **Monthly Office Hours** ($29–$49/month) — Small group Q&A
-- [ ] **Private Slack / Discord community** ($15–$25/month)
+- → Tracked in [#37](https://github.com/thakurnaval/thakurnaval/issues/37)
 
 **Recommended sequence:** Playbook → 30 Days of FinOps → FinOps Cert Prep → Premium Report → Paid Newsletter
 
@@ -268,13 +243,7 @@ DevOps is not a toolchain. It is not a job title. It is an operating philosophy 
 
 ### Action Items
 
-- [ ] Write a one-page book proposal (audience, premise, differentiation, why now)
-- [ ] Draft Chapter 1 — "The Philosophy Before the Pipeline" (3,000–5,000 words)
-- [ ] Draft Chapter 3 — CognitiveOps chapter (can pull from existing site content)
-- [ ] Draft Chapter 8 — Seven Habits (can pull from PUNKS-2019 session notes)
-- [ ] Decide: self-publish (Amazon KDP) vs. traditional publisher (Wiley, O'Reilly, Packt)
-- [ ] Research comparable titles (The Phoenix Project, Team Topologies, Accelerate) for positioning
-- [ ] Write sample chapter for O'Reilly or Packt submission if going traditional
+- → Tracked in [#23](https://github.com/thakurnaval/thakurnaval/issues/23)
 - [x] Register nthakur.com/devopsism page — live early as a book-in-progress page with outline and early-reader list (Nov 2026)
 
 ### Notes
@@ -292,20 +261,18 @@ The site now has a lot of free content and lead capture. The next phase is makin
 - [x] Add a Privacy Policy page (`/privacy`): what is collected (emails, assessment answers, phone on the contact form, GA4 analytics), why, where it is stored (Google Sheets via Apps Script), retention, and how to request deletion. Cover India's DPDP Act 2023 and GDPR for EU visitors.
 - [x] Cookie/analytics consent banner — GA4 loads only after "Accept analytics" (Consent Mode); "Cookie settings" in the footer.
 - [x] Consent wording under every email form (18 forms), linking to the privacy policy.
-- [ ] Check the Google Apps Script sends notifications only to contact@nthakur.com. *(Naval — the script isn't in this repo)*
+- → Tracked in [#27](https://github.com/thakurnaval/thakurnaval/issues/27)
 - [x] Privacy Policy wording reviewed and approved by Naval (25 Nov 2026).
 
 ### PARKED — Email that actually nurtures leads *(until 50 leads or newsletter sign-ups; decided 24 Nov 2026)*
-- [ ] Move subscribers from the Google Sheet to an email platform (e.g. MailerLite, Buttondown, Kit) with double opt-in and real unsubscribe links (the forms already promise "unsubscribe anytime").
-- [ ] Welcome sequence of 4–5 emails per lead source: deliver the guide, link the matching assessment, a relevant toolkit, an invitation to book time.
-- [ ] Tag each lead by source (which guide or assessment) so follow-ups are relevant.
+- → Tracked in [#34](https://github.com/thakurnaval/thakurnaval/issues/34)
 
 ### P1 — Measurement
 - [x] GA4 events: `generate_lead` (with `lead_source`) on every form, `file_download` on every PDF and template — see `MEASUREMENT.md`.
 - [x] In GA4: `generate_lead` is a key event (no default value), `lead_source` / `file_name` custom dimensions, 14-month retention, Enhanced measurement duplicates off. Verified through the API (24 Nov 2026).
 - [x] Google Search Console: nthakur.com verified and sitemap submitted (24 Nov 2026).
 - [x] Search Console linked to GA4 (24 Nov 2026).
-- [ ] Early December: check Search Console → Pages for indexing errors and Sitemaps for "Success" with 123 discovered URLs.
+- → Tracked in [#28](https://github.com/thakurnaval/thakurnaval/issues/28)
 - [x] Monthly review template in `MEASUREMENT.md` (first review: early December 2026).
 
 ### P2 — Performance and robustness
@@ -313,8 +280,8 @@ The site now has a lot of free content and lead capture. The next phase is makin
 - [x] Content-Security-Policy added in **report-only** mode, plus HSTS and Permissions-Policy.
 - [x] CSP switched to enforcing (Nov 2026). `e2e/csp.spec.ts` loads all 123 pages with the nginx.conf policy enforced and fails on any violation; it found GA4 posting to `www.google.com/g/collect`, now allowed (enforcing without it would have stopped GA recording).
 - [x] Lighthouse and accessibility pass (Nov 2026). axe (WCAG 2.1 AA) now clean on 7 key pages in light/dark, desktop/mobile (`e2e/a11y.spec.ts`): contrast fixes (secondary-dark darkened to #007a6d, small grey text), inline links underlined, heading order, link text. Lighthouse mobile: accessibility 98–100, best practices 100, SEO 92–100. Found the site was re-rendering every page from scratch instead of hydrating the prerendered HTML; fixed (blocking time 520→150 ms home, 3,800→340 ms assessment, locally). Broken favicon fixed.
-- [ ] Re-run Lighthouse on nthakur.com after the next deploy to confirm the LCP gain (before: home 82, DevOps assessment 67 with 6.9 s LCP).
-- [ ] Performance: the site ships one 2.3 MB JS bundle (660 KB gzipped) for every page. Split it per route (lazy-load pages on the client, keep eager imports for prerendering) — the biggest remaining performance win.
+- → Tracked in [#13](https://github.com/thakurnaval/thakurnaval/issues/13)
+- [x] Bundle split per route (PR #9, Dec 2026): entry bundle 660 KB → 86 KB gzipped; each page loads its own chunk.
 - [x] Build-time checks (`npm run check`, run in the Docker build): CSS coverage, internal links and anchors, CSP hashes.
 - [x] Playwright smoke tests (Nov 2026): `npm run build` then `npm run test:e2e`. 13 tests on desktop and mobile Chrome: key pages render without errors, home shows the 4 latest articles, consent Decline loads no analytics, DevOps assessment through to results, gated guide unlock. Lead capture and GA are stubbed, so tests never write to the Sheet. Now 189 tests incl. accessibility and CSP, served by `scripts/serve-dist.mjs` (same file resolution and 404 handling as nginx), and run in CI: the deploy job waits for the `test` job.
 - [x] 404 page (Nov 2026): catch-all NotFound route prerendered to `dist/404.html`; nginx returns a real 404 (verified in nginx:alpine). Unknown toolkit slugs use it too.
@@ -325,13 +292,13 @@ The site now has a lot of free content and lead capture. The next phase is makin
 ### P2 — Content structure and SEO
 - [x] Interlink: "Keep going" block on the 7 topic pages — guides, assessment, toolkit, mental models. Toolkits link back to topic pages.
 - [x] Thin pages expanded (Nov 2026): all 46 topic sub-pages now 600–860 words (shared `TopicArticle` layout, data in `*Topics.ts`); the 6 main topic pages 600+ (`PillarIntro`); the 8 assessments 306–331 (`AssessmentIntro`, below the Start button).
-- [ ] Still under 600 words, lower priority: /contact, /gallery, /explore/toolkits, /articles, /case-studies (needs real details), /explore/certifications, the 4 gated guides (292–487, mostly behind the email gate by design), /projects, /assessments, /resources, /talks, /devopsism. Expand only where the page is meant to rank.
+- → Tracked in [#14](https://github.com/thakurnaval/thakurnaval/issues/14)
 - [x] Each toolkit links to its article ("Read the article" on the toolkit page), and each article links back to its toolkit.
-- [ ] Publish the 2 case studies from AUTHORITY_PLAN.md (Section 3 / month-6 milestone). *(Needs Naval's real engagement details)*
+- → Tracked in [#26](https://github.com/thakurnaval/thakurnaval/issues/26)
 - [x] Each toolkit turned into an article (Nov 2026). Newsletter issues can be cut from these articles.
 
 ### PARKED — Data for the premium report *(until 50 leads or newsletter sign-ups)*
-- [ ] With consent, store anonymised assessment scores so real benchmarks exist when the premium report is built.
+- → Tracked in [#16](https://github.com/thakurnaval/thakurnaval/issues/16)
 
 ---
 
@@ -351,7 +318,6 @@ These items are done. Listed here for context only.
 | SEO/AEO — HowTo schemas on FinOps cert article and Gamifying DevOps article | Apr 2026 |
 | SEO/AEO — SimplePage.tsx extended with `structuredData` and `type` props | Apr 2026 |
 | SEO/AEO — Projects.tsx SEO component added (was missing entirely) | Apr 2026 |
-| SPEC_KIT.md created — full 15-section technical specification | Apr 2026 |
 | Gallery — 24 real event photos, all stock removed | Apr 2026 |
 | Talks page — 20+ real appearances with venues and audiences | Apr 2026 |
 | Certifications page — 39+ certs with badges and Credly links | Apr 2026 |
@@ -397,7 +363,7 @@ These items are done. Listed here for context only.
 | Experience updated to 20+ years everywhere; home shows 8 talks and 4 articles; broken article images fixed | Nov 2026 |
 | Menu: Insights now holds Mental Models, Toolkits, Book Summaries, Free Resources; `/resources` hub | Nov 2026 |
 | Mental models: 214 models by situation, all with detail; Practitioner's 25; 7 toolkits | Nov 2026 |
-| CONTENT_REVIEW.md and PRACTITIONERS_25.md in Requirements/ | Nov 2026 |
+| PRACTITIONERS_25.md in Requirements/ | Nov 2026 |
 | Privacy policy, analytics consent banner, privacy notes on all forms | Nov 2026 |
 | Compiled Tailwind, HSTS, CSP (report-only), build-time link/CSS/CSP checks | Nov 2026 |
 | GA4 lead and download events; MEASUREMENT.md | Nov 2026 |
