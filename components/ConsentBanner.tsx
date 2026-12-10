@@ -34,10 +34,16 @@ const ConsentBanner: React.FC = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (readChoice() === null) setOpen(true);
+    // Show the banner only once web fonts are ready: if it appears in the fallback font and
+    // then re-renders in Inter, its height changes, and Lighthouse counts that as layout shift.
+    let cancelled = false;
+    if (readChoice() === null) {
+      const fonts = typeof document !== 'undefined' && document.fonts ? document.fonts.ready : Promise.resolve();
+      fonts.then(() => { if (!cancelled) setOpen(true); }, () => { if (!cancelled) setOpen(true); });
+    }
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+    return () => { cancelled = true; window.removeEventListener(OPEN_CONSENT_EVENT, reopen); };
   }, []);
 
   if (!open) return null;

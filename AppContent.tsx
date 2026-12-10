@@ -130,6 +130,7 @@ import CloudComputingFundamentals from './pages/articles/CloudComputingFundament
 import GamifyingDevOpsPipeline from './pages/articles/GamifyingDevOpsPipeline';
 import SecOpsBridgingTheGap from './pages/articles/SecOpsBridgingTheGap';
 import BecomingFinOpsCertifiedPractitioner from './pages/articles/BecomingFinOpsCertifiedPractitioner';
+import DevopsToCognitiveops from './pages/articles/DevopsToCognitiveops';
 import TeamHealthCheck from './pages/articles/TeamHealthCheck';
 import ChoosingAiUseCases from './pages/articles/ChoosingAiUseCases';
 import MonthlyFinopsCostReview from './pages/articles/MonthlyFinopsCostReview';
@@ -269,6 +270,7 @@ const AppContent: React.FC = () => (
         <Route path="/articles/gamifying-devops-pipeline" element={<GamifyingDevOpsPipeline />} />
         <Route path="/articles/secops-bridging-the-gap" element={<SecOpsBridgingTheGap />} />
         <Route path="/articles/finops-certified-practitioner" element={<BecomingFinOpsCertifiedPractitioner />} />
+        <Route path="/articles/devops-to-cognitiveops" element={<DevopsToCognitiveops />} />
         <Route path="/articles/team-health-check" element={<TeamHealthCheck />} />
         <Route path="/articles/choosing-ai-use-cases" element={<ChoosingAiUseCases />} />
         <Route path="/articles/monthly-finops-cost-review" element={<MonthlyFinopsCostReview />} />

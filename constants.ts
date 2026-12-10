@@ -260,6 +260,13 @@ export const FEATURED_ARTICLES: ArticleProps[] = [
     tag: "Leadership",
     link: "/articles/team-health-check",
     image: "1522071820081-009f0129c71c"
+  },
+  {
+    title: "From DevOps to CognitiveOps: What Changes, Really?",
+    summary: "DevOps automated the work. CognitiveOps adds judgement to it. What actually changes for people, process and tooling as a team moves through the four layers.",
+    tag: "DevOps",
+    link: "/articles/devops-to-cognitiveops",
+    image: "1451187580459-43490279c0fa"
   }
 ];
 

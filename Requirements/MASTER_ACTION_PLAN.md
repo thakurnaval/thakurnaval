@@ -19,9 +19,9 @@ This file holds the plan: priorities, status and decisions across the website, L
 | Website — Sessionize integration | ✅ Added to Talks page + WorkWithMe page |
 | LinkedIn — tagline & About | ✅ Content ready — apply manually |
 | LinkedIn — Featured section | 🔲 Not updated · [#29](https://github.com/thakurnaval/thakurnaval/issues/29) |
-| Content publishing | ✅ 11 articles live (7 Nov 2026 articles approved) — next titles in `ARTICLE_BACKLOG.md` |
+| Content publishing | ✅ 12 articles live (7 Nov 2026 articles approved; "From DevOps to CognitiveOps" Dec 2026) — next titles in `ARTICLE_BACKLOG.md` |
 | Website — brand | ✅ DevOpsism emblem as logo and favicon; profile photo at `gallery/profile.jpg`; unused images removed |
-| Newsletter issues | 🔲 6 draft topics identified — none written · [#22](https://github.com/thakurnaval/thakurnaval/issues/22) |
+| Newsletter issues | 🟡 Issues 1–6 drafted in `content/newsletter/` (Dec 2026) — none sent · [#22](https://github.com/thakurnaval/thakurnaval/issues/22) |
 | Conference CFP | 🔲 Not submitted · [#24](https://github.com/thakurnaval/thakurnaval/issues/24) · [#30](https://github.com/thakurnaval/thakurnaval/issues/30) |
 | Speaker profile (Sessionize) | ✅ Profile live + `SpeakerProfile.md` created |
 | CI/CD pipeline | ✅ Pipeline verified · Actions bumped to Node.js 24-compatible versions · `id: deploy` fix applied |
@@ -280,7 +280,7 @@ The site now has a lot of free content and lead capture. The next phase is makin
 - [x] Content-Security-Policy added in **report-only** mode, plus HSTS and Permissions-Policy.
 - [x] CSP switched to enforcing (Nov 2026). `e2e/csp.spec.ts` loads all 123 pages with the nginx.conf policy enforced and fails on any violation; it found GA4 posting to `www.google.com/g/collect`, now allowed (enforcing without it would have stopped GA recording).
 - [x] Lighthouse and accessibility pass (Nov 2026). axe (WCAG 2.1 AA) now clean on 7 key pages in light/dark, desktop/mobile (`e2e/a11y.spec.ts`): contrast fixes (secondary-dark darkened to #007a6d, small grey text), inline links underlined, heading order, link text. Lighthouse mobile: accessibility 98–100, best practices 100, SEO 92–100. Found the site was re-rendering every page from scratch instead of hydrating the prerendered HTML; fixed (blocking time 520→150 ms home, 3,800→340 ms assessment, locally). Broken favicon fixed.
-- → Tracked in [#13](https://github.com/thakurnaval/thakurnaval/issues/13)
+- [x] Lighthouse re-run (Dec 2026, local production build served with gzip, mobile): home 98, DevOps assessment 97 (was 67, LCP 6.9 s → 2.1 s), Mental Models 87, Agentic DevOps 86; accessibility, best practices and SEO 100. Cookie banner layout shift and the unused animation library fixed. Closes [#13](https://github.com/thakurnaval/thakurnaval/issues/13).
 - [x] Bundle split per route (PR #9, Dec 2026): entry bundle 660 KB → 86 KB gzipped; each page loads its own chunk.
 - [x] Build-time checks (`npm run check`, run in the Docker build): CSS coverage, internal links and anchors, CSP hashes.
 - [x] Playwright smoke tests (Nov 2026): `npm run build` then `npm run test:e2e`. 13 tests on desktop and mobile Chrome: key pages render without errors, home shows the 4 latest articles, consent Decline loads no analytics, DevOps assessment through to results, gated guide unlock. Lead capture and GA are stubbed, so tests never write to the Sheet. Now 189 tests incl. accessibility and CSP, served by `scripts/serve-dist.mjs` (same file resolution and 404 handling as nginx), and run in CI: the deploy job waits for the `test` job.

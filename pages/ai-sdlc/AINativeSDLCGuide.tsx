@@ -166,16 +166,16 @@ const ANSWERS = [
 ];
 
 function readinessBand(score: number): { level: string; text: string } {
-  if (score >= 21) return { level: 'L4â€“L5 Â· Orchestrated', text: 'The foundations are in place. Your next step is closing the loop: let production signals start work, inside tiered autonomy.' };
-  if (score >= 15) return { level: 'L3â€“L4 Â· Augmented', text: 'Agents are doing real work. Invest in enforced guardrails and gates so you can safely stop watching every step.' };
-  if (score >= 8) return { level: 'L2â€“L3 Â· Assisted', text: 'Individuals are faster, but the process has not changed. Start with repo context files, plan-first and one-command tests.' };
-  return { level: 'L1â€“L2 Â· Manual', text: 'Start small: one repo, one context file, one agent-reviewed PR a day. Measure before and after.' };
+  if (score >= 21) return { level: 'L4–L5 · Orchestrated', text: 'The foundations are in place. Your next step is closing the loop: let production signals start work, inside tiered autonomy.' };
+  if (score >= 15) return { level: 'L3–L4 · Augmented', text: 'Agents are doing real work. Invest in enforced guardrails and gates so you can safely stop watching every step.' };
+  if (score >= 8) return { level: 'L2–L3 · Assisted', text: 'Individuals are faster, but the process has not changed. Start with repo context files, plan-first and one-command tests.' };
+  return { level: 'L1–L2 · Manual', text: 'Start small: one repo, one context file, one agent-reviewed PR a day. Measure before and after.' };
 }
 
 const NINETY_DAYS = [
-  { days: 'Days 1â€“30 Â· Foundations', items: ['Context files in your three busiest repos', 'One command each for build, test, lint', 'Plan-first as a team norm', 'Automated first-pass review on one repo', 'Baseline DORA plus first-pass merge rate'] },
-  { days: 'Days 31â€“60 Â· Guardrails', items: ['Intent and spec templates; standards written as skills', 'Hooks for secrets, protected paths and test edits', 'Agent identity, branch protection, no self-approval', 'Review policy file with severity and a nit cap'] },
-  { days: 'Days 61â€“90 Â· Close one loop', items: ['Eval suite for the agent setup, run on every config change', 'Autonomy tiered by environment; production gate enforced', 'One deterministic detector (e.g. CI failure rate) that triggers diagnosis', 'Report the before/after numbers to leadership'] },
+  { days: 'Days 1–30 · Foundations', items: ['Context files in your three busiest repos', 'One command each for build, test, lint', 'Plan-first as a team norm', 'Automated first-pass review on one repo', 'Baseline DORA plus first-pass merge rate'] },
+  { days: 'Days 31–60 · Guardrails', items: ['Intent and spec templates; standards written as skills', 'Hooks for secrets, protected paths and test edits', 'Agent identity, branch protection, no self-approval', 'Review policy file with severity and a nit cap'] },
+  { days: 'Days 61–90 · Close one loop', items: ['Eval suite for the agent setup, run on every config change', 'Autonomy tiered by environment; production gate enforced', 'One deterministic detector (e.g. CI failure rate) that triggers diagnosis', 'Report the before/after numbers to leadership'] },
 ];
 
 const SCHEMA = {
@@ -183,7 +183,7 @@ const SCHEMA = {
   '@graph': [
     {
       '@type': 'Article',
-      headline: 'The AI-Native SDLC Field Guide â€” Free PDF',
+      headline: 'The AI-Native SDLC Field Guide — Free PDF',
       description: 'How to run the software lifecycle with AI agents: a 5-level maturity model across Plan, Design, Build, Test, Release and Operate, a three-layer control model, metrics and a 90-day plan.',
       author: { '@type': 'Person', name: 'Naval Thakur', url: 'https://nthakur.com/about' },
       url: PAGE_URL,
@@ -220,7 +220,7 @@ function stageBlock(s: Stage, i: number): string {
   </div>`;
 }
 
-const footer = (n: number) => `<div class="footer"><span>The AI-Native SDLC Field Guide Â· nthakur.com Â· Â© Naval Thakur 2026</span><span>Page ${n}</span></div>`;
+const footer = (n: number) => `<div class="footer"><span>The AI-Native SDLC Field Guide · nthakur.com · © Naval Thakur 2026</span><span>Page ${n}</span></div>`;
 
 function generateFieldGuidePDF(email: string) {
   const win = window.open('', '_blank');
@@ -228,7 +228,7 @@ function generateFieldGuidePDF(email: string) {
   if (!win) return;
   const ladderRows = STAGES.map(s => `<tr><td class="ladder-stage">${esc(s.name)}</td>${s.ladder.map((c, i) => `<td class="lv${i + 1}">${esc(c)}</td>`).join('')}</tr>`).join('');
   win.document.write(`<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>The AI-Native SDLC Field Guide â€” Naval Thakur</title>
+<html lang="en"><head><meta charset="UTF-8"><title>The AI-Native SDLC Field Guide — Naval Thakur</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; font-size: 11.5px; line-height: 1.55; }
@@ -274,11 +274,11 @@ function generateFieldGuidePDF(email: string) {
 </style></head><body>
 
 <div class="cover">
-  <div class="tag">Field guide Â· AI in the SDLC</div>
+  <div class="tag">Field guide · AI in the SDLC</div>
   <h1>The AI-Native<br>SDLC Field Guide</h1>
   <p>How to run Plan, Design, Build, Test, Release and Operate with AI agents, without losing control, quality or accountability.</p>
   <div class="rule"></div>
-  <div class="by">By <strong>Naval Thakur</strong> Â· nthakur.com</div>
+  <div class="by">By <strong>Naval Thakur</strong> · nthakur.com</div>
   <div class="by" style="margin-top:8px">Prepared for: <strong>${esc(email)}</strong></div>
 </div>
 
@@ -287,7 +287,7 @@ function generateFieldGuidePDF(email: string) {
   <p>Agents can turn a clear plan into working, tested code in hours. Most organisations have not changed anything around that step: requirements still pass through workshops, reviews still assume a person wrote every line, and change boards still meet weekly. The constraint has moved from writing code to deciding, reviewing and releasing it.</p>
   <p>An AI-native SDLC keeps the control objectives you already have (traceability, separation of duties, quality gates) and changes how they are enforced. The line becomes a loop, and each stage hands the next a file it can act on:</p>
   <div class="loop">
-    <span class="chip">intent.md</span><span class="arrow">â†’</span><span class="chip">spec.md</span><span class="arrow">â†’</span><span class="chip">plan.md</span><span class="arrow">â†’</span><span class="chip">change + tests</span><span class="arrow">â†’</span><span class="chip">PR record</span><span class="arrow">â†’</span><span class="chip">incident</span><span class="arrow">â†º</span>
+    <span class="chip">intent.md</span><span class="arrow">→</span><span class="chip">spec.md</span><span class="arrow">→</span><span class="chip">plan.md</span><span class="arrow">→</span><span class="chip">change + tests</span><span class="arrow">→</span><span class="chip">PR record</span><span class="arrow">→</span><span class="chip">incident</span><span class="arrow">↺</span>
   </div>
   <h3>Seven principles</h3>
   ${PRINCIPLES.map((p, i) => `<div class="principle"><b>${i + 1}. ${esc(p.title)}</b>${esc(p.body)}</div>`).join('')}
@@ -330,7 +330,7 @@ function generateFieldGuidePDF(email: string) {
     <li><b>Systems of record:</b> if Jira, ServiceNow or a requirements tool is the record auditors accept, keep it, and link each artifact to its record ID (and the record to the commit). Decide one source of truth per artifact.</li>
   </ul>
   <h3>Readiness check</h3>
-  <p>Score 2 for yes, 1 for partly, 0 for no. 21+ â‰ˆ L4â€“L5 Â· 15â€“20 â‰ˆ L3â€“L4 Â· 8â€“14 â‰ˆ L2â€“L3 Â· under 8 â‰ˆ L1â€“L2.</p>
+  <p>Score 2 for yes, 1 for partly, 0 for no. 21+ ≈ L4–L5 · 15–20 ≈ L3–L4 · 8–14 ≈ L2–L3 · under 8 ≈ L1–L2.</p>
   <table class="check">${READINESS.map((q, i) => `<tr><td>${i + 1}. ${esc(q)}</td><td class="box">â˜ 2</td><td class="box">â˜ 1</td><td class="box">â˜ 0</td></tr>`).join('')}</table>
   ${footer(6)}
 </div>
@@ -388,7 +388,7 @@ const AINativeSDLCGuide: React.FC = () => {
   return (
     <>
       <SEO
-        title="The AI-Native SDLC Field Guide â€” Free PDF | Naval Thakur"
+        title="The AI-Native SDLC Field Guide — Free PDF | Naval Thakur"
         description="Run Plan, Design, Build, Test, Release and Operate with AI agents without losing control: a 5-level maturity ladder, the advise-enforce-approve control model, metrics and a 90-day plan. Free PDF."
         structuredData={SCHEMA}
       />
@@ -400,14 +400,14 @@ const AINativeSDLCGuide: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="eyebrow mb-6">
-                <Repeat size={14} /> Free PDF Â· Field Guide
+                <Repeat size={14} /> Free PDF · Field Guide
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">The AI-Native SDLC Field Guide</h1>
               <p className="text-xl text-slate-200 leading-relaxed mb-6">
                 Code is cheap now. Decisions are not. A practical guide to running the whole software lifecycle with AI agents, and keeping control, quality and accountability while you do it.
               </p>
               <div className="space-y-2">
-                {['5-level maturity ladder across all six SDLC stages', 'The advise Â· enforce Â· approve control model', 'Per-stage artifacts, controls, metrics and traps', 'Readiness checklist and a 90-day adoption plan'].map(item => (
+                {['5-level maturity ladder across all six SDLC stages', 'The advise · enforce · approve control model', 'Per-stage artifacts, controls, metrics and traps', 'Readiness checklist and a 90-day adoption plan'].map(item => (
                   <div key={item} className="flex items-center gap-2 text-sm text-slate-300">
                     <CheckCircle2 size={14} className="text-secondary shrink-0" /> {item}
                   </div>
@@ -457,7 +457,7 @@ const AINativeSDLCGuide: React.FC = () => {
                       )}
                     </div>
                     <button type="submit" disabled={status === 'submitting'} className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors disabled:opacity-70">
-                      {status === 'submitting' ? <><Loader2 className="animate-spin" size={16} /> Unlockingâ€¦</> : <><Download size={16} /> Download the Field Guide</>}
+                      {status === 'submitting' ? <><Loader2 className="animate-spin" size={16} /> Unlocking…</> : <><Download size={16} /> Download the Field Guide</>}
                     </button>
                   </form>
 <PrivacyNote />
@@ -480,7 +480,7 @@ const AINativeSDLCGuide: React.FC = () => {
             {['intent.md', 'spec.md', 'plan.md', 'change + tests', 'PR record', 'incident'].map((a, i, arr) => (
               <React.Fragment key={a}>
                 <span className="px-3 py-1.5 rounded-full bg-primary text-white dark:bg-secondary dark:text-primary text-xs font-bold font-mono">{a}</span>
-                <span className="text-primary dark:text-secondary font-bold">{i < arr.length - 1 ? 'â†’' : 'â†º'}</span>
+                <span className="text-primary dark:text-secondary font-bold">{i < arr.length - 1 ? '→' : '↺'}</span>
               </React.Fragment>
             ))}
           </div>
@@ -498,7 +498,7 @@ const AINativeSDLCGuide: React.FC = () => {
       {/* Control model */}
       <Section bg="gray">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><ShieldCheck className="text-primary dark:text-secondary" /> Advise Â· Enforce Â· Approve</h2>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><ShieldCheck className="text-primary dark:text-secondary" /> Advise · Enforce · Approve</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">Every control around an agent is one of three kinds. Most failed rollouts rely on the first alone.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {CONTROL_LAYERS.map(l => (

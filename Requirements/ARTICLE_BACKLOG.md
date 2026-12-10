@@ -18,7 +18,6 @@ These fill the gaps the plans name: CognitiveOps and SecOps, plus newsletter iss
 
 | # | Title | Domain | Search target | Links to | Reuse | Needs from Naval |
 |---|-------|--------|---------------|----------|-------|------------------|
-| 1 | From DevOps to CognitiveOps: What Changes, Really? | CognitiveOps | cognitiveops maturity model | /cognitiveops, /cognitiveops/assessment, /talks/devops-to-cognitiveops | NL 1 · CFP talk · Book ch 3 | One team you saw move from automated to intelligent |
 | 2 | Cognitive DevSecOps: Security That Reasons, Not Just Scans | SecOps | cognitive devsecops | /secops/cognitive-devsecops, /secops/devsecops-playbook, /secops/assessment | Book ch 6 | A pipeline security finding that a rules-only scan would have missed |
 | 3 | Why Most FinOps Efforts Fail After the First Savings Win | FinOps | finops practitioner guide | /finops/culture, /finops/30-day-guide, /explore/toolkits/finops-cost-review | NL 2 · Book ch 5 · case study | What happened after the first savings at SLB ($600K+ story) |
 | 4 | How to Measure DevOps Maturity Without Gaming the Metrics | DevOps | devops maturity model enterprise | /devops/maturity, /devops/assessment, /devops/roadmap-guide | NL 3 | A metric you saw gamed, and what replaced it |
@@ -102,3 +101,4 @@ Already live, so don't propose these again.
 | Monthly FinOps Cost Review | FinOps | Nov 2026 |
 | Choosing AI Use Cases | GenAI | Nov 2026 |
 | Team Health Check | Ways of working | Nov 2026 |
+| From DevOps to CognitiveOps: What Changes, Really? | CognitiveOps | Dec 2026 |
