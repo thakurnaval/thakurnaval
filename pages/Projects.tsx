@@ -1,6 +1,5 @@
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { Code, Github, ExternalLink, Search, Filter } from 'lucide-react';
 import { PROJECTS } from '../constants';
 import ProjectCard from '../components/ProjectCard';
@@ -54,18 +53,14 @@ const Projects: React.FC = () => {
       {/* Hero Section */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 mb-16 flex items-center justify-between gap-10">
         <div className="max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <div>
             <h1 className="text-4xl md:text-6xl font-bold text-primary dark:text-white mb-6">
               Engineering <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary dark:from-secondary dark:to-blue-400">Projects</span>
             </h1>
             <p className="text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
               A collection of open-source contributions, educational curricula, and technical implementations focused on DevOps, SecOps, FinOps, and GenAI.
             </p>
-          </motion.div>
+          </div>
         </div>
         <Caricature name="naval-coding" className="hidden lg:block w-64 shrink-0" />
       </section>

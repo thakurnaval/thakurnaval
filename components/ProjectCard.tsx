@@ -1,15 +1,11 @@
 
 import React from 'react';
 import { Github, ExternalLink, Code } from 'lucide-react';
-import { motion } from 'motion/react';
 import { ProjectProps } from '../types';
 
 const ProjectCard: React.FC<ProjectProps> = ({ title, description, technologies, githubUrl, liveUrl, image }) => {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+    <div
       className="bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all group"
     >
       {image ? (
@@ -65,7 +61,7 @@ const ProjectCard: React.FC<ProjectProps> = ({ title, description, technologies,
           {technologies.map((tech, index) => (
             <span 
               key={index}
-              className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded flex items-center gap-1"
+              className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded flex items-center gap-1"
             >
               <Code size={10} />
               {tech}
@@ -73,7 +69,7 @@ const ProjectCard: React.FC<ProjectProps> = ({ title, description, technologies,
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
