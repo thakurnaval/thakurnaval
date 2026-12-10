@@ -104,14 +104,14 @@ const BlamelessIncidentReview: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Why most incident reviews don't change anything</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Why most incident reviews don't change anything</h2>
           <p className="leading-relaxed">Most teams hold some kind of review after a serious outage. Far fewer can point to a review that stopped the same failure happening again. The usual pattern is familiar: a meeting a week or two later, a hunt for the change that triggered it, a long list of actions, and a document nobody reads. Three months later a slightly different version of the same failure takes the service down again.</p>
           <p className="leading-relaxed">The problem is rarely effort. It is method. Reviews that stop at the trigger ("a bad config was pushed") miss the more useful questions: why was it possible to push it, why did it spread so far, and why did it take so long to notice? Reviews that name individuals guarantee that people share less next time. And reviews that produce twenty actions usually deliver none of them.</p>
           <p className="leading-relaxed">A good incident review is a small, repeatable practice. It starts from facts, looks for several contributing causes rather than one culprit, picks a few actions that matter, and checks later that they worked. The <Link to="/explore/toolkits/incident-review" className="text-primary dark:text-secondary hover:underline">Incident Review Toolkit</Link> sets this out step by step; this article explains the thinking behind each step.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The five steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The five steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Sparkles className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -142,20 +142,20 @@ const BlamelessIncidentReview: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">What "blameless" really means</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">What "blameless" really means</h2>
           <p className="leading-relaxed">Blameless does not mean nobody is accountable. It means the review asks how the system allowed a reasonable person to make that mistake, rather than who made it. People act on the information, tools and pressures they have at the time. If a single engineer could take down production with one command, the problem is the system that made that possible.</p>
           <p className="leading-relaxed">A useful test is the substitution test: would another competent engineer, in the same situation with the same information, plausibly have done the same thing? If the answer is yes, blaming the individual teaches the organisation nothing. It also teaches everyone else to share less in the next review, which makes the next incident harder to learn from.</p>
           <p className="leading-relaxed">In practice, this means keeping names out of the write-up, describing decisions in terms of what people knew at the time, and treating "human error" as the start of the analysis rather than the conclusion.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Look for several causes, not one root</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Look for several causes, not one root</h2>
           <p className="leading-relaxed">Complex systems rarely fail for a single reason. An outage usually needs several things to go wrong at once: a risky change, a gap in testing, an alert that didn't fire, a runbook that was out of date. The Swiss cheese model is a helpful picture: each defence has holes, and an incident happens when the holes line up.</p>
           <p className="leading-relaxed">That is why the review should ask about every layer that could have caught the problem, not only the one that failed first. Strengthening any one of those layers makes the whole system more resilient, and often the cheapest fix is not at the point where the failure started. Faster detection, for example, can shrink the impact of a whole class of failures.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Before the review</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Before the review</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <Clock className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -203,7 +203,7 @@ const BlamelessIncidentReview: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Common pitfalls</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Common pitfalls</h2>
           <div className="space-y-4">
             <p>These are the patterns that make reviews feel busy but change nothing:</p>
             <ul className="list-disc list-inside space-y-3">
@@ -217,7 +217,7 @@ const BlamelessIncidentReview: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Measuring whether reviews are working</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Measuring whether reviews are working</h2>
           <p className="leading-relaxed">Track a small set of signals over time: how quickly incidents are detected and resolved, how many incidents repeat a known pattern, and what share of review actions are completed on time. If repeat incidents are falling and detection is getting faster, the practice is working. If actions are routinely overdue, reduce how many you commit to.</p>
           <p className="leading-relaxed">For teams running AI features, add one more measure: whether each AI-related incident produced a new evaluation case, so the same failure is caught before release next time.</p>
         </section>

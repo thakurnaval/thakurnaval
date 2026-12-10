@@ -13,7 +13,7 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6
 
 const MATURITY_LEVELS = [
   { level: 'L1', name: 'Ad Hoc', color: 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700', desc: 'Manual processes, siloed teams, heroic deployments. Every release is a risk event.' },
-  { level: 'L2', name: 'Defined', color: 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800', desc: 'Documented processes, basic CI, some automation. Reproducible but not yet continuous.' },
+  { level: 'L2', name: 'Defined', color: 'bg-primary/5 dark:bg-secondary/10 border-primary/20 dark:border-secondary/30', desc: 'Documented processes, basic CI, some automation. Reproducible but not yet continuous.' },
   { level: 'L3', name: 'Measured', color: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800', desc: 'Full CI/CD pipeline, automated testing, DORA metrics tracked, culture shift underway.' },
   { level: 'L4', name: 'Optimised', color: 'bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800', desc: 'Platform engineering, self-service, SRE practices, FinOps integrated. DevOps is invisible — it\'s just how you work.' },
   { level: 'L5', name: 'AI-Native', color: 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800', desc: 'AI-assisted code review, automated incident triage, intelligent capacity planning. Cognitive DevOps.' },
@@ -340,11 +340,11 @@ const DevOpsRoadmapGuide: React.FC = () => {
 
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900/30"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+        <div className="absolute inset-0 bg-primary"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
+              <div className="eyebrow mb-6">
                 <Map size={14} /> Free PDF · Visual Roadmap
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">DevOps Maturity Roadmap</h1>
@@ -354,7 +354,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
               <div className="space-y-2">
                 {['5-level maturity framework (Ad Hoc → AI-Native)', 'DORA metrics benchmark table', 'Domain matrix: CI/CD, testing, IaC, observability, DevSecOps, platform', '90-day action plan template'].map(item => (
                   <div key={item} className="flex items-center gap-2 text-sm text-slate-300">
-                    <CheckCircle2 size={14} className="text-blue-400 shrink-0" />
+                    <CheckCircle2 size={14} className="text-secondary shrink-0" />
                     {item}
                   </div>
                 ))}
@@ -365,14 +365,14 @@ const DevOpsRoadmapGuide: React.FC = () => {
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-2xl border border-slate-200/20">
               {status === 'success' ? (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Unlock className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+                  <div className="w-14 h-14 bg-primary/10 dark:bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Unlock className="w-7 h-7 text-primary dark:text-secondary" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Roadmap unlocked</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">Your DevOps roadmap is ready. Open and save as PDF.</p>
                   <button
                     onClick={() => generateDevOpsRoadmapPDF(email)}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors"
                   >
                     <Download size={16} /> Open &amp; Save PDF
                   </button>
@@ -381,8 +381,8 @@ const DevOpsRoadmapGuide: React.FC = () => {
               ) : (
                 <>
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-                      <Lock className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+                    <div className="w-10 h-10 bg-primary/10 dark:bg-secondary/10 rounded-lg flex items-center justify-center">
+                      <Lock className="w-5 h-5 text-primary dark:text-secondary" />
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">Get the free roadmap</h3>
@@ -397,7 +397,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
                         <input
                           type="email" required value={email} onChange={e => setEmail(e.target.value)}
                           placeholder="you@company.com" disabled={status === 'submitting'}
-                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm disabled:opacity-50"
+                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm disabled:opacity-50"
                         />
                       </div>
                       {status === 'error' && (
@@ -408,7 +408,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
                     </div>
                     <button
                       type="submit" disabled={status === 'submitting'}
-                      className="w-full flex items-center justify-center gap-2 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors disabled:opacity-70"
+                      className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors disabled:opacity-70"
                     >
                       {status === 'submitting' ? <><Loader2 className="animate-spin" size={16} /> Unlocking…</> : <><Download size={16} /> Download Free Roadmap</>}
                     </button>
@@ -426,7 +426,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
 
       {/* Maturity levels */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">5 levels of DevOps maturity</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">Most teams sit between levels — strong in one domain, lagging in another. That's normal. The roadmap helps you see the full picture.</p>
           <div className="space-y-3">
@@ -445,7 +445,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
 
       {/* Domains */}
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">6 DevOps capability domains</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">The PDF maps all 6 domains across all 5 levels — your complete visual reference.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -473,11 +473,11 @@ const DevOpsRoadmapGuide: React.FC = () => {
       <Section bg="white">
         <div className="max-w-3xl mx-auto text-center">
           <div className="bg-primary rounded-2xl p-8 text-white">
-            <GitBranch className="w-10 h-10 text-blue-400 mx-auto mb-4" />
+            <GitBranch className="w-10 h-10 text-secondary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">Take the DevOps Assessment</h2>
             <p className="text-slate-200 mb-6">The free DevOps maturity assessment gives you a scored report across all 6 domains and a personalised set of next steps.</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/devops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-400 transition-colors">
+              <Link to="/devops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-hover transition-colors">
                 Take the Assessment <ArrowRight size={15} />
               </Link>
               <Link to="/devops" className="inline-flex items-center gap-2 px-7 py-3 border border-white/30 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-colors">

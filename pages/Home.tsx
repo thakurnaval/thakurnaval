@@ -73,15 +73,17 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <div className="relative bg-slate-900 text-white pt-24 pb-24 md:pt-32 md:pb-32 overflow-hidden min-h-[500px] flex items-center">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=60&auto=format&w=1920&fit=crop"
-            alt="Abstract digital network representing cloud infrastructure and global DevOps connectivity" 
-            className="w-full h-full object-cover opacity-70"
+          <img
+            src="/assets/img/gallery/naval-on-stage.webp"
+            alt="Naval Thakur presenting a DevOps session on stage"
+            width="800"
+            height="900"
+            className="absolute inset-y-0 right-0 w-full md:w-1/2 h-full object-cover object-[50%_20%]"
             // @ts-ignore
             fetchpriority="high"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-slate-950/30"></div>
+          <div className="absolute inset-0 bg-slate-950/80 md:bg-transparent md:bg-gradient-to-r md:from-slate-950 md:from-50% md:via-slate-950/50 md:to-transparent"></div>
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -114,7 +116,7 @@ const Home: React.FC = () => {
                 <SocialIcons variant="dark" size={18} placement="home-hero" />
               </div>
             </div>
-            <div className="md:w-1/2 flex justify-center">
+            <div className="md:hidden flex justify-center">
               <div className="relative">
                 <img
                   src={PROFILE_IMAGE_URL}

@@ -89,7 +89,7 @@ const BecomingFinOpsCertifiedPractitioner: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Why FinOps Certification Matters Now</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Why FinOps Certification Matters Now</h2>
           <p className="leading-relaxed">
             Cloud spend is now the fastest-growing cost line in most enterprise P&Ls. According to Gartner, organizations that implement FinOps practices reduce cloud waste by 20–30% within the first year. Yet fewer than 15% of organizations have a formal FinOps function — which means the skill is both high-demand and undersupplied.
           </p>
@@ -99,7 +99,7 @@ const BecomingFinOpsCertifiedPractitioner: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">What the Exam Actually Tests</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">What the Exam Actually Tests</h2>
           <p className="mb-4 leading-relaxed">
             The FOCP exam is 50 questions, 90 minutes, open book. Do not let "open book" lull you — the questions are scenario-based and require genuine conceptual understanding, not lookup speed. The exam is organized around the FinOps Framework's three domains:
           </p>
@@ -126,7 +126,7 @@ const BecomingFinOpsCertifiedPractitioner: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The 8-Week Study Plan</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The 8-Week Study Plan</h2>
           <p className="mb-6 leading-relaxed">
             This is the plan I would follow if I were starting from scratch today. It assumes 3–4 hours per week of study time — realistic for a practicing engineer or architect.
           </p>
@@ -156,7 +156,7 @@ const BecomingFinOpsCertifiedPractitioner: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The Concepts That Trip People Up</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Concepts That Trip People Up</h2>
           <p className="mb-4 leading-relaxed">
             After speaking with dozens of practitioners who've taken the exam, these are the areas that consistently catch people off guard:
           </p>
@@ -181,7 +181,7 @@ const BecomingFinOpsCertifiedPractitioner: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">After the Certification: What Actually Matters</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">After the Certification: What Actually Matters</h2>
           <p className="leading-relaxed">
             The FOCP will get you the vocabulary and framework. What actually moves the needle in an enterprise is applying it. In my experience at SLB, the three highest-impact FinOps moves after certification were:
           </p>

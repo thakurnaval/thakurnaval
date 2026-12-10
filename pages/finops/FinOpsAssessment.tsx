@@ -342,7 +342,7 @@ const FinOpsAssessment: React.FC = () => {
       <SEO title="FinOps Maturity Assessment | Naval Thakur" description={`${TOTAL_QUESTIONS} questions across Visibility, Accountability, Optimisation, and Forecasting. Find your FinOps maturity stage and download a personalised report.`} />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">FinOps Maturity Assessment</div>
+          <div className="eyebrow mb-6">FinOps Maturity Assessment</div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Where does your organisation sit on the FinOps curve?</h1>
           <p className="text-xl text-slate-200 max-w-2xl leading-relaxed">{TOTAL_QUESTIONS} questions across four pillars. About 4 minutes. Receive your FinOps maturity stage, a per-pillar breakdown, and a downloadable PDF report.</p>
         </div>
@@ -426,7 +426,7 @@ const FinOpsAssessment: React.FC = () => {
       <SEO title={`FinOps Results: ${LAYER_NAMES[overallLayer]} | Naval Thakur`} description={`Your organisation is at FinOps Layer ${overallLayer}: ${LAYER_NAMES[overallLayer]}.`} />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">Your Results</div>
+          <div className="eyebrow mb-6">Your Results</div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <div className="bg-secondary/10 border-2 border-secondary/40 rounded-2xl px-8 py-5 text-center shrink-0"><div className="text-xs font-bold uppercase tracking-widest text-secondary mb-1">Overall</div><div className="text-5xl font-black text-white leading-none">L{overallLayer}</div><div className="text-sm font-bold text-slate-200 mt-2">{LAYER_NAMES[overallLayer]}</div></div>
             <div><h1 className="text-3xl md:text-4xl font-bold mb-2">{overallMeta.label}</h1><p className="text-lg text-slate-200 leading-relaxed">{overallMeta.description}</p></div>

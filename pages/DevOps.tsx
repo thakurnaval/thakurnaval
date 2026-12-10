@@ -94,7 +94,7 @@ const DevOps: React.FC = () => {
                <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm">
                  Need help setting up your pipeline or training your team?
                </p>
-               <Link to="/contact?topic=Consulting" className="block w-full py-3 bg-secondary text-primary text-center font-bold rounded hover:bg-secondary-hover transition-colors mb-4">
+               <Link to="/contact?topic=Consulting" className="btn btn-primary w-full mb-4">
                  Book a Consultation
                </Link>
                <div className="border-t border-slate-100 dark:border-slate-700 pt-4 mt-4">

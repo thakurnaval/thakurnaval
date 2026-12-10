@@ -9,7 +9,7 @@ const GenAINewTeamMember: React.FC = () => {
       title="GenAI: The New Team Member"
       subtitle="Operationalizing LLMs within your SRE workflows to achieve higher reliability and faster incident response."
     >
-      <div className="prose prose-slate dark:prose-invert max-w-none">
+      <div>
         <p className="lead text-xl text-slate-600 dark:text-slate-400 mb-8">
           The role of the Site Reliability Engineer (SRE) is evolving. We are moving from a world of manual runbooks and reactive monitoring to a future of proactive, AI-augmented operations. Generative AI is not just a tool; it is becoming a virtual team member capable of analyzing vast amounts of telemetry, suggesting fixes, and even predicting failures before they occur.
         </p>
@@ -32,24 +32,24 @@ const GenAINewTeamMember: React.FC = () => {
           <figcaption className="text-center text-sm text-slate-500 dark:text-slate-400 mt-3">GenAI works best as a teammate: it reads the telemetry, you make the call.</figcaption>
         </figure>
 
-        <h2 className="text-3xl font-bold mt-12 mb-6">The Shift from Automation to Augmentation</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">The Shift from Automation to Augmentation</h2>
         <p>
           Traditional SRE automation is deterministic. We write scripts to handle known failure modes. However, modern distributed systems are complex and exhibit "emergent behaviors" that are difficult to predict. This is where Generative AI shines. By operationalizing Large Language Models (LLMs), we can provide SREs with a "reasoning engine" that can interpret logs, metrics, and traces in context.
         </p>
 
-        <h2 className="text-3xl font-bold mt-12 mb-6">Key Use Cases for LLMs in SRE</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Key Use Cases for LLMs in SRE</h2>
         
-        <h3 className="text-2xl font-bold mt-8 mb-4">1. Intelligent Incident Summarization</h3>
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-8 mb-3">1. Intelligent Incident Summarization</h3>
         <p>
           During a high-pressure P0 incident, the biggest challenge is often "context switching." An SRE joins a bridge and has to read through hundreds of Slack messages and alerts to understand what's happening. An LLM can instantly summarize the timeline, identified symptoms, and attempted fixes, allowing the engineer to focus on the solution.
         </p>
 
-        <h3 className="text-2xl font-bold mt-8 mb-4">2. Automated Root Cause Analysis (RCA)</h3>
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-8 mb-3">2. Automated Root Cause Analysis (RCA)</h3>
         <p>
           By feeding anonymized log snippets and metric anomalies into a fine-tuned LLM, teams can generate potential root cause hypotheses. While the AI might not always be 100% correct, it provides a starting point that can save 30-60 minutes of manual data correlation.
         </p>
 
-        <h3 className="text-2xl font-bold mt-8 mb-4">3. Interactive Runbooks</h3>
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-8 mb-3">3. Interactive Runbooks</h3>
         <p>
           Static PDF runbooks are where knowledge goes to die. Operationalizing GenAI means turning those runbooks into interactive agents. An SRE can ask, "How do I scale the checkout service in the staging environment?" and the agent provides the exact commands, tailored to the current context, while checking for safety constraints.
         </p>
@@ -78,7 +78,7 @@ const GenAINewTeamMember: React.FC = () => {
           </div>
         </div>
 
-        <h2 className="text-3xl font-bold mt-12 mb-6">Challenges and Guardrails</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Challenges and Guardrails</h2>
         <p>
           We cannot ignore the risks. Hallucinations in an SRE context can lead to catastrophic outages. To operationalize LLMs safely, we must implement:
         </p>
@@ -88,7 +88,7 @@ const GenAINewTeamMember: React.FC = () => {
           <li><strong>Privacy:</strong> Ensure PII (Personally Identifiable Information) is scrubbed from logs before they are sent to an external LLM provider.</li>
         </ul>
 
-        <h2 className="text-3xl font-bold mt-12 mb-6">Measuring Success</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Measuring Success</h2>
         <p>
           How do you know if your "AI Team Member" is actually helping? Track these metrics:
         </p>
@@ -123,7 +123,7 @@ const GenAINewTeamMember: React.FC = () => {
           </div>
         </div>
 
-        <h2 className="text-3xl font-bold mt-12 mb-6">Conclusion</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Conclusion</h2>
         <p>
           Operationalizing GenAI in SRE is not about replacing engineers; it's about giving them superpowers. By automating the "low-level" cognitive tasks of data gathering and summarization, we free up our best minds to solve the "high-level" architectural problems that truly drive reliability.
         </p>
@@ -134,7 +134,7 @@ const GenAINewTeamMember: React.FC = () => {
             Naval Thakur helps organizations build the strategy and tooling needed to integrate LLMs safely into their production environments.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="/contact?topic=GenAI Strategy" className="px-8 py-3 bg-secondary text-primary font-bold rounded-lg hover:bg-secondary-hover transition-all">
+            <a href="/contact?topic=GenAI Strategy" className="btn btn-accent">
               Schedule a Consultation
             </a>
             <a href="/talks" className="px-8 py-3 bg-white dark:bg-slate-700 text-primary dark:text-white font-bold rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 transition-all">

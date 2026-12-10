@@ -115,7 +115,7 @@ const DevSecOpsPlaybook: React.FC = () => (
       intro="Security built into every stage of delivery, not bolted on at the end. Controls, gates, tools and metrics for each pipeline stage, and a 90-day plan to roll it out."
       bullets={['Six stages: plan, code, build, test, release, run', 'Controls, example tools, gates and a metric for each', 'Policy-as-code starter rule and finding SLAs', 'Securing AI-assisted development', '90-day rollout plan']}
       topic="DevSecOps Playbook PDF Download" cta="Download the Playbook" readyText="Your 6-page playbook is ready."
-      onOpen={openPlaybook} gradient="from-slate-950 via-blue-950 to-blue-900/30" accent="blue" />
+      onOpen={openPlaybook} />
 
     <Section bg="white">
       <div className="max-w-5xl mx-auto">
@@ -124,7 +124,7 @@ const DevSecOpsPlaybook: React.FC = () => (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {STAGES.map((s, i) => (
             <div key={s.name} className="rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-              <div className="text-xs font-black text-blue-600 dark:text-blue-400 mb-1">0{i + 1}</div>
+              <div className="text-xs font-black text-primary dark:text-secondary mb-1">0{i + 1}</div>
               <h3 className="font-bold text-slate-900 dark:text-white mb-1">{s.name}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{s.goal}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400"><span className="font-semibold text-slate-700 dark:text-slate-300">Gate: </span>{s.gate}</p>
@@ -146,7 +146,7 @@ const DevSecOpsPlaybook: React.FC = () => (
           ))}
         </div>
         <div className="text-center mt-10">
-          <Link to="/secops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors">
+          <Link to="/secops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors">
             Take the Cloud Security Assessment <ArrowRight size={15} />
           </Link>
         </div>

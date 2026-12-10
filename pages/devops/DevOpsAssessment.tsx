@@ -443,7 +443,7 @@ const DevOpsAssessment: React.FC = () => {
       />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+          <div className="eyebrow mb-6">
             DevOps Maturity Assessment
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">How mature is your DevOps practice?</h1>
@@ -628,7 +628,7 @@ const DevOpsAssessment: React.FC = () => {
       />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+          <div className="eyebrow mb-6">
             Your Results
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">

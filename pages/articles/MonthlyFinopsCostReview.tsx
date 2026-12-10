@@ -104,14 +104,14 @@ const MonthlyFinopsCostReview: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Dashboards don't save money; decisions do</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Dashboards don't save money; decisions do</h2>
           <p className="leading-relaxed">Most organisations now have cloud cost dashboards. Fewer have a regular habit of using them to make decisions. Dashboards show what was spent; they don't explain why it changed, whether the spend was worthwhile, or what anyone should do about it. Without a regular review, costs drift upwards, surprises arrive at quarter end, and FinOps becomes a series of one-off clean-up exercises.</p>
           <p className="leading-relaxed">A monthly cost review fixes this. It is a short meeting for each product or platform team, with the people who own the spend, where the team explains the change, connects cost to value and agrees a few actions. Over time it builds the habit that matters most in FinOps: engineers treating cost as a design concern, like performance or reliability.</p>
           <p className="leading-relaxed">The <Link to="/explore/toolkits/finops-cost-review" className="text-primary dark:text-secondary hover:underline">FinOps Cost Review Toolkit</Link> sets out the method and agenda. This article explains the reasoning behind each step.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The five steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The five steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Sparkles className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -142,19 +142,19 @@ const MonthlyFinopsCostReview: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Why unit cost matters more than total cost</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Why unit cost matters more than total cost</h2>
           <p className="leading-relaxed">A falling bill can hide bad news, and a rising bill can hide good news. If traffic dropped by a third and the bill dropped by ten per cent, efficiency actually got worse. If the business doubled its customers and the bill rose by half, efficiency improved. Total spend alone can't tell these stories apart.</p>
           <p className="leading-relaxed">Unit economics can. Choose one or two measures that connect cost to the value the service provides, track them monthly, and discuss the trend in the review. Over time, unit cost becomes a shared language between engineering, finance and product, and a much better basis for decisions than the total bill.</p>
           <p className="leading-relaxed">Be careful with targets, though. Goodhart's law applies: if a team is rewarded only for lowering a unit cost, it may do so in ways that harm reliability or customer experience. Use unit cost to inform decisions, not as the only goal.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">AI costs need the same discipline</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">AI costs need the same discipline</h2>
           <p className="leading-relaxed">AI services change the shape of cloud bills. Model API usage can grow quickly once a feature succeeds, and GPU capacity is expensive whether it is used or not. The same review works: allocate AI spend to the teams and features that use it, track cost per request or per task, and look at options such as choosing a smaller model for simpler tasks, caching common answers, and batching non-urgent work.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Preparing the review</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Preparing the review</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <FileText className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -202,7 +202,7 @@ const MonthlyFinopsCostReview: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Common pitfalls</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Common pitfalls</h2>
           <div className="space-y-4">
             <p>These patterns make cost reviews feel productive without changing much:</p>
             <ul className="list-disc list-inside space-y-3">
@@ -216,7 +216,7 @@ const MonthlyFinopsCostReview: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Growing the practice</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Growing the practice</h2>
           <p className="leading-relaxed">Start with the two or three teams that spend the most, run the review for a quarter, and share what they learned. Then expand. As the practice matures, move routine checks, such as idle resources and missing tags, into automated policies and alerts, so the human review can focus on design decisions and trade-offs.</p>
           <p className="leading-relaxed">The goal is not the lowest possible bill. It is spending deliberately, where it creates value, with every team able to explain its own costs.</p>
         </section>

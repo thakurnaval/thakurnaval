@@ -84,7 +84,7 @@ const SecOpsBridgingTheGap: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The Root of the Conflict</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Root of the Conflict</h2>
           <p className="leading-relaxed">
             Security teams and development teams are not adversaries — they just operate on incompatible timelines. A typical dev team ships every two weeks. A typical security review cycle runs quarterly. When these two rhythms collide, one of two things happens: security becomes a rubber stamp that adds no real value, or it becomes a hard blocker that earns a reputation for killing delivery speed.
           </p>
@@ -94,7 +94,7 @@ const SecOpsBridgingTheGap: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The Three Gaps — and How to Close Them</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Three Gaps — and How to Close Them</h2>
           <div className="space-y-6">
             {[
               {
@@ -142,7 +142,7 @@ const SecOpsBridgingTheGap: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The Security-as-Code Shift</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Security-as-Code Shift</h2>
           <p className="leading-relaxed">
             The most durable fix for the SecOps gap is treating security policy as code — stored in version control, reviewed like any other change, and enforced automatically at pipeline time. This means:
           </p>
@@ -157,7 +157,7 @@ const SecOpsBridgingTheGap: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Measuring the Bridge</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Measuring the Bridge</h2>
           <p className="mb-4 leading-relaxed">
             You can't manage what you don't measure. These three metrics tell you whether the SecOps gap is closing:
           </p>
@@ -177,7 +177,7 @@ const SecOpsBridgingTheGap: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The Honest Truth</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Honest Truth</h2>
           <p className="leading-relaxed">
             Bridging the SecOps gap is as much a culture problem as a tooling problem. The best pipeline-integrated security scanning in the world fails if developers learn to bypass findings or security teams lose credibility by flagging false positives at scale.
           </p>

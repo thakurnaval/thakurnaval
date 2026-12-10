@@ -87,7 +87,7 @@ const GenAIAdoptionFramework: React.FC = () => (
       intro="From scattered experiments to a governed capability that delivers measured value. Built for enterprise teams that are past the hype and stuck between pilot and production."
       bullets={['Five stages: Explore → Experiment → Embed → Scale → Lead', 'Six dimensions to keep in balance', 'Use-case scoring model and risk tiers', 'Operating model and value metrics', '90-day plan']}
       topic="GenAI Adoption Framework PDF Download" cta="Download the Framework" readyText="Your 5-page framework is ready."
-      onOpen={openFramework} gradient="from-slate-950 via-blue-950 to-blue-900/30" accent="blue" />
+      onOpen={openFramework} />
 
     <Section bg="white">
       <div className="max-w-5xl mx-auto">
@@ -96,7 +96,7 @@ const GenAIAdoptionFramework: React.FC = () => (
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
           {STAGES.map((s, i) => (
             <div key={s.name} className="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-              <div className="text-xs font-black text-blue-600 dark:text-blue-400 mb-1">0{i + 1}</div>
+              <div className="text-xs font-black text-primary dark:text-secondary mb-1">0{i + 1}</div>
               <h3 className="font-bold text-slate-900 dark:text-white mb-1">{s.name}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{s.aim}</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">{s.exit}</p>
@@ -118,7 +118,7 @@ const GenAIAdoptionFramework: React.FC = () => (
           ))}
         </div>
         <div className="text-center mt-10">
-          <Link to="/genai/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors">
+          <Link to="/genai/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors">
             Take the GenAI Readiness Assessment <ArrowRight size={15} />
           </Link>
         </div>
