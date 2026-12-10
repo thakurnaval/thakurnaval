@@ -175,7 +175,7 @@ export const EntryPage: React.FC<EntryPageProps> = ({ kind, library, name, descr
         </div>
       </div>
       <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-6xl">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <article className="lg:col-span-2 space-y-8">
             <p className="text-xl text-slate-700 dark:text-slate-200 leading-relaxed">{description}</p>
             {children}

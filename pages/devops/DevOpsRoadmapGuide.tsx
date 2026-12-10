@@ -426,7 +426,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
 
       {/* Maturity levels */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">5 levels of DevOps maturity</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">Most teams sit between levels — strong in one domain, lagging in another. That's normal. The roadmap helps you see the full picture.</p>
           <div className="space-y-3">
@@ -445,7 +445,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
 
       {/* Domains */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">6 DevOps capability domains</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">The PDF maps all 6 domains across all 5 levels — your complete visual reference.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

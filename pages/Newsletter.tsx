@@ -136,7 +136,7 @@ const Newsletter: React.FC = () => {
 
       {/* Upcoming Issues */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Upcoming Issues</h2>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
@@ -198,7 +198,7 @@ const Newsletter: React.FC = () => {
 
       {/* What you get */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">Every issue includes</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[

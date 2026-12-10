@@ -41,7 +41,7 @@ const SimplePage: React.FC<SimplePageProps> = ({ title, subtitle, children, stru
       </div>
 
       <Section>
-        <div className={`max-w-6xl space-y-6 ${reading ? 'article-body' : 'text-slate-600 dark:text-slate-300 leading-relaxed'}`}>
+        <div className={`space-y-6 ${reading ? 'article-body' : 'text-slate-600 dark:text-slate-300 leading-relaxed'}`}>
           {children}
           {follow && <FollowBox placement="article-end" />}
         </div>

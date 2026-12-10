@@ -466,7 +466,7 @@ const FinOpsCertPrep: React.FC = () => {
 
       {/* Domains preview */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">Six exam domains covered</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">Each domain is equally weighted at 15–20% of the exam. The pack covers all six in depth.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -494,7 +494,7 @@ const FinOpsCertPrep: React.FC = () => {
 
       {/* Exam tips */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">Exam technique</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">The pack includes four exam technique tips. Here's a preview.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

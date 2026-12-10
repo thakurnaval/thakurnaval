@@ -140,7 +140,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Paid Offers */}
       <Section bg="white">
-        <div className="max-w-6xl space-y-10">
+        <div className="space-y-10">
           {OFFERS.map(({ icon: Icon, tag, title, tagline, description, includes, formats, cta, topic, accent, sessionize }) => {
             const cls = accentClasses[accent];
             return (
@@ -210,7 +210,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Free tier */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <div className="text-center mb-10">
             <div className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-primary dark:text-secondary text-xs font-bold uppercase tracking-wider mb-3">
               Giving Back
@@ -242,7 +242,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Trust signals */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mb-12">
             {[
               { icon: Building2, label: 'Clients include', value: 'Energy, Tech & Global Delivery firms' },
@@ -266,7 +266,7 @@ const WorkWithMe: React.FC = () => {
       </Section>
 
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <NewsletterSignup />
         </div>
       </Section>

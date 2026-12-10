@@ -102,7 +102,7 @@ const IacTemplates: React.FC = () => {
         />
 
       <Section bg="gray">
-        <div id="templates" className="max-w-6xl space-y-6 scroll-mt-24">
+        <div id="templates" className="space-y-6 scroll-mt-24">
           <div className="text-center mb-2">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">The templates</h2>
             <p className="text-slate-600 dark:text-slate-400">Starters, not finished platforms: review names, regions, sizes and access before you apply them. Each file lists its variables at the top.</p>

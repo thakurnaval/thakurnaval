@@ -35,7 +35,7 @@ export const ToolkitsIndex: React.FC = () => (
     <Hero eyebrow="Toolkits" title="Mental models, put to work" art="cartoon-amazed"
       intro="Each toolkit combines a handful of mental models into a step-by-step method for a situation engineering leaders face again and again, with a template you can use tomorrow." />
     <Section bg="white">
-      <div className="max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {TOOLKITS.map(t => (
           <Link key={t.slug} to={`/explore/toolkits/${t.slug}`} className="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 hover:border-primary dark:hover:border-secondary transition-colors">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-secondary mb-1">{t.title}</h2>
@@ -47,7 +47,7 @@ export const ToolkitsIndex: React.FC = () => (
           </Link>
         ))}
       </div>
-      <p className="max-w-6xl mt-8 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
         Every model in these toolkits is explained in the <Link to="/explore/mental-models" className="text-primary dark:text-secondary underline">mental models library</Link>, with when to use it, how to apply it and what to watch out for.
       </p>
     </Section>
@@ -82,7 +82,7 @@ export const ToolkitPage: React.FC = () => {
       </Hero>
 
       <Section bg="white">
-        <div className="max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">When to use it</h2>
             <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{t.whenToUse}</p>
@@ -93,7 +93,7 @@ export const ToolkitPage: React.FC = () => {
           </div>
         </div>
         {t.article && (
-          <div className="max-w-6xl mt-6 rounded-xl border border-primary/20 dark:border-secondary/30 bg-primary/5 dark:bg-secondary/10 p-4 flex items-start gap-3">
+          <div className="mt-6 rounded-xl border border-primary/20 dark:border-secondary/30 bg-primary/5 dark:bg-secondary/10 p-4 flex items-start gap-3">
             <BookOpen size={18} className="shrink-0 mt-0.5 text-primary dark:text-secondary" />
             <p className="text-sm text-slate-700 dark:text-slate-300">
               <span className="font-semibold">Read the article:</span>{' '}
@@ -105,7 +105,7 @@ export const ToolkitPage: React.FC = () => {
       </Section>
 
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">The method</h2>
           <ol className="space-y-5">
             {t.steps.map((s, i) => (
@@ -136,7 +136,7 @@ export const ToolkitPage: React.FC = () => {
       </Section>
 
       <Section bg="white">
-        <div className="max-w-6xl grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-3">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2"><ClipboardList className="text-primary dark:text-secondary" /> {t.template.title}</h2>
             <p className="text-slate-500 dark:text-slate-400 mb-4">{t.template.intro}</p>
@@ -156,7 +156,7 @@ export const ToolkitPage: React.FC = () => {
       </Section>
 
       <Section bg="gray">
-        <div className="max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2"><BookOpen size={18} /> Go deeper</h2>
             <ul className="space-y-2">
