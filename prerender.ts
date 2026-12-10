@@ -19,6 +19,46 @@ const routeMatches = [...sitemapXml.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/l
 const routes: string[] = routeMatches.map(m => m[1]).filter(Boolean);
 if (!routes.includes('/')) routes.unshift('/');
 
+// ── Route-level code splitting: preload each page's own chunks ─────────────
+// The client build lazy-loads every page (see lazyRoutesPlugin in vite.config.ts). So the
+// browser does not wait for the entry script to discover the page chunk, each page's HTML
+// gets modulepreload links for the chunks its route needs, read from Vite's build manifest.
+type ManifestChunk = { file: string; imports?: string[]; isEntry?: boolean };
+const manifestPath = path.join(distDir, '.vite', 'manifest.json');
+const manifest: Record<string, ManifestChunk> = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+
+const appSource = fs.readFileSync(path.join(__dirname, 'AppContent.tsx'), 'utf-8');
+const pageFile = new Map<string, string>();
+for (const m of appSource.matchAll(/^import (\w+) from '\.\/(pages\/[^']+)';/gm)) pageFile.set(m[1], m[2]);
+for (const m of appSource.matchAll(/^import \{([^}]+)\} from '\.\/(pages\/[^']+)';/gm)) {
+  for (const n of m[1].split(',').map(x => x.trim()).filter(Boolean)) pageFile.set(n, m[2]);
+}
+const manifestKey = (rel: string) => ['.tsx', '.ts'].map(ext => rel + ext).find(k => manifest[k]);
+const routeTable = [...appSource.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<(\w+)/g)].map(m => ({
+  pattern: m[1],
+  regex: m[1] === '*' ? null : new RegExp('^' + m[1].replace(/:[^/]+/g, '[^/]+') + '$'),
+  key: pageFile.has(m[2]) ? manifestKey(pageFile.get(m[2])!) : undefined,
+}));
+
+/** Chunk files (entry excluded) needed by the page a route renders. */
+function chunksFor(route: string): string[] {
+  const exact = routeTable.find(r => r.pattern === route);
+  const match = exact ?? routeTable.find(r => r.regex?.test(route)) ?? routeTable.find(r => r.pattern === '*');
+  if (!match?.key) return [];
+  const files: string[] = [];
+  const seen = new Set<string>();
+  const visit = (key: string) => {
+    const c = manifest[key];
+    if (!c || c.isEntry || seen.has(key)) return;
+    seen.add(key);
+    files.push(c.file);
+    (c.imports ?? []).forEach(visit);
+  };
+  visit(match.key);
+  return files;
+}
+let preloadMisses = 0;
+
 let ok = 0;
 let fail = 0;
 
@@ -58,6 +98,11 @@ for (const route of routes) {
       }
     }
 
+    // Preload this page's chunks so it hydrates without waiting on the entry script.
+    const chunks = chunksFor(route === NOT_FOUND ? '/this-route-does-not-exist' : route);
+    if (!chunks.length) preloadMisses++;
+    finalHtml = finalHtml.replace('</head>', chunks.map(f => `    <link rel="modulepreload" crossorigin href="/${f}">\n`).join('') + '  </head>');
+
     // Determine output path: /devops/maturity → dist/devops/maturity/index.html
     const outputPath =
       route === '/'
@@ -77,4 +122,10 @@ for (const route of routes) {
 }
 
 console.log(`\nPre-rendering complete: ${ok} succeeded, ${fail} failed out of ${routes.length} routes.\n`);
+if (preloadMisses) {
+  console.error(`  ✗  ${preloadMisses} route(s) have no page chunk to preload; check the route table parsing above.`);
+  fail++;
+}
+// The manifest is a build artefact only; don't ship it.
+fs.rmSync(path.join(distDir, '.vite'), { recursive: true, force: true });
 if (fail > 0) process.exit(1);

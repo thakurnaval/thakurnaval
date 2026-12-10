@@ -220,9 +220,44 @@ function sitemapPlugin(): Plugin {
   }
 }
 
+/**
+ * Route-level code splitting for the browser build only.
+ * AppContent.tsx imports every page eagerly, which the prerender (renderToString) needs:
+ * it cannot wait for lazy components. In the client bundle those imports are rewritten to
+ * React.lazy, so each page ships in its own chunk. prerender.ts then adds modulepreload
+ * links for the page's chunk to its HTML, so the browser fetches it alongside the entry.
+ */
+function lazyRoutesPlugin(): Plugin {
+  return {
+    name: 'lazy-routes',
+    enforce: 'pre',
+    transform(code, id, options) {
+      if (options?.ssr || !/[\\/]AppContent\.tsx$/.test(id)) return
+      let count = 0
+      const out = code.replace(/\r\n/g, '\n')
+        .replace(/^import (\w+) from '(\.\/pages\/[^']+)';$/gm, (_m, name: string, from: string) => {
+          count++
+          return `const ${name} = lazy(() => import('${from}'));`
+        })
+        .replace(/^import \{([^}]+)\} from '(\.\/pages\/[^']+)';$/gm, (_m, names: string, from: string) =>
+          names.split(',').map(n => n.trim()).filter(Boolean).map(n => {
+            count++
+            return `const ${n} = lazy(() => import('${from}').then(m => ({ default: m.${n} })));`
+          }).join('\n'))
+      if (!count) this.error('lazy-routes: no page imports found in AppContent.tsx')
+      return { code: `import { lazy } from 'react';\n${out}`, map: null }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), sitemapPlugin()],
+  plugins: [react(), sitemapPlugin(), lazyRoutesPlugin()],
   base: '/',
+  build: {
+    // dist/.vite/manifest.json maps each page source file to its chunks; prerender.ts reads
+    // it to preload the right chunks, then deletes it.
+    manifest: true,
+  },
   ssr: {
     // Bundle react-helmet-async so Vite's commonjs plugin converts its CJS
     // transitive deps (invariant, react-fast-compare) to ESM-compatible code.
