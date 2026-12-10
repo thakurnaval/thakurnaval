@@ -19,13 +19,13 @@ const Privacy: React.FC = () => (
     <SEO title="Privacy Policy | Naval Thakur" description="What personal data nthakur.com collects, why, how it is stored and how to ask for it to be deleted." />
     <div className="relative overflow-hidden bg-primary text-white py-16">
         <HeroCaricature name="naval-meditating" />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
         <p className="text-slate-200">Last updated {UPDATED}</p>
       </div>
     </div>
     <Section bg="white">
-      <article className="max-w-3xl mx-auto">
+      <article className="max-w-6xl article-body">
         <P>
           This policy explains what personal data nthakur.com collects, why, and what you can do about it. It covers this website
           and its forms, guides and assessments. The short version: I collect only what you give me or agree to, I use it to reply

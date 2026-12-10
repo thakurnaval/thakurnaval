@@ -14,7 +14,7 @@ const IacAzurePipelinesTerraformSaltStack: React.FC = () => {
         title="Infrastructure as Code with Azure Pipelines: Terraform + SaltStack in Production"
         subtitle="From a working Azure DevOps project to a fully automated infrastructure pipeline."
       >
-        <div className="max-w-4xl mx-auto prose prose-slate dark:prose-invert lg:prose-lg">
+        <div>
           <p className="lead text-xl text-slate-600 dark:text-slate-300 mb-8">
             This workshop takes engineers from a working Azure DevOps project to a fully automated infrastructure pipeline using Terraform for provisioning and SaltStack for configuration management — the exact stack delivered in production at Pune DevCon 2019. It assumes working Azure DevOps access and basic familiarity with cloud infrastructure concepts, and moves through five hands-on segments.
           </p>
@@ -32,12 +32,12 @@ const IacAzurePipelinesTerraformSaltStack: React.FC = () => {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">1. Structuring Terraform for Real-World Modules</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">1. Structuring Terraform for Real-World Modules</h2>
           <p>
             Most Terraform tutorials teach you to write a single <code>main.tf</code> that provisions everything in one flat file. Production infrastructure needs the opposite: composable modules with clear input/output contracts, versioned independently, so a change to the networking module doesn't force a re-plan of every environment that consumes it. This segment covers module boundaries, variable design that avoids leaking implementation details to callers, and a repo layout that scales past the first three environments.
           </p>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">2. Integrating State Management in Azure Pipelines</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">2. Integrating State Management in Azure Pipelines</h2>
           <p>
             Remote state in Azure Storage with locking is the easy part. The harder part is pipeline design: separating <code>plan</code> from <code>apply</code> as distinct stages with a manual approval gate between them, scoping state files per environment so a mistake in staging can't touch production state, and handling drift detection as a scheduled pipeline run rather than discovering it during the next deploy.
           </p>
@@ -62,14 +62,14 @@ stages:
                 - script: terraform apply tfplan`}
           </pre>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6 flex items-center gap-2">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4 flex items-center gap-2">
             <KeyRound className="w-7 h-7 text-secondary-dark dark:text-secondary" /> 3. Managing Secrets Without Putting Them in YAML
           </h2>
           <p>
             Pipeline YAML files end up in Git history forever, which makes them the wrong place for anything sensitive. This segment covers pulling secrets from Azure Key Vault at pipeline runtime via variable groups, scoping service connections to the minimum permissions each stage actually needs, and the specific mistake to avoid: passing secrets as plain pipeline variables, which shows up unmasked in the vast majority of custom task logs.
           </p>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">4. SaltStack Configuration Runs as Pipeline Stages</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">4. SaltStack Configuration Runs as Pipeline Stages</h2>
           <p>
             Terraform provisions the infrastructure; SaltStack configures what runs on it. Treating a Salt highstate run as its own pipeline stage — with its own success criteria and rollback path — keeps provisioning and configuration failures distinguishable instead of tangled into one opaque "deployment failed" error. This segment walks through structuring Salt states alongside Terraform modules so the two stay in version-controlled lockstep.
           </p>
@@ -98,7 +98,7 @@ stages:
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6 flex items-center gap-2">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4 flex items-center gap-2">
             <ShieldCheck className="w-7 h-7 text-secondary-dark dark:text-secondary" /> 5. Enforcing Policy Gates Before Production
           </h2>
           <p>
@@ -114,18 +114,18 @@ stages:
             </p>
           </div>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Conclusion</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Conclusion</h2>
           <p>
             None of these five segments are exotic. What makes the stack production-grade isn't a clever Terraform trick — it's the discipline of separating plan from apply, keeping secrets out of YAML, treating configuration as its own gated stage, and catching drift before it becomes an incident. That discipline, delivered in production at Pune DevCon 2019, is what this workshop hands to participants directly.
           </p>
 
           <div className="mt-16 p-8 bg-slate-100 dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 text-center not-prose">
-            <h3 className="text-2xl font-bold text-primary dark:text-white mb-4">Bringing this workshop to your team?</h3>
+            <h3 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Bringing this workshop to your team?</h3>
             <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
               Naval Thakur delivers this as a hands-on session for teams running Terraform and configuration management in Azure Pipelines.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a href="/contact?topic=Workshop / Training" className="px-8 py-3 bg-secondary text-primary font-bold rounded-lg hover:bg-secondary-hover transition-all">
+              <a href="/contact?topic=Workshop / Training" className="btn btn-accent">
                 Book This Workshop
               </a>
               <a href="/talks" className="px-8 py-3 bg-white dark:bg-slate-700 text-primary dark:text-white font-bold rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 transition-all">

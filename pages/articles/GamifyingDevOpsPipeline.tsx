@@ -78,7 +78,7 @@ const GamifyingDevOpsPipeline: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The Problem: DevOps as a Chore</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Problem: DevOps as a Chore</h2>
           <p className="leading-relaxed">
             Most organizations treat CI/CD pipelines as infrastructure — something engineers work around rather than with. Pipeline failures get ignored until they cause an outage. Test coverage stays at 40% because nobody tracks it. Deployment frequency is a metric on a dashboard nobody opens.
           </p>
@@ -88,7 +88,7 @@ const GamifyingDevOpsPipeline: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The Four Game Mechanics That Work in Engineering</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Four Game Mechanics That Work in Engineering</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {
@@ -122,7 +122,7 @@ const GamifyingDevOpsPipeline: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">A Real Pattern: The Deployment League</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">A Real Pattern: The Deployment League</h2>
           <p className="leading-relaxed">
             One of the patterns I've used successfully with enterprise teams is what I call the <strong>Deployment League</strong>. It works like this:
           </p>
@@ -146,7 +146,7 @@ const GamifyingDevOpsPipeline: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">What to Track — and What to Avoid</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">What to Track — and What to Avoid</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 bg-green-50 dark:bg-green-900/10 rounded-xl border border-green-200 dark:border-green-800/40">
               <h3 className="font-bold text-green-800 dark:text-green-300 mb-3 flex items-center"><TrendingUp className="mr-2" size={18}/> Track These</h3>
@@ -172,7 +172,7 @@ const GamifyingDevOpsPipeline: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The Underlying Principle</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Underlying Principle</h2>
           <p className="leading-relaxed">
             Gamification doesn't make a bad process good — it makes a good process visible. If your pipeline is genuinely broken, leaderboards will surface the pain faster but won't fix the root cause. The prerequisite is a pipeline that, when people actually run it, produces results they can be proud of.
           </p>

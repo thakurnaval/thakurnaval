@@ -14,9 +14,11 @@ interface SimplePageProps {
   follow?: boolean;
   /** Optional illustration shown beside the title on large screens. */
   illustration?: CaricatureName;
+  /** Long-form reading text (18px body, standard headings and lists). Turn off for list and card pages. Default on. */
+  reading?: boolean;
 }
 
-const SimplePage: React.FC<SimplePageProps> = ({ title, subtitle, children, structuredData, type = 'article', follow = true, illustration }) => {
+const SimplePage: React.FC<SimplePageProps> = ({ title, subtitle, children, structuredData, type = 'article', follow = true, illustration, reading = true }) => {
   const seoTitle = `${title} | Naval Thakur`;
   const seoDesc = subtitle.length > 150 ? `${subtitle.substring(0, 150)}...` : subtitle;
 
@@ -39,7 +41,7 @@ const SimplePage: React.FC<SimplePageProps> = ({ title, subtitle, children, stru
       </div>
 
       <Section>
-        <div className="max-w-4xl mx-auto text-slate-600 dark:text-slate-300 space-y-6 leading-relaxed">
+        <div className={`max-w-6xl space-y-6 ${reading ? 'article-body' : 'text-slate-600 dark:text-slate-300 leading-relaxed'}`}>
           {children}
           {follow && <FollowBox placement="article-end" />}
         </div>

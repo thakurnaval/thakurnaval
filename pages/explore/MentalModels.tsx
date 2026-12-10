@@ -138,7 +138,7 @@ const MentalModels: React.FC = () => {
     : <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">{items.map(m => <ModelRow key={m.slug} m={m} rank={topOnly ? m.top?.rank : undefined} />)}</ul>;
 
   return (
-    <SimplePage
+    <SimplePage reading={false}
       title="Mental Models for Engineering Leaders"
       illustration="naval-idea"
       subtitle="A library of frameworks for thinking, deciding and solving problems, organised by the situation you are in."

@@ -46,7 +46,7 @@ const DevOpsism: React.FC = () => (
       topic="DevOpsism Early Reader List" cta="Join the early-reader list" readyTitle="You're on the list" readyText="Thank you. Draft chapters will come to your inbox as they're ready."
       openLabel="See the outline"
       onOpen={() => document.getElementById('outline')?.scrollIntoView({ behavior: 'smooth' })}
-      gradient="from-slate-950 via-blue-950 to-blue-900/30" accent="blue" />
+      />
 
     <Section bg="white">
       <div className="max-w-3xl mx-auto">
@@ -59,7 +59,7 @@ const DevOpsism: React.FC = () => (
         </p>
         <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">Written for</h3>
         <ul className="space-y-2 mb-4">
-          {AUDIENCE.map(a => <li key={a} className="flex gap-2 text-slate-600 dark:text-slate-300"><ArrowRight size={16} className="mt-1 shrink-0 text-blue-600 dark:text-blue-400" />{a}</li>)}
+          {AUDIENCE.map(a => <li key={a} className="flex gap-2 text-slate-600 dark:text-slate-300"><ArrowRight size={16} className="mt-1 shrink-0 text-primary dark:text-secondary" />{a}</li>)}
         </ul>
       </div>
     </Section>
@@ -71,7 +71,7 @@ const DevOpsism: React.FC = () => (
         <ol className="space-y-3">
           {CHAPTERS.map(([title, idea], i) => (
             <li key={title} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 flex gap-4">
-              <span className="text-2xl font-black text-blue-200 dark:text-blue-900 w-8 shrink-0">{i + 1}</span>
+              <span className="text-2xl font-black text-primary/20 dark:text-secondary/30 w-8 shrink-0">{i + 1}</span>
               <div>
                 <h3 className="font-bold text-slate-900 dark:text-white">{title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400">{idea}</p>

@@ -1,37 +1,14 @@
-import { motion } from "motion/react";
-import { Shield, Lock, Fingerprint, Network, ArrowLeft, ShieldAlert, Key, Activity, Eye, FileCheck } from "lucide-react";
+import { Shield, Lock, Fingerprint, Network, ShieldAlert, Key, Activity, Eye, FileCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import SimplePage from "../../components/SimplePage";
 
 const ZeroTrustCloudNativeArticle = () => {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Link 
-            to="/talks" 
-            className="inline-flex items-center text-secondary-dark dark:text-secondary hover:text-secondary/80 mb-8 transition-colors"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Talks
-          </Link>
-
-          <header className="mb-12">
-            <div className="flex flex-wrap gap-2 mb-4">
-              <span className="px-3 py-1 bg-secondary/10 text-secondary-dark dark:text-secondary text-xs font-bold rounded-full uppercase tracking-wider">SecOps</span>
-              <span className="px-3 py-1 bg-primary/10 text-primary dark:text-primary-light text-xs font-bold rounded-full uppercase tracking-wider">Kubernetes</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-primary dark:text-white mb-6 leading-tight">
-              Zero Trust Security for Cloud Native: Kubernetes Identity & Network Policies
-            </h1>
-            <p className="text-xl text-slate-600 dark:text-slate-400 leading-relaxed italic">
-              "Never trust, always verify." In the ephemeral world of Kubernetes, perimeter-based security is dead. Welcome to the era of micro-segmentation and strong identity.
-            </p>
-          </header>
-
-          <div className="prose prose-slate dark:prose-invert max-w-none">
+    <SimplePage
+      title="Zero Trust Security for Cloud Native: Kubernetes Identity &amp; Network Policies"
+      subtitle="Never trust, always verify. In the ephemeral world of Kubernetes, perimeter-based security is dead: micro-segmentation and strong identity take its place."
+    >
+      <div>
             <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-12">
               <h2 className="text-2xl font-bold text-primary dark:text-white mt-0 mb-4 flex items-center">
                 <ShieldAlert className="mr-3 text-secondary-dark dark:text-secondary" /> The Death of the Perimeter
@@ -44,7 +21,7 @@ const ZeroTrustCloudNativeArticle = () => {
               </p>
             </div>
 
-            <h2 className="text-3xl font-bold text-primary dark:text-white mb-6">The Three Pillars of K8s Zero Trust</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The Three Pillars of K8s Zero Trust</h2>
             
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               <div className="p-6 bg-slate-100 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
@@ -64,7 +41,7 @@ const ZeroTrustCloudNativeArticle = () => {
               </div>
             </div>
 
-            <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">1. Workload Identity: The Foundation</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">1. Workload Identity: The Foundation</h2>
             <p>
               In Kubernetes, the fundamental unit of identity is the <strong>ServiceAccount</strong>. However, standard ServiceAccount tokens are often long-lived and broad in scope. To implement Zero Trust, we need <em>cryptographic identity</em>.
             </p>
@@ -78,7 +55,7 @@ const ZeroTrustCloudNativeArticle = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">2. Network Policies: Enforcing Least Privilege</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">2. Network Policies: Enforcing Least Privilege</h2>
             <p>
               By default, Kubernetes allows all pods to talk to all other pods within a cluster. This is a security nightmare. Implementing <strong>NetworkPolicies</strong> is the first step toward micro-segmentation.
             </p>
@@ -97,7 +74,7 @@ spec:
   - Ingress`}
             </pre>
 
-            <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">3. Beyond L4: The Power of L7 Policies</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">3. Beyond L4: The Power of L7 Policies</h2>
             <p>
               Standard Kubernetes NetworkPolicies operate at Layer 3 and 4 (IPs and Ports). But modern attacks often happen at Layer 7 (HTTP). A Zero Trust architecture requires understanding <em>what</em> is being called, not just <em>who</em> is calling.
             </p>
@@ -105,7 +82,7 @@ spec:
               With a Service Mesh, you can define authorization policies that say: "Service A can call Service B, but ONLY on the <code>/public</code> endpoint using a <code>GET</code> request." This level of granularity is essential for protecting sensitive data APIs.
             </p>
 
-            <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">4. Admission Control and Policy as Code</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">4. Admission Control and Policy as Code</h2>
             <p>
               How do you ensure that every new deployment follows these rules? You use <strong>Admission Controllers</strong> like OPA (Open Policy Agent) or Kyverno.
             </p>
@@ -142,39 +119,19 @@ spec:
               </ul>
             </div>
 
-            <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Conclusion: A Journey, Not a Destination</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Conclusion: A Journey, Not a Destination</h2>
             <p>
               Implementing Zero Trust in Kubernetes is a journey. It starts with visibility—understanding your traffic patterns—and moves toward strict enforcement. By focusing on strong identity, micro-segmentation, and continuous verification, you can build a cloud-native environment that is resilient to even the most sophisticated lateral movement attacks.
             </p>
             <p>
               The goal is simple: ensure that even if one component is compromised, the rest of your system remains secure. In the world of cloud-native, security is everyone's responsibility, and Zero Trust is the blueprint for success.
             </p>
-          </div>
 
-          <footer className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="flex items-center space-x-4">
-                <div className="h-12 w-12 rounded-full bg-secondary flex items-center justify-center text-white font-bold text-xl">
-                  NT
-                </div>
-                <div>
-                  <p className="font-bold text-primary dark:text-white">Naval Thakur</p>
-                  <p className="text-sm text-slate-500">DevOps & Cloud Native Specialist</p>
-                </div>
-              </div>
-              <div className="flex space-x-4">
-                <button className="px-6 py-2 bg-primary text-white rounded-full font-semibold hover:bg-primary/90 transition-colors">
-                  Share Article
-                </button>
-                <Link to="/talks" className="px-6 py-2 border border-slate-200 dark:border-slate-700 text-primary dark:text-white rounded-full font-semibold hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
-                  More Talks
-                </Link>
-              </div>
-            </div>
-          </footer>
-        </motion.div>
+        <div className="not-prose mt-12">
+          <Link to="/contact" className="btn btn-primary">Talk to Naval about Zero Trust</Link>
+        </div>
       </div>
-    </div>
+    </SimplePage>
   );
 };
 

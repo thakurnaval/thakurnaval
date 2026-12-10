@@ -64,7 +64,7 @@ const CloudComputingFundamentals: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">What is Cloud Computing?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">What is Cloud Computing?</h2>
           <p className="text-lg leading-relaxed">
             Cloud computing is a model of providing on-demand access to shared computing resources such as servers, storage, databases, software, and applications over the internet. It allows individuals and organizations to rent computing resources on a pay-as-you-go basis rather than investing in expensive on-premises hardware and infrastructure.
           </p>
@@ -74,7 +74,7 @@ const CloudComputingFundamentals: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Service Models: IaaS, PaaS, and SaaS</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Service Models: IaaS, PaaS, and SaaS</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Server className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -101,7 +101,7 @@ const CloudComputingFundamentals: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Key Benefits</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Key Benefits</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <Zap className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -142,7 +142,7 @@ const CloudComputingFundamentals: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Challenges and Risks</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Challenges and Risks</h2>
           <div className="space-y-4">
             <p>While the benefits are immense, organizations must navigate several hurdles:</p>
             <ul className="list-disc list-inside space-y-3">

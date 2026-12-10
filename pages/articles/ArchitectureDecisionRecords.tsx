@@ -104,14 +104,14 @@ const ArchitectureDecisionRecords: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Why architecture decisions go wrong</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Why architecture decisions go wrong</h2>
           <p className="leading-relaxed">Most painful architecture problems were not caused by a lack of skill. They were caused by decisions made implicitly: a database chosen because one engineer knew it, a service split because microservices were fashionable, or a non-functional requirement nobody wrote down until the system was in production. Months later, nobody remembers why things are the way they are, and every change starts with an argument about history.</p>
           <p className="leading-relaxed">Good architecture decisions have three things in common. The real need is understood before options are compared. Several options are considered, including doing nothing. And the decision is recorded, with its reasons, so people who join later can understand it, challenge it and change it when circumstances change.</p>
           <p className="leading-relaxed">The <Link to="/explore/toolkits/architecture-decisions" className="text-primary dark:text-secondary hover:underline">Architecture Decisions Toolkit</Link> gives a five-step method and a template. This article explains why each step matters.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The five steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The five steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Sparkles className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -142,19 +142,19 @@ const ArchitectureDecisionRecords: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">One-way and two-way doors</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">One-way and two-way doors</h2>
           <p className="leading-relaxed">Not every decision deserves the same effort. Choosing a logging library is easy to change later; choosing a primary database or a cloud provider is not. Treating every decision as a one-way door slows teams down and pushes decisions up to committees. Treating every decision as a two-way door leads to expensive surprises.</p>
           <p className="leading-relaxed">Ask one question early: what would it cost to reverse this in a year? If the answer is "a few days", decide quickly, record it briefly and move on. If the answer is "a migration project", slow down, involve more people and do the full process. Many decisions can also be made more reversible, for example by putting an interface in front of a vendor or running a time-boxed trial before committing.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Making trade-offs visible</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Making trade-offs visible</h2>
           <p className="leading-relaxed">Most architecture debates are really disagreements about priorities that nobody has said out loud. One person cares most about speed of delivery, another about operational simplicity, a third about cost. A weighted decision matrix makes those priorities explicit: list the criteria, agree weights, then score each option.</p>
           <p className="leading-relaxed">The scores are less important than the conversation they force. Arguing about whether security should weigh five or three is more productive than arguing about whether option A or B is "better". And when the decision is recorded, the weights explain why it made sense at the time.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">What a good ADR contains</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">What a good ADR contains</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <Sparkles className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -202,7 +202,7 @@ const ArchitectureDecisionRecords: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Common pitfalls</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Common pitfalls</h2>
           <div className="space-y-4">
             <p>These patterns undermine even well-intentioned decision processes:</p>
             <ul className="list-disc list-inside space-y-3">
@@ -216,7 +216,7 @@ const ArchitectureDecisionRecords: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Keeping ADRs useful</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Keeping ADRs useful</h2>
           <p className="leading-relaxed">Store ADRs in the repository next to the code they affect, in plain text, so they are versioned and reviewed like any other change. Keep them short: one or two pages is enough. When a decision is replaced, don't delete the old record; mark it as superseded and link to the new one. The history of why things changed is often as useful as the current state.</p>
           <p className="leading-relaxed">ADRs also help AI coding assistants. When decisions and their reasons are in the repository, assistants can follow them instead of suggesting patterns the team has already rejected.</p>
         </section>

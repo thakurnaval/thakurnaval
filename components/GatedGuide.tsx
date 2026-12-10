@@ -41,25 +41,16 @@ interface Props {
   openLabel?: string;
   /** Called once the email is recorded, for pages that reveal content in place. */
   onUnlocked?: (email: string) => void;
-  /** Tailwind gradient for the hero, e.g. "from-slate-950 via-rose-950 to-rose-900/40". */
-  gradient: string;
-  /** Accent colour family for buttons and icons: one of the Tailwind palette names used below. */
-  accent: 'rose' | 'violet' | 'emerald' | 'teal' | 'blue';
 }
 
-const ACCENTS = {
-  rose: { btn: 'bg-rose-700 hover:bg-rose-800', soft: 'bg-rose-100 dark:bg-rose-900/30', icon: 'text-rose-700 dark:text-rose-400', tick: 'text-rose-400', ring: 'focus:ring-rose-500', badge: 'border-rose-400/40 bg-rose-400/10 text-rose-300' },
-  violet: { btn: 'bg-violet-700 hover:bg-violet-800', soft: 'bg-violet-100 dark:bg-violet-900/30', icon: 'text-violet-700 dark:text-violet-400', tick: 'text-violet-400', ring: 'focus:ring-violet-500', badge: 'border-violet-400/40 bg-violet-400/10 text-violet-300' },
-  emerald: { btn: 'bg-emerald-700 hover:bg-emerald-800', soft: 'bg-emerald-100 dark:bg-emerald-900/30', icon: 'text-emerald-700 dark:text-emerald-400', tick: 'text-emerald-400', ring: 'focus:ring-emerald-500', badge: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300' },
-  teal: { btn: 'bg-teal-700 hover:bg-teal-800', soft: 'bg-teal-100 dark:bg-teal-900/30', icon: 'text-teal-700 dark:text-teal-400', tick: 'text-teal-400', ring: 'focus:ring-teal-500', badge: 'border-teal-400/40 bg-teal-400/10 text-teal-300' },
-  blue: { btn: 'bg-blue-700 hover:bg-blue-800', soft: 'bg-blue-100 dark:bg-blue-900/30', icon: 'text-blue-700 dark:text-blue-400', tick: 'text-blue-400', ring: 'focus:ring-blue-500', badge: 'border-blue-400/40 bg-blue-400/10 text-blue-300' },
-};
+/** One brand style for every guide: navy banner, teal labels and ticks, navy buttons (teal in dark mode). */
+const BRAND = { btn: 'bg-primary hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover', soft: 'bg-primary/10 dark:bg-secondary/10', icon: 'text-primary dark:text-secondary', tick: 'text-secondary', ring: 'focus:ring-secondary' };
 
 /** Hero with an email gate, shared by the free guides. */
 export const GatedGuideHero: React.FC<Props> = (p) => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const a = ACCENTS[p.accent];
+  const a = BRAND;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,11 +72,10 @@ export const GatedGuideHero: React.FC<Props> = (p) => {
 
   return (
     <div className="relative bg-primary text-white py-24 overflow-hidden">
-      <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient}`}></div>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm font-bold mb-6 ${a.badge}`}>
+            <div className="eyebrow mb-6">
               {p.badgeIcon} {p.badge}
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">{p.title}</h1>

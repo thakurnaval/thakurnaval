@@ -144,8 +144,8 @@ const CognitiveOps: React.FC = () => {
           <div className="w-full h-full bg-gradient-to-l from-secondary to-transparent"></div>
         </div>
         <HeroCaricature name="cartoon-super-intelligent" show="2xl:block" className="!top-1/2 !h-auto !w-72 -translate-y-1/2" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="eyebrow mb-6">
             Original Framework by Naval Thakur
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
@@ -173,7 +173,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* The Core Insight */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl font-bold text-primary dark:text-white mb-6">The Insight Behind the Model</h2>
@@ -222,7 +222,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* Interactive Maturity Model */}
       <Section bg="gray">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">The Four Layers</h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
@@ -299,7 +299,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* The Four Pillars */}
       <Section bg="white">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">The Four Pillars</h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
@@ -331,7 +331,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* Where Are You? CTA */}
       <Section className="py-12 bg-slate-900 dark:bg-slate-950 border-y border-slate-800">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <div className="bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-8 md:p-12 shadow-2xl border border-slate-700 relative overflow-hidden">
             <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -356,7 +356,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* Newsletter */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <NewsletterSignup />
         </div>
       </Section>

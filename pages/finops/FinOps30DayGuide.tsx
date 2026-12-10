@@ -12,7 +12,7 @@ import SEO from '../../components/SEO';
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const WEEKS = [
-  { week: 'Week 1', theme: 'FinOps Foundations', color: 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800', days: 'Days 1–7', desc: 'The mindset shift, lifecycle phases, and mapping where you are today.' },
+  { week: 'Week 1', theme: 'FinOps Foundations', color: 'bg-primary/5 dark:bg-secondary/10 border-primary/20 dark:border-secondary/30', days: 'Days 1–7', desc: 'The mindset shift, lifecycle phases, and mapping where you are today.' },
   { week: 'Week 2', theme: 'Inform — Visibility', color: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800', days: 'Days 8–14', desc: 'Cost allocation, tagging, unit economics, anomaly detection, dashboards.' },
   { week: 'Week 3', theme: 'Optimize — Action', color: 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800', days: 'Days 15–21', desc: 'Rightsizing, Reserved Instances, Spot, storage, zombie audits, licensing.' },
   { week: 'Week 4', theme: 'Operate — Sustain', color: 'bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800', days: 'Days 22–28', desc: 'Team structure, KPIs, culture, governance, tooling, multi-cloud.' },
@@ -384,11 +384,11 @@ const FinOps30DayGuide: React.FC = () => {
 
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900/30"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+        <div className="absolute inset-0 bg-primary"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
+              <div className="eyebrow mb-6">
                 <Calendar size={14} /> Free 30-Day Challenge · PDF Guide
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">30 Days of FinOps</h1>
@@ -398,7 +398,7 @@ const FinOps30DayGuide: React.FC = () => {
               <div className="space-y-2">
                 {INCLUDES.slice(0, 4).map(item => (
                   <div key={item} className="flex items-center gap-2 text-sm text-slate-300">
-                    <CheckCircle2 size={14} className="text-blue-400 shrink-0" />
+                    <CheckCircle2 size={14} className="text-secondary shrink-0" />
                     {item}
                   </div>
                 ))}
@@ -409,14 +409,14 @@ const FinOps30DayGuide: React.FC = () => {
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-2xl border border-slate-200/20">
               {status === 'success' ? (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Unlock className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+                  <div className="w-14 h-14 bg-primary/10 dark:bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Unlock className="w-7 h-7 text-primary dark:text-secondary" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Guide unlocked</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">Your 30-day guide is ready. Open it and save as PDF.</p>
                   <button
                     onClick={() => generateFinOps30DayPDF(email)}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors"
                   >
                     <Download size={16} /> Open &amp; Save PDF
                   </button>
@@ -425,8 +425,8 @@ const FinOps30DayGuide: React.FC = () => {
               ) : (
                 <>
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-                      <Lock className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+                    <div className="w-10 h-10 bg-primary/10 dark:bg-secondary/10 rounded-lg flex items-center justify-center">
+                      <Lock className="w-5 h-5 text-primary dark:text-secondary" />
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">Get the free guide</h3>
@@ -441,7 +441,7 @@ const FinOps30DayGuide: React.FC = () => {
                         <input
                           type="email" required value={email} onChange={e => setEmail(e.target.value)}
                           placeholder="you@company.com" disabled={status === 'submitting'}
-                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm disabled:opacity-50"
+                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm disabled:opacity-50"
                         />
                       </div>
                       {status === 'error' && (
@@ -452,7 +452,7 @@ const FinOps30DayGuide: React.FC = () => {
                     </div>
                     <button
                       type="submit" disabled={status === 'submitting'}
-                      className="w-full flex items-center justify-center gap-2 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors disabled:opacity-70"
+                      className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors disabled:opacity-70"
                     >
                       {status === 'submitting' ? <><Loader2 className="animate-spin" size={16} /> Unlocking…</> : <><Download size={16} /> Download Free Guide</>}
                     </button>
@@ -470,7 +470,7 @@ const FinOps30DayGuide: React.FC = () => {
 
       {/* Week breakdown */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">30 days. 4 weeks. One practice built.</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">Each week targets one phase of the FinOps lifecycle. By Day 30 you'll have a baseline, an optimisation backlog, and a 90-day plan.</p>
           <div className="space-y-4">
@@ -492,12 +492,12 @@ const FinOps30DayGuide: React.FC = () => {
 
       {/* What's inside */}
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">What's in the guide</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {INCLUDES.map(item => (
               <div key={item} className="flex items-start gap-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-                <CheckCircle2 size={18} className="text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                <CheckCircle2 size={18} className="text-primary dark:text-secondary shrink-0 mt-0.5" />
                 <span className="text-sm text-slate-700 dark:text-slate-300">{item}</span>
               </div>
             ))}
@@ -509,11 +509,11 @@ const FinOps30DayGuide: React.FC = () => {
       <Section bg="white">
         <div className="max-w-3xl mx-auto text-center">
           <div className="bg-primary rounded-2xl p-8 text-white">
-            <BarChart3 className="w-10 h-10 text-blue-400 mx-auto mb-4" />
+            <BarChart3 className="w-10 h-10 text-secondary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">Know your FinOps maturity level</h2>
             <p className="text-slate-200 mb-6">The free FinOps assessment gives you a scored report and tells you exactly where to focus.</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/finops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-400 transition-colors">
+              <Link to="/finops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-hover transition-colors">
                 Take the FinOps Assessment <Target size={15} />
               </Link>
               <Link to="/finops" className="inline-flex items-center gap-2 px-7 py-3 border border-white/30 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-colors">
