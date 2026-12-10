@@ -463,7 +463,7 @@ const SevenCsDevOps: React.FC = () => {
 
       {/* The 7 Cs */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">The 7 Cs — framework overview</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">The Cs are ordered intentionally. Culture and Collaboration are preconditions. Continuous Learning sustains everything.</p>
           <div className="space-y-4">
@@ -506,7 +506,7 @@ const SevenCsDevOps: React.FC = () => {
       </Section>
 
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <div className="bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 text-center">
             <Layers className="w-8 h-8 text-slate-400 mx-auto mb-3" />
             <h3 className="font-bold text-slate-900 dark:text-white mb-2">More digital resources</h3>

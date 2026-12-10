@@ -10,6 +10,9 @@ export default {
   ],
   darkMode: 'class',
   theme: {
+    // One page width everywhere: the container stops growing at 1280px (no 2xl step), so header,
+    // banners and page content share the same left and right edges on wide screens.
+    container: { screens: { sm: '640px', md: '768px', lg: '1024px', xl: '1280px' } },
     extend: {
       colors: {
         primary: '#271789', // Deep Blue

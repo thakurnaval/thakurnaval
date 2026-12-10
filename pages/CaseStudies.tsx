@@ -217,7 +217,7 @@ const CaseStudies: React.FC = () => {
       </div>
 
       <Section>
-        <div className="max-w-6xl space-y-6">
+        <div className="space-y-6">
           {CASE_STUDIES.map((cs) => {
             const Icon = cs.icon;
             const isOpen = expanded === cs.id;

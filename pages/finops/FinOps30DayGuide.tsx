@@ -470,7 +470,7 @@ const FinOps30DayGuide: React.FC = () => {
 
       {/* Week breakdown */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">30 days. 4 weeks. One practice built.</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">Each week targets one phase of the FinOps lifecycle. By Day 30 you'll have a baseline, an optimisation backlog, and a 90-day plan.</p>
           <div className="space-y-4">
@@ -492,7 +492,7 @@ const FinOps30DayGuide: React.FC = () => {
 
       {/* What's inside */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">What's in the guide</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {INCLUDES.map(item => (

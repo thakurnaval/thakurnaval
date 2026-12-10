@@ -568,7 +568,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* What's inside */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">What's inside</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">8 chapters · 20 pages · Printable PDF</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -587,7 +587,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* Four layers preview */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">The Four Layers</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
@@ -609,7 +609,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* Four pillars */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">Four pillars. All must move.</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-8 max-w-2xl mx-auto">
             Your overall CognitiveOps layer is the minimum across all four pillars. A Layer 3 DevOps team with Layer 1 FinOps is, at the organisational level, a Layer 1 operation.
@@ -632,7 +632,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* CTA */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <div className="bg-primary rounded-2xl p-8 md:p-12 text-center text-white">
             <Layers className="w-10 h-10 text-secondary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">Take the free maturity assessment</h2>

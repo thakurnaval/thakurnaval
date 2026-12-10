@@ -202,12 +202,11 @@ An honest assessment of where distributed ledger technology actually delivers en
           width="800"
           height="900"
           fetchPriority="high"
-          className="absolute inset-y-0 right-0 w-full md:w-[36%] h-full object-cover object-top"
+          className="hidden lg:block absolute inset-y-0 right-0 h-full w-auto aspect-[10/9] object-cover object-top [mask-image:linear-gradient(to_right,transparent,black_40%)]"
         />
-        <div className="absolute inset-0 bg-primary/85 md:bg-transparent md:bg-gradient-to-r md:from-primary md:from-[62%] md:via-primary/50 md:to-primary/0"></div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Talks & Webinars</h1>
-          <p className="text-xl text-slate-100 max-w-2xl">
+          <p className="text-xl text-slate-100 max-w-xl">
             Keynotes, workshops, and technical deep-dives for conferences and corporate events.
           </p>
         </div>

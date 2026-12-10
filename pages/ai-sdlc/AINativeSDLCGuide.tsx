@@ -471,7 +471,7 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* The shift */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center">The bottleneck moved</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8 max-w-3xl mx-auto">
             Agents turn a clear plan into tested code in hours. The steps around them (requirements, review, release) still run at meeting speed. An AI-native SDLC keeps your control objectives and changes how they are enforced: each stage hands the next a file it can act on.
@@ -497,7 +497,7 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Control model */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><ShieldCheck className="text-primary dark:text-secondary" /> Advise Â· Enforce Â· Approve</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">Every control around an agent is one of three kinds. Most failed rollouts rely on the first alone.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -514,7 +514,7 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Stages */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center">Six stages, one loop</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">The PDF covers each stage in full: artifact, agent role, human decision, controls, metric and the trap to avoid.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -532,7 +532,7 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Readiness check */}
       <Section bg="gray">
-        <div className="max-w-6xl">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><Gauge className="text-primary dark:text-secondary" /> Two-minute readiness check</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">Answer for your organisation, not your best team.</p>
           <ol className="space-y-3">

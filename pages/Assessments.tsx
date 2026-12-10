@@ -170,7 +170,7 @@ const Assessments: React.FC = () => {
 
       {/* Assessment cards */}
       <Section bg="white">
-        <div className="max-w-6xl">
+        <div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {ASSESSMENTS.map(({ icon: Icon, domain, title, description, layers, questions, minutes, route, accent }) => {
               const cls = accentMap[accent];

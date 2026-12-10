@@ -70,7 +70,7 @@ const TopicArticle: React.FC<{ content: TopicContent }> = ({ content: c }) => {
       </div>
 
       <Section bg="white">
-        <article className="max-w-6xl article-body">
+        <article className="article-body">
           {c.quote ? (
             <blockquote className="bg-slate-100 dark:bg-slate-800 p-6 rounded-lg mb-8 italic border-l-4 border-primary dark:border-secondary">
               "{c.quote.text}" <span className="not-italic text-sm text-slate-600 dark:text-slate-400">— {c.quote.by}</span>

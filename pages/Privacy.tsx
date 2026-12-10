@@ -25,7 +25,7 @@ const Privacy: React.FC = () => (
       </div>
     </div>
     <Section bg="white">
-      <article className="max-w-6xl article-body">
+      <article className="article-body">
         <P>
           This policy explains what personal data nthakur.com collects, why, and what you can do about it. It covers this website
           and its forms, guides and assessments. The short version: I collect only what you give me or agree to, I use it to reply

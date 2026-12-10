@@ -78,7 +78,7 @@ const Resources: React.FC = () => (
     </div>
     {GROUPS.map((g, gi) => (
       <Section key={g.title} bg={gi % 2 === 0 ? 'white' : 'gray'}>
-        <div className="max-w-6xl">
+        <div>
           <div className="flex items-center gap-3 mb-2">
             <g.icon className="w-6 h-6 text-primary dark:text-secondary" />
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{g.title}</h2>
