@@ -40,6 +40,13 @@ const SITEMAP_ROUTES: SitemapRoute[] = [
   // CognitiveOps Subpages
   { path: '/cognitiveops/assessment', priority: 0.9, changefreq: 'weekly'  },
   { path: '/cognitiveops/playbook',   priority: 0.8, changefreq: 'monthly' },
+  { path: '/cognitiveops/agentic-devops', priority: 0.9, changefreq: 'monthly' },
+  { path: '/cognitiveops/agentic-devops/playbook', priority: 0.8, changefreq: 'monthly' },
+  { path: '/cognitiveops/agentic-devops/implementation-kit', priority: 0.6, changefreq: 'monthly' },
+  { path: '/cognitiveops/layers/manual', priority: 0.8, changefreq: 'monthly', sources: ['pages/cognitiveops/cognitiveopsLayers.ts', 'pages/cognitiveops/cognitiveopsPlans.ts', 'pages/cognitiveops/CognitiveOpsLayer.tsx'] },
+  { path: '/cognitiveops/layers/automated', priority: 0.8, changefreq: 'monthly', sources: ['pages/cognitiveops/cognitiveopsLayers.ts', 'pages/cognitiveops/cognitiveopsPlans.ts', 'pages/cognitiveops/CognitiveOpsLayer.tsx'] },
+  { path: '/cognitiveops/layers/intelligent', priority: 0.8, changefreq: 'monthly', sources: ['pages/cognitiveops/cognitiveopsLayers.ts', 'pages/cognitiveops/cognitiveopsPlans.ts', 'pages/cognitiveops/CognitiveOpsLayer.tsx'] },
+  { path: '/cognitiveops/layers/cognitive', priority: 0.8, changefreq: 'monthly', sources: ['pages/cognitiveops/cognitiveopsLayers.ts', 'pages/cognitiveops/cognitiveopsPlans.ts', 'pages/cognitiveops/CognitiveOpsLayer.tsx'] },
   // DevOps Subpages
   // DevOps Digital Products
   { path: '/devops/roadmap-guide',         priority: 0.85, changefreq: 'monthly' },

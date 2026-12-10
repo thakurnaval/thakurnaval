@@ -6,6 +6,8 @@ import Section from '../components/Section';
 import SEO from '../components/SEO';
 import NewsletterSignup from '../components/NewsletterSignup';
 import { HeroCaricature } from '../components/Caricature';
+import { DIMENSIONS, LAYERS, layerPath } from './cognitiveops/cognitiveopsLayers';
+import { AGENTIC_PATH, AGENTIC_PLAYBOOK_PATH } from './cognitiveops/agenticModel';
 
 interface MaturityLayer {
   level: number;
@@ -260,6 +262,7 @@ const CognitiveOps: React.FC = () => {
               <div>
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{active.label}</h3>
                 <p className="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed max-w-3xl">{active.description}</p>
+                <Link to={layerPath(active.level)} className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-primary dark:text-secondary hover:underline">Read the full Layer {active.level} guide <ArrowRight size={14} /></Link>
               </div>
             </div>
 
@@ -293,6 +296,52 @@ const CognitiveOps: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Compare the layers */}
+      <Section bg="white" id="compare">
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Compare the layers</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-3xl">The same seven dimensions at every layer. Open a layer for signals, anti-patterns, metrics and the steps to move up.</p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+          <table className="w-full min-w-[56rem] text-sm">
+            <thead>
+              <tr className="bg-slate-50 dark:bg-slate-800 text-left">
+                <th className="p-4 w-40 text-slate-500 dark:text-slate-400 font-semibold">Dimension</th>
+                {LAYERS.map(l => (
+                  <th key={l.slug} className="p-4 align-bottom">
+                    <Link to={layerPath(l.level)} className="group">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Layer {l.level}</span>
+                      <span className="text-base font-bold text-primary dark:text-secondary group-hover:underline">{l.name}</span>
+                    </Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {DIMENSIONS.map(d => (
+                <tr key={d.key} className="border-t border-slate-200 dark:border-slate-700 align-top">
+                  <th scope="row" className="p-4 text-left font-semibold text-slate-900 dark:text-white">{d.name}</th>
+                  {LAYERS.map(l => <td key={l.slug} className="p-4 text-slate-600 dark:text-slate-300">{l.dimensions[d.key]}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      {/* Agentic DevOps */}
+      <Section bg="gray">
+        <div className="rounded-2xl bg-primary text-white p-8 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div className="lg:col-span-2">
+            <div className="eyebrow mb-4">Layers 3–4 in practice</div>
+            <h2 className="text-3xl font-bold mb-3">Agentic DevOps: how work runs at the top two layers</h2>
+            <p className="text-slate-100 leading-relaxed">At Layers 3 and 4, AI agents carry a real share of the work. Agentic DevOps is the operating model for that: one Project Brain, an agent and an owner for each of eleven SDLC phases, autonomy levels A0–A3 and four human-in-the-loop gates.</p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <Link to={AGENTIC_PATH} className="btn btn-accent">Explore the model <ArrowRight size={16} /></Link>
+            <Link to={AGENTIC_PLAYBOOK_PATH} className="btn btn-outline-light">Get the free playbook</Link>
           </div>
         </div>
       </Section>
