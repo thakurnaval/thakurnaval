@@ -13,7 +13,11 @@ const LINKEDIN = SOCIAL_LINKS.find(l => l.name === 'LinkedIn')!.url;
 
 /** A link to a page on this site becomes a router link; anything else opens in a new tab. */
 const SmartLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => {
-  const internal = href.startsWith(SITE) ? href.slice(SITE.length) || '/' : null;
+  let internal: string | null = null;
+  try {
+    const u = new URL(href);
+    if (u.protocol === 'https:' && (u.hostname === 'nthakur.com' || u.hostname === 'www.nthakur.com')) internal = `${u.pathname}${u.search}${u.hash}`;
+  } catch { /* not a URL: treat as external */ }
   return internal
     ? <Link to={internal}>{children}</Link>
     : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
