@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ClipboardCheck, FileText, Boxes, Library } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
-import { MODEL_COUNT } from './explore/MentalModels';
+import { MODEL_COUNT } from './explore/modelData';
 import { BIAS_COUNT } from './explore/library';
 import { HeroCaricature } from '../components/Caricature';
 

@@ -120,37 +120,74 @@ test('unknown URL shows the 404 page, marked noindex', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('home features mental models that open the right card', async ({ page }) => {
+test('home features mental models that open their own page', async ({ page }) => {
   const { errors } = await prepare(page);
   await page.goto('/');
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Thinking Tools for Engineering Leaders' }) });
-  const cards = section.locator('a[href^="/explore/mental-models#"]');
+  const cards = section.locator('a[href^="/explore/mental-models/"]');
   await expect(cards).toHaveCount(6);
   await cards.first().click();
-  await expect(page).toHaveURL(/\/explore\/mental-models#inversion$/);
-  await expect(page.locator('#inversion')).toBeInViewport();
+  await expect(page).toHaveURL(/\/explore\/mental-models\/inversion$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Inversion' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test('home features cognitive biases that open the right card', async ({ page }) => {
+test('home features cognitive biases that open their own page', async ({ page }) => {
   const { errors } = await prepare(page);
   await page.goto('/');
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Thinking Traps to Watch For' }) });
   await expect(section.locator('h3')).toHaveCount(4);
   await section.getByRole('link', { name: 'Anchoring' }).click();
-  await expect(page).toHaveURL(/\/explore\/cognitive-biases#anchoring$/);
-  await expect(page.locator('#anchoring')).toBeInViewport();
+  await expect(page).toHaveURL(/\/explore\/cognitive-biases\/anchoring$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Anchoring' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test('old mental-model links to biases forward to the biases page', async ({ page }) => {
+test('entry pages show the full write-up, toolkits and related entries', async ({ page }) => {
+  const { errors } = await prepare(page);
+  await page.goto('/explore/mental-models/inversion');
+  await expect(page.getByRole('heading', { name: 'How I use it' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How to apply it' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Mental Models' })).toHaveAttribute('href', '/explore/mental-models');
+  await page.goto('/explore/cognitive-biases/sunk-cost-fallacy');
+  await expect(page.getByRole('heading', { name: 'What to do about it' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Countered in toolkits' })).toBeVisible();
+  const res = await page.goto('/explore/mental-models/not-a-real-model');
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  expect(res?.status()).toBe(404);
+  expect(errors).toEqual([]);
+});
+
+test('old #anchor links forward to the entry page', async ({ page }) => {
   const { errors } = await prepare(page);
   await page.goto('/explore/mental-models#sunk-cost-fallacy');
-  await expect(page).toHaveURL(/\/explore\/cognitive-biases#sunk-cost-fallacy$/);
-  await expect(page.locator('#sunk-cost-fallacy')).toBeInViewport();
+  await expect(page).toHaveURL(/\/explore\/cognitive-biases\/sunk-cost-fallacy$/);
   await page.goto('/explore/mental-models#falsification-confirmation-bias');
-  await expect(page).toHaveURL(/\/explore\/mental-models#falsification$/);
-  await expect(page.locator('#falsification')).toBeInViewport();
+  await expect(page).toHaveURL(/\/explore\/mental-models\/falsification$/);
+  await page.goto('/explore/cognitive-biases#anchoring');
+  await expect(page).toHaveURL(/\/explore\/cognitive-biases\/anchoring$/);
+  await page.goto('/explore/mental-models/default-status');
+  await expect(page).toHaveURL(/\/explore\/cognitive-biases\/default-effect$/);
+  expect(errors).toEqual([]);
+});
+
+test('library filters, search and layout live in the URL', async ({ page }) => {
+  const { errors } = await prepare(page);
+  await page.goto('/explore/mental-models');
+  await page.getByRole('group', { name: 'Filter by situation' }).getByRole('button', { name: /^Make a decision/ }).click();
+  await expect(page).toHaveURL(/situation=make-a-decision/);
+  await page.getByLabel('Search mental models').fill('risk');
+  await expect(page).toHaveURL(/q=risk/);
+  await page.getByRole('group', { name: 'Layout' }).getByRole('button', { name: 'Cards' }).click();
+  await expect(page).toHaveURL(/view=cards/);
+  const status = page.getByText(/^Showing \d+ of \d+ models/);
+  const before = await status.textContent();
+  await page.reload();
+  await expect(page.getByLabel('Search mental models')).toHaveValue('risk');
+  await expect(status).toHaveText(before!);
+  await expect(page.getByRole('group', { name: 'Layout' }).getByRole('button', { name: 'Cards' })).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/explore/cognitive-biases?filter=need-to-act-fast');
+  await expect(page.getByText(/^Showing \d+ of \d+ biases in/)).toContainText('Need to act fast');
   expect(errors).toEqual([]);
 });
 

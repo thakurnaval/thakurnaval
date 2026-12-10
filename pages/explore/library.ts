@@ -1,14 +1,16 @@
 /**
  * Shared helpers for the two thinking libraries: mental models (/explore/mental-models)
- * and cognitive biases (/explore/cognitive-biases). Both use the same anchor scheme, so a
- * link to any anchor can be resolved to the right page with libraryHref.
+ * and cognitive biases (/explore/cognitive-biases). Every entry has a slug and its own page
+ * at <library>/<slug>; libraryHref resolves any slug (or an old anchor) to the right page.
+ * Older links used #slug on the list pages; the list pages forward those to the entry page.
  */
-import { BIASES, BIAS_GROUPS } from './biasData';
+import { BIASES, BIAS_GROUPS, BIAS_PROBLEMS } from './biasData';
+import { TOOLKITS } from './toolkitData';
 
 export const MODELS_PATH = '/explore/mental-models';
 export const BIASES_PATH = '/explore/cognitive-biases';
 
-/** Stable anchor id for one entry, e.g. #six-thinking-hats. */
+/** Stable slug for one entry, e.g. six-thinking-hats. */
 export const slugOf = (name: string) => name.toLowerCase()
   .replace(/[’']/g, '')
   .replace(/\(.*?\)/g, '')
@@ -37,14 +39,31 @@ export const LEGACY_ANCHORS: Record<string, string> = {
 export const resolveAnchor = (anchor: string) => LEGACY_ANCHORS[anchor] ?? anchor;
 export const isBias = (anchor: string) => BIAS_SLUGS.has(resolveAnchor(anchor));
 
-/** Full link to a mental model or bias card, on whichever page it lives. */
+/** Link to the page of a mental model or a bias, whichever library it belongs to. */
 export const libraryHref = (anchor: string) => {
   const a = resolveAnchor(anchor);
-  return `${BIAS_SLUGS.has(a) ? BIASES_PATH : MODELS_PATH}#${a}`;
+  return `${BIAS_SLUGS.has(a) ? BIASES_PATH : MODELS_PATH}/${a}`;
 };
+
+/** A bias problem filter on the biases list, e.g. ?filter=need-to-act-fast. */
+export const biasFilterHref = (filter: string) => `${BIASES_PATH}?filter=${filter}`;
 
 /** A related-resources link to a library card, labelled "Mental model: …" or "Cognitive bias: …". */
 export const libraryLink = (anchor: string, label: string) => ({
   label: `${isBias(anchor) ? 'Cognitive bias' : 'Mental model'}: ${label}`,
   to: libraryHref(anchor),
+});
+
+/** Biases in reading order: by problem, then by strategy group, then as written. */
+const PROBLEM_ORDER = new Map(BIAS_PROBLEMS.map((p, i) => [p.id as string, i]));
+const GROUP_ORDER = new Map(BIAS_GROUPS.map((g, i) => [g.id, i]));
+export const BIASES_IN_ORDER = [...BIAS_ENTRIES].sort((x, y) =>
+  (PROBLEM_ORDER.get(x.problem)! - PROBLEM_ORDER.get(y.problem)!) || (GROUP_ORDER.get(x.group)! - GROUP_ORDER.get(y.group)!));
+export const biasGroupOf = (b: BiasEntry) => GROUP_BY_ID.get(b.group)!;
+export const biasProblemOf = (b: BiasEntry) => BIAS_PROBLEMS.find(p => p.id === b.problem)!;
+
+/** Toolkits, and the step within each, that use a model or bias. */
+export const toolkitsUsing = (slug: string) => TOOLKITS.flatMap(t => {
+  const steps = t.steps.filter(s => s.models.some(([a]) => resolveAnchor(a) === slug)).map(s => s.title);
+  return steps.length ? [{ slug: t.slug, title: t.title, steps }] : [];
 });

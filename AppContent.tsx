@@ -118,6 +118,8 @@ import BookSummaries from './pages/explore/BookSummaries';
 import Certifications from './pages/explore/Certifications';
 import MentalModels from './pages/explore/MentalModels';
 import CognitiveBiases from './pages/explore/CognitiveBiases';
+import ModelDetail from './pages/explore/ModelDetail';
+import BiasDetail from './pages/explore/BiasDetail';
 
 // Article Pages
 import CloudComputingFundamentals from './pages/articles/CloudComputingFundamentals';
@@ -253,6 +255,8 @@ const AppContent: React.FC = () => (
         <Route path="/explore/certifications" element={<Certifications />} />
         <Route path="/explore/mental-models" element={<MentalModels />} />
         <Route path="/explore/cognitive-biases" element={<CognitiveBiases />} />
+        <Route path="/explore/mental-models/:slug" element={<ModelDetail />} />
+        <Route path="/explore/cognitive-biases/:slug" element={<BiasDetail />} />
         <Route path="/explore/toolkits" element={<ToolkitsIndex />} />
         <Route path="/explore/toolkits/:slug" element={<ToolkitPage />} />
 

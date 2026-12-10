@@ -7,10 +7,10 @@ import SEO from '../components/SEO';
 import { FEATURED_ARTICLES, RECENT_TALKS, PROFILE_IMAGE_URL, PROJECTS, SOCIAL_LINKS } from '../constants';
 import { SocialIcons } from '../components/SocialLinks';
 import { PRACTITIONERS_25 } from './explore/practitioners25';
-import { MODEL_COUNT, modelBySlug } from './explore/MentalModels';
+import { MODEL_COUNT, modelBySlug } from './explore/modelData';
 import { TOOLKITS } from './explore/toolkitData';
 import { BIAS_PROBLEMS, type BiasProblemId } from './explore/biasData';
-import { BIAS_COUNT, BIAS_ENTRIES, BIASES_PATH, biasBySlug } from './explore/library';
+import { BIAS_COUNT, BIAS_ENTRIES, BIASES_PATH, biasBySlug, biasFilterHref, libraryHref } from './explore/library';
 
 /** Mental models featured on the home page: a spread from the Practitioner's 25, with Naval's "How I use it" note. */
 const FEATURED_MODEL_SLUGS = ['inversion', 'second-order-thinking', 'theory-of-constraints', 'conways-law', 'goodharts-law', 'pre-mortem'];
@@ -344,7 +344,7 @@ const Home: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURED_MODELS.map(m => (
-            <Link key={m.slug} to={`/explore/mental-models#${m.slug}`} className="group bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-primary dark:hover:border-secondary transition-all flex flex-col h-full">
+            <Link key={m.slug} to={libraryHref(m.slug)} className="group bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-primary dark:hover:border-secondary transition-all flex flex-col h-full">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
                 <Star size={14} className="text-amber-500" /> Practitioner's 25 · #{m.rank}
               </div>
@@ -389,17 +389,17 @@ const Home: React.FC = () => {
                 <p.Icon size={20} />
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                <Link to={`${BIASES_PATH}#${p.id}`} className="hover:text-primary dark:hover:text-secondary hover:underline">{p.title}</Link>
+                <Link to={biasFilterHref(p.id)} className="hover:text-primary dark:hover:text-secondary hover:underline">{p.title}</Link>
               </h3>
               <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 flex-grow">{p.blurb}</p>
               <ul className="space-y-1 text-sm mb-4">
                 {p.examples.map(b => (
                   <li key={b.slug}>
-                    <Link to={`${BIASES_PATH}#${b.slug}`} className="font-medium text-primary dark:text-secondary hover:underline">{b.name}</Link>
+                    <Link to={libraryHref(b.slug)} className="font-medium text-primary dark:text-secondary hover:underline">{b.name}</Link>
                   </li>
                 ))}
               </ul>
-              <Link to={`${BIASES_PATH}#${p.id}`} className="flex items-center text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-secondary mt-auto">
+              <Link to={biasFilterHref(p.id)} className="flex items-center text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-secondary mt-auto">
                 All {p.count} <ArrowRight size={14} className="ml-1" />
               </Link>
             </div>
