@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Layers, Server, Network, Database, ArrowRight, Box } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { HeroCaricature } from '../components/Caricature';
 
 const Architecture: React.FC = () => {
   return (
@@ -13,7 +14,8 @@ const Architecture: React.FC = () => {
         title="Cloud System Architecture & Design Patterns | Naval Thakur"
         description="Scalable, resilient cloud-native system design. Microservices, event-driven architecture, and legacy modernization consulting."
       />
-      <div className="bg-primary text-white py-20">
+      <div className="relative overflow-hidden bg-primary text-white py-20">
+        <HeroCaricature name="cartoon-advanced-concepts" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">System Architecture</h1>
           <p className="text-xl text-slate-100 max-w-2xl">

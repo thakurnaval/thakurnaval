@@ -7,6 +7,8 @@ import Section from '../components/Section';
 import SEO from '../components/SEO';
 import { RECENT_TALKS, PROFILE_IMAGE_URL } from '../constants';
 
+// Naval presenting the Seven Habits talk; the slide is a mirrored pair, so the left half is kept dark.
+
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const Talks: React.FC = () => {
@@ -192,8 +194,18 @@ An honest assessment of where distributed ledger technology actually delivers en
         title="Talks & Webinars | Naval Thakur"
         description="Keynote speaker on DevOps culture, Cloud Native Security, and FinOps strategies. Watch recent talks and download speaker kit."
       />
-      <div className="bg-primary text-white py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-primary text-white py-20 md:py-28">
+        <img
+          src="/assets/img/gallery/naval-hero-slide.webp"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="901"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-right"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/20"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Talks & Webinars</h1>
           <p className="text-xl text-slate-100 max-w-2xl">
             Keynotes, workshops, and technical deep-dives for conferences and corporate events.

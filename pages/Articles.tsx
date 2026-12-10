@@ -5,6 +5,7 @@ import Section from '../components/Section';
 import NewsletterSignup from '../components/NewsletterSignup';
 import SEO from '../components/SEO';
 import { FEATURED_ARTICLES } from '../constants';
+import { HeroCaricature } from '../components/Caricature';
 
 const TECH_IMAGES = [
   "1555949963-ff9fe0c870eb",
@@ -37,7 +38,8 @@ const Articles: React.FC = () => {
         title="Insights & Articles | DevOps, FinOps, GenAI Blog | Naval Thakur"
         description="Practitioner deep-dives on DevSecOps culture, cloud cost optimization, GenAI strategy, and engineering leadership by Naval Thakur."
       />
-      <div className="bg-primary text-white py-20">
+      <div className="relative overflow-hidden bg-primary text-white py-20">
+        <HeroCaricature name="cartoon-eureka" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Insights & Articles</h1>
           <p className="text-xl text-slate-100 max-w-2xl">

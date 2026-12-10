@@ -19,6 +19,17 @@ const SevenHabitsDevOpsTeams: React.FC = () => {
             Tools don't transform teams — habits do. The difference between high-performing and perpetually-firefighting DevOps teams is rarely the tools they use. In this session Naval distils the seven behavioural and cultural habits that consistently separate effective teams, grounded in real examples from enterprise environments. This is not theory — it is a practical, transferable checklist any team lead or engineering manager can begin applying in their next sprint.
           </p>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10 not-prose">
+            <figure>
+              <img src="/assets/img/gallery/seven-habits-talk.webp" alt="Title slide: Seven Habits of Highly Effective DevOps Teams, by Naval Thakur" width="1200" height="675" loading="lazy" decoding="async" className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm" />
+              <figcaption className="mt-2 text-sm text-slate-500 dark:text-slate-400">The opening slide.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/img/gallery/naval-seven-habits-session.webp" alt="Naval presenting the Seven Habits framework on stage" width="700" height="700" loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover object-top rounded-xl shadow-sm" />
+              <figcaption className="mt-2 text-sm text-slate-500 dark:text-slate-400">Naval walking through the agenda: the Seven Habits framework, then the stages of the DevOps conversation.</figcaption>
+            </figure>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-12 not-prose">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border-l-4 border-secondary">
               <ShieldOff className="w-8 h-8 text-secondary-dark dark:text-secondary mb-4" />

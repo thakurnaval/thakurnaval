@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import { OPEN_CONSENT_EVENT } from '../components/ConsentBanner';
+import { HeroCaricature } from '../components/Caricature';
 
 const UPDATED = '24 November 2026';
 
@@ -16,7 +17,8 @@ const P: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const Privacy: React.FC = () => (
   <>
     <SEO title="Privacy Policy | Naval Thakur" description="What personal data nthakur.com collects, why, how it is stored and how to ask for it to be deleted." />
-    <div className="bg-primary text-white py-16">
+    <div className="relative overflow-hidden bg-primary text-white py-16">
+        <HeroCaricature name="naval-meditating" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
         <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
         <p className="text-slate-200">Last updated {UPDATED}</p>

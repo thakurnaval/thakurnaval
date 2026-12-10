@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, TrendingDown, Zap, BrainCircuit, Layers, ChevronDown, ChevronUp, CheckCircle2 } from 'lucide-react';
 import Section from '../components/Section';
 import SEO from '../components/SEO';
+import { HeroCaricature } from '../components/Caricature';
 
 interface CaseStudy {
   id: string;
@@ -183,7 +184,8 @@ const CaseStudies: React.FC = () => {
         structuredData={pageSchema}
       />
 
-      <div className="bg-primary text-white py-20">
+      <div className="relative overflow-hidden bg-primary text-white py-20">
+        <HeroCaricature name="naval-standing" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-bold uppercase tracking-wider mb-6">
             Proof of Work

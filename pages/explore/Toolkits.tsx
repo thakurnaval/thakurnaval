@@ -8,10 +8,12 @@ import NotFound from '../NotFound';
 
 const BASE = 'https://nthakur.com/explore/toolkits';
 import { libraryHref as modelHref } from './library';
+import { HeroCaricature, type CaricatureName } from '../../components/Caricature';
 
-const Hero: React.FC<{ eyebrow: string; title: string; intro: string; children?: React.ReactNode }> = ({ eyebrow, title, intro, children }) => (
+const Hero: React.FC<{ eyebrow: string; title: string; intro: string; art?: CaricatureName; children?: React.ReactNode }> = ({ eyebrow, title, intro, art, children }) => (
   <div className="relative bg-primary text-white py-20 overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900/30"></div>
+    {art && <HeroCaricature name={art} />}
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
         <Wrench size={14} /> {eyebrow}
@@ -30,7 +32,7 @@ export const ToolkitsIndex: React.FC = () => (
       title="Toolkits — Mental Models Put to Work | Naval Thakur"
       description="Step-by-step methods for incident reviews, architecture decisions, platform strategy and better meetings, each combining proven mental models with a ready-to-use template."
     />
-    <Hero eyebrow="Toolkits" title="Mental models, put to work"
+    <Hero eyebrow="Toolkits" title="Mental models, put to work" art="cartoon-amazed"
       intro="Each toolkit combines a handful of mental models into a step-by-step method for a situation engineering leaders face again and again, with a template you can use tomorrow." />
     <Section bg="white">
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">

@@ -5,6 +5,7 @@ import { ArrowRight, BrainCircuit, Layers, ShieldCheck, TrendingUp, Terminal, Cp
 import Section from '../components/Section';
 import SEO from '../components/SEO';
 import NewsletterSignup from '../components/NewsletterSignup';
+import { HeroCaricature } from '../components/Caricature';
 
 interface MaturityLayer {
   level: number;
@@ -142,6 +143,7 @@ const CognitiveOps: React.FC = () => {
         <div className="absolute top-0 right-0 w-1/2 h-full opacity-10">
           <div className="w-full h-full bg-gradient-to-l from-secondary to-transparent"></div>
         </div>
+        <HeroCaricature name="cartoon-super-intelligent" show="2xl:block" className="!top-1/2 !h-auto !w-72 -translate-y-1/2" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
           <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
             Original Framework by Naval Thakur
