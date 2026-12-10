@@ -17,6 +17,8 @@ const GROUPS: { title: string; intro: string; icon: React.ElementType; items: Re
     items: [
       { title: 'The AI-Native SDLC Field Guide', to: '/ai-sdlc/field-guide', format: '7-page PDF', desc: 'Run Plan, Design, Build, Test, Release and Operate with AI agents without losing control. Includes a readiness check.' },
       { title: 'The CognitiveOps Playbook', to: '/cognitiveops/playbook', format: 'PDF', desc: 'The CognitiveOps Model in practice: moving DevOps, SecOps, FinOps and GenAI from manual to cognitive.' },
+      { title: 'The Agentic DevOps Playbook', to: '/cognitiveops/agentic-devops/playbook', format: 'PDF', desc: 'Running delivery with AI agents: autonomy levels A0–A3, gate checklists, agent specs for 11 SDLC phases and a rollout plan by layer.' },
+      { title: 'Agentic DevOps model', to: '/cognitiveops/agentic-devops', format: 'Interactive', desc: 'The operating model for CognitiveOps Layers 3–4: explore each SDLC phase, its agent, owner, autonomy and gate.' },
       { title: 'The DevSecOps Playbook', to: '/secops/devsecops-playbook', format: '6-page PDF', desc: 'Controls, tools, gates and metrics for every pipeline stage, and a 90-day rollout.' },
       { title: 'The GenAI Adoption Framework', to: '/genai/adoption-framework', format: '5-page PDF', desc: 'Five stages from Explore to Lead, use-case scoring, risk tiers and an operating model.' },
       { title: 'DevOps Maturity Roadmap', to: '/devops/roadmap-guide', format: '4-page PDF', desc: 'Five maturity levels across six capability domains, with DORA benchmarks and a 90-day plan.' },

@@ -111,6 +111,10 @@ import WellArchitectedAssessment from './pages/architecture/WellArchitectedAsses
 import PMAssessment from './pages/pm/PMAssessment';
 import CognitiveOpsAssessment from './pages/cognitiveops/CognitiveOpsAssessment';
 import CognitiveOpsPlaybook from './pages/cognitiveops/CognitiveOpsPlaybook';
+import AgenticDevOps from './pages/cognitiveops/AgenticDevOps';
+import AgenticDevOpsPlaybook from './pages/cognitiveops/AgenticDevOpsPlaybook';
+import AgenticDevOpsKit from './pages/cognitiveops/AgenticDevOpsKit';
+import CognitiveOpsLayer from './pages/cognitiveops/CognitiveOpsLayer';
 import Newsletter from './pages/Newsletter';
 
 // Explore Subpages
@@ -297,6 +301,10 @@ const AppContent: React.FC = () => (
         <Route path="/pm/assessment" element={<PMAssessment />} />
         <Route path="/cognitiveops/assessment" element={<CognitiveOpsAssessment />} />
         <Route path="/cognitiveops/playbook" element={<CognitiveOpsPlaybook />} />
+        <Route path="/cognitiveops/agentic-devops" element={<AgenticDevOps />} />
+        <Route path="/cognitiveops/agentic-devops/playbook" element={<AgenticDevOpsPlaybook />} />
+        <Route path="/cognitiveops/agentic-devops/implementation-kit" element={<AgenticDevOpsKit />} />
+        <Route path="/cognitiveops/layers/:slug" element={<CognitiveOpsLayer />} />
         <Route path="/newsletter" element={<Newsletter />} />
 
         {/* Core Pages */}
