@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Filter, HelpCircle, Timer, Archive, Layers, Star } from 'lucide-react';
+import { Search, Filter, HelpCircle, Timer, Archive, Layers, Star, X, ChevronRight } from 'lucide-react';
 import SimplePage from '../../components/SimplePage';
 import Caricature from '../../components/Caricature';
 import { BIAS_PROBLEMS, BIAS_GROUPS, type BiasProblemId } from './biasData';
-import { BIAS_ENTRIES, BIAS_COUNT, MODELS_PATH, biasBySlug, isBias, libraryHref, resolveAnchor, type BiasEntry } from './library';
-import { MODEL_DETAILS } from './modelDetails';
-import { modelBySlug } from './MentalModels';
+import { BIAS_ENTRIES, BIASES_IN_ORDER, BIAS_COUNT, MODELS_PATH, biasBySlug, isBias, libraryHref, resolveAnchor, type BiasEntry } from './library';
+import { MODELS, modelBySlug } from './modelData';
+import { Chip, StickyBar, ViewToggle, useUrlState, type View } from './libraryUi';
 
 /** A starting shortlist: the biases that most often derail engineering and leadership decisions. */
 const START_HERE = [
@@ -20,8 +20,10 @@ const START_BIASES = START_HERE.map(slug => {
 });
 
 const START_FILTER = 'Start here';
+const START_SLUG = 'start-here';
 const MUNGER_FILTER = "Munger's tendencies";
-type Selected = 'All' | typeof START_FILTER | typeof MUNGER_FILTER | BiasProblemId;
+const MUNGER_SLUG = 'munger';
+const PROBLEM_IDS = new Set<string>(BIAS_PROBLEMS.map(p => p.id));
 
 const problemIcon = (id: BiasProblemId, cls = 'w-5 h-5') => {
   switch (id) {
@@ -34,114 +36,75 @@ const problemIcon = (id: BiasProblemId, cls = 'w-5 h-5') => {
 };
 const PROBLEM_TITLE = new Map(BIAS_PROBLEMS.map(p => [p.id, p.title]));
 
-/** Name of a related anchor: a bias on this page or a model in the mental models library. */
-const relatedName = (anchor: string) => {
-  const a = resolveAnchor(anchor);
-  return biasBySlug(a)?.name ?? modelBySlug(a)?.name;
-};
+const matchesQuery = (b: BiasEntry, q: string) => !q || b.name.toLowerCase().includes(q) || b.description.toLowerCase().includes(q)
+  || b.example.toLowerCase().includes(q) || b.counter.toLowerCase().includes(q) || (b.munger?.toLowerCase().includes(q) ?? false);
 
-const BiasCard: React.FC<{ b: BiasEntry; highlighted: boolean }> = ({ b, highlighted }) => {
-  const d = MODEL_DETAILS[b.slug];
-  const related = [...new Set([...(b.related ?? []), ...(d?.related ?? [])])].filter(r => relatedName(r) && resolveAnchor(r) !== b.slug);
-  return (
-    <article id={b.slug}
-      className={`scroll-mt-24 p-6 rounded-2xl border bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-all group ${highlighted
-        ? 'border-secondary ring-2 ring-secondary'
-        : 'border-slate-100 dark:border-slate-800'}`}>
-      <div className="flex items-start gap-4 mb-4">
-        <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-secondary-dark dark:text-secondary group-hover:bg-secondary group-hover:text-primary transition-colors">
-          {problemIcon(b.problem)}
-        </div>
-        <div className="min-w-0">
-          <h3 className="text-xl font-bold text-primary dark:text-white leading-tight">
-            <a href={`#${b.slug}`} className="hover:underline focus-visible:underline">{b.name}</a>
-          </h3>
-          <div className="flex flex-wrap gap-x-2 text-xs font-semibold mt-1">
-            <span className="text-secondary-dark dark:text-secondary">{PROBLEM_TITLE.get(b.problem)}</span>
-            {b.munger && <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider">· Munger</span>}
-          </div>
+/** One compact row: name and one line of description. */
+const BiasRow: React.FC<{ b: BiasEntry; rank?: number }> = ({ b, rank }) => (
+  <li>
+    <Link to={libraryHref(b.slug)} className="group flex items-start gap-3 h-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-primary dark:hover:border-secondary transition-colors">
+      {rank ? <span className="w-6 shrink-0 text-right font-mono text-sm text-slate-500 dark:text-slate-400 tabular-nums pt-0.5">{rank}.</span>
+        : <span className="shrink-0 pt-0.5 text-secondary-dark dark:text-secondary" aria-hidden="true">{problemIcon(b.problem, 'w-4 h-4')}</span>}
+      <span className="min-w-0">
+        <span className="block font-semibold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-secondary">{b.name}</span>
+        <span className="block text-sm text-slate-600 dark:text-slate-400 line-clamp-2">{b.description}</span>
+        {b.munger && <span className="block text-xs text-slate-500 dark:text-slate-400 mt-1">Munger's tendencies</span>}
+      </span>
+    </Link>
+  </li>
+);
+
+/** A fuller card: description, how it shows up, and what to do about it. */
+const BiasCard: React.FC<{ b: BiasEntry }> = ({ b }) => (
+  <article className="flex flex-col p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-all group">
+    <div className="flex items-start gap-4 mb-4">
+      <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-secondary-dark dark:text-secondary group-hover:bg-secondary group-hover:text-primary transition-colors">
+        {problemIcon(b.problem)}
+      </div>
+      <div className="min-w-0">
+        <h4 className="text-xl font-bold text-primary dark:text-white leading-tight">
+          <Link to={libraryHref(b.slug)} className="hover:underline focus-visible:underline">{b.name}</Link>
+        </h4>
+        <div className="flex flex-wrap gap-x-2 text-xs font-semibold mt-1">
+          <span className="text-secondary-dark dark:text-secondary">{PROBLEM_TITLE.get(b.problem)}</span>
+          {b.munger && <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider">· Munger</span>}
         </div>
       </div>
-      <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">{b.description}</p>
-      <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border-l-4 border-secondary">
-        <p className="text-xs italic text-slate-500 dark:text-slate-400">
-          <span className="font-bold not-italic text-secondary-dark dark:text-secondary mr-1">In practice:</span>
-          {b.example}
-        </p>
-      </div>
-      <div className="mt-3 p-3 rounded-lg bg-primary/5 dark:bg-secondary/10 border border-primary/10 dark:border-secondary/20">
-        <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-          <span className="block text-xs font-bold uppercase tracking-wider text-primary dark:text-secondary mb-1">What to do about it</span>
-          {b.counter}
-        </p>
-      </div>
-      {b.munger && b.munger.toLowerCase() !== b.name.toLowerCase() && (
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Munger calls this the <em>{b.munger}</em>.</p>
-      )}
-      {d && (
-        <details className="mt-3 group/details" open={highlighted || undefined}>
-          <summary className="cursor-pointer select-none text-sm font-semibold text-primary dark:text-secondary hover:underline focus-visible:underline list-none [&::-webkit-details-marker]:hidden flex items-center gap-1">
-            <span className="inline-block transition-transform group-open/details:rotate-90" aria-hidden="true">›</span>
-            More detail
-          </summary>
-          <div className="mt-3 space-y-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">When it shows up</h4>
-              <p>{d.whenToUse}</p>
-            </div>
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">How to counter it</h4>
-              <ol className="list-decimal pl-5 space-y-1">
-                {d.howTo.map(step => <li key={step}>{step}</li>)}
-              </ol>
-            </div>
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Watch out for</h4>
-              <p>{d.watchOut}</p>
-            </div>
-          </div>
-        </details>
-      )}
-      {related.length > 0 && (
-        <div className="mt-3 text-sm">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Related</h4>
-          <p className="flex flex-wrap gap-x-3 gap-y-1">
-            {related.map(r => isBias(r)
-              ? <a key={r} href={`#${resolveAnchor(r)}`} className="text-primary dark:text-secondary hover:underline">{relatedName(r)}</a>
-              : <Link key={r} to={libraryHref(r)} className="text-primary dark:text-secondary hover:underline">{relatedName(r)} <span className="text-xs text-slate-500 dark:text-slate-400">(model)</span></Link>)}
-          </p>
-        </div>
-      )}
-    </article>
-  );
-};
+    </div>
+    <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 leading-relaxed">{b.description}</p>
+    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border-l-4 border-secondary">
+      <p className="text-xs italic text-slate-500 dark:text-slate-400">
+        <span className="font-bold not-italic text-secondary-dark dark:text-secondary mr-1">In practice:</span>
+        {b.example}
+      </p>
+    </div>
+    <div className="mt-3 p-3 rounded-lg bg-primary/5 dark:bg-secondary/10 border border-primary/10 dark:border-secondary/20">
+      <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+        <span className="block text-xs font-bold uppercase tracking-wider text-primary dark:text-secondary mb-1">What to do about it</span>
+        {b.counter}
+      </p>
+    </div>
+    <Link to={libraryHref(b.slug)} className="mt-auto pt-4 text-sm font-semibold text-primary dark:text-secondary hover:underline" aria-label={`Read more about ${b.name}`}>Read more →</Link>
+  </article>
+);
+
+const scrollToBrowse = () => document.getElementById('browse')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 const CognitiveBiases: React.FC = () => {
+  const [{ q: urlQ, filter, view: urlView }, set] = useUrlState(['q', 'filter', 'view'] as const);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selected, setSelected] = useState<Selected>('All');
-  const [highlight, setHighlight] = useState<string | null>(null);
+  const [closed, setClosed] = useState<Set<string>>(new Set());
   const navigate = useNavigate();
 
-  // Opening /explore/cognitive-biases#anchoring scrolls to and highlights that card;
-  // a mental-model anchor is forwarded to the mental models page.
+  useEffect(() => setSearchTerm(urlQ), [urlQ]);
+
+  // Old links pointed at #slug on this page; each bias (or model) now has its own page.
+  // Problem anchors such as #need-to-act-fast still scroll to their section.
   useEffect(() => {
-    const open = () => {
-      const raw = decodeURIComponent(window.location.hash.slice(1));
-      if (!raw) return;
-      const id = resolveAnchor(raw);
-      if (!isBias(id)) {
-        if (modelBySlug(id)) navigate(libraryHref(id), { replace: true });
-        return;
-      }
-      if (id !== raw) window.history.replaceState(null, '', `#${id}`);
-      setSelected('All');
-      setSearchTerm('');
-      setHighlight(id);
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
-    };
-    open();
-    window.addEventListener('hashchange', open);
-    return () => window.removeEventListener('hashchange', open);
+    const raw = decodeURIComponent(window.location.hash.slice(1));
+    if (!raw) return;
+    const id = resolveAnchor(raw);
+    if (isBias(id) || modelBySlug(id)) navigate(libraryHref(id), { replace: true });
   }, [navigate]);
 
   const counts = useMemo(() => {
@@ -151,31 +114,32 @@ const CognitiveBiases: React.FC = () => {
   }, []);
   const mungerCount = BIAS_ENTRIES.filter(b => b.munger).length;
 
-  const q = searchTerm.toLowerCase();
-  const matches = (b: BiasEntry) => !q || b.name.toLowerCase().includes(q) || b.description.toLowerCase().includes(q)
-    || b.example.toLowerCase().includes(q) || (b.munger?.toLowerCase().includes(q) ?? false);
-  const pool = selected === START_FILTER ? START_BIASES
-    : selected === MUNGER_FILTER ? BIAS_ENTRIES.filter(b => b.munger)
-    : selected === 'All' ? BIAS_ENTRIES
-    : BIAS_ENTRIES.filter(b => b.problem === selected);
-  const filtered = pool.filter(matches);
-  // Group by problem and strategy unless the reader is searching or using a flat list.
-  const grouped = !q && selected !== START_FILTER && selected !== MUNGER_FILTER;
+  const problem = PROBLEM_IDS.has(filter) ? filter as BiasProblemId : undefined;
+  const view: View = urlView === 'cards' ? 'cards' : 'list';
+  const q = searchTerm.trim().toLowerCase();
+  const pool = filter === START_SLUG ? START_BIASES
+    : filter === MUNGER_SLUG ? BIASES_IN_ORDER.filter(b => b.munger)
+    : problem ? BIASES_IN_ORDER.filter(b => b.problem === problem)
+    : BIASES_IN_ORDER;
+  const filtered = pool.filter(b => matchesQuery(b, q));
+  const matchingModels = q ? MODELS.filter(m => m.name.toLowerCase().includes(q) || m.description.toLowerCase().includes(q)).length : 0;
+  // Group by problem and root cause unless the reader is searching or using a flat list.
+  const grouped = !q && filter !== START_SLUG && filter !== MUNGER_SLUG;
+  const activeLabel = filter === START_SLUG ? START_FILTER : filter === MUNGER_SLUG ? MUNGER_FILTER : problem ? PROBLEM_TITLE.get(problem) : undefined;
 
-  const chip = (label: string, active: boolean, onClick: () => void, count: number) => (
-    <button key={label} type="button" onClick={onClick} aria-pressed={active}
-      className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${active
-        ? 'bg-primary text-white border-primary dark:bg-secondary dark:text-primary dark:border-secondary'
-        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-secondary'}`}>
-      {label} <span className="font-normal">{count}</span>
-    </button>
-  );
+  const pick = (value: string) => set({ filter: value });
+  const onSearch = (v: string) => { setSearchTerm(v); set({ q: v.trim() }); };
+  const visibleGroups = BIAS_GROUPS.filter(g => filtered.some(b => b.group === g.id)).map(g => g.id);
+  const toggleGroup = (id: string, open: boolean) => setClosed(prev => {
+    if (open === !prev.has(id)) return prev;
+    const next = new Set(prev);
+    if (open) next.delete(id); else next.add(id);
+    return next;
+  });
 
-  const grid = (items: BiasEntry[]) => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {items.map(b => <BiasCard key={b.slug} b={b} highlighted={highlight === b.slug} />)}
-    </div>
-  );
+  const renderItems = (items: BiasEntry[], ranked = false) => view === 'cards'
+    ? <div className="grid grid-cols-1 md:grid-cols-2 gap-6">{items.map(b => <BiasCard key={b.slug} b={b} />)}</div>
+    : <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">{items.map((b, i) => <BiasRow key={b.slug} b={b} rank={ranked ? i + 1 : undefined} />)}</ul>;
 
   return (
     <SimplePage
@@ -202,7 +166,7 @@ const CognitiveBiases: React.FC = () => {
               The ones that most often derail estimates, architecture choices, incident reviews and AI adoption.
             </p>
           </div>
-          <button type="button" onClick={() => { setSelected(START_FILTER); setSearchTerm(''); document.getElementById('bias-search')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+          <button type="button" onClick={() => { set({ filter: START_SLUG, q: '' }); scrollToBrowse(); }}
             className="px-4 py-2 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary/90 dark:bg-secondary dark:text-primary">
             Show just these {START_BIASES.length}
           </button>
@@ -211,7 +175,7 @@ const CognitiveBiases: React.FC = () => {
           {START_BIASES.map((b, i) => (
             <li key={b.slug} className="flex gap-2 text-sm min-w-0">
               <span className="w-6 shrink-0 text-right font-mono text-slate-600 dark:text-slate-400 tabular-nums">{i + 1}.</span>
-              <a href={`#${b.slug}`} className="text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-secondary hover:underline">{b.name}</a>
+              <Link to={libraryHref(b.slug)} className="text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-secondary hover:underline">{b.name}</Link>
             </li>
           ))}
         </ol>
@@ -222,64 +186,85 @@ const CognitiveBiases: React.FC = () => {
         <h2 id="problems-title" className="text-lg font-bold text-primary dark:text-white mb-3">Four problems our minds are solving</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {BIAS_PROBLEMS.filter(p => p.id !== 'biases-combine').map(p => (
-            <a key={p.id} href={`#${p.id}`} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 hover:border-primary dark:hover:border-secondary transition-colors">
+            <button key={p.id} type="button" onClick={() => { set({ filter: p.id, q: '' }); scrollToBrowse(); }}
+              className="text-left rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 hover:border-primary dark:hover:border-secondary transition-colors">
               <span className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <span className="text-secondary-dark dark:text-secondary">{problemIcon(p.id)}</span> {p.title}
                 <span className="ml-auto text-xs font-normal text-slate-500 dark:text-slate-400">{counts.get(p.id) ?? 0} biases</span>
               </span>
               <span className="block text-sm text-slate-600 dark:text-slate-400 mt-1">{p.blurb}</span>
-            </a>
+            </button>
           ))}
         </div>
       </section>
 
-      <div className="mb-12 space-y-6">
-        {/* Search and filter */}
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-          <input
-            id="bias-search"
-            type="search"
-            aria-label="Search cognitive biases"
-            placeholder="Search cognitive biases…"
-            className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-secondary outline-none transition-all"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+      <div id="browse" className="mb-12 space-y-6 scroll-mt-24">
         <div>
+          <h2 className="text-2xl font-bold text-primary dark:text-white mb-1">Browse all {BIAS_COUNT} biases</h2>
           <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Browse by problem</p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by problem">
-            {chip('All', selected === 'All', () => setSelected('All'), BIAS_COUNT)}
-            {chip(START_FILTER, selected === START_FILTER, () => setSelected(START_FILTER), START_BIASES.length)}
-            {BIAS_PROBLEMS.map(p => chip(p.title, selected === p.id, () => setSelected(p.id), counts.get(p.id) ?? 0))}
-            {chip(MUNGER_FILTER, selected === MUNGER_FILTER, () => setSelected(MUNGER_FILTER), mungerCount)}
+            <Chip label="All" active={!activeLabel} onClick={() => pick('')} count={BIAS_COUNT} />
+            <Chip label={START_FILTER} active={filter === START_SLUG} onClick={() => pick(START_SLUG)} count={START_BIASES.length} />
+            {BIAS_PROBLEMS.map(p => <Chip key={p.id} label={p.title} active={problem === p.id} onClick={() => pick(p.id)} count={counts.get(p.id) ?? 0} />)}
+            <Chip label={MUNGER_FILTER} active={filter === MUNGER_SLUG} onClick={() => pick(MUNGER_SLUG)} count={mungerCount} />
           </div>
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
-          Showing {filtered.length} of {BIAS_COUNT} biases
-        </p>
+
+        <StickyBar>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative flex-1 min-w-[14rem]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" aria-hidden="true" />
+              <input
+                id="bias-search"
+                type="search"
+                aria-label="Search cognitive biases"
+                placeholder="Search cognitive biases…"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-secondary outline-none transition-all"
+                value={searchTerm}
+                onChange={(e) => onSearch(e.target.value)}
+              />
+            </div>
+            <ViewToggle view={view} onChange={v => set({ view: v === 'cards' ? 'cards' : '' })} />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+              Showing {filtered.length} of {BIAS_COUNT} biases
+              {activeLabel && <> in <button type="button" onClick={() => pick('')} className="inline-flex items-center gap-1 font-semibold text-primary dark:text-secondary hover:underline">{activeLabel} <X className="w-3.5 h-3.5" aria-label="Clear filter" /></button></>}
+              {matchingModels > 0 && <> · <Link to={`${MODELS_PATH}?q=${encodeURIComponent(q)}`} className="font-semibold text-primary dark:text-secondary hover:underline">{matchingModels} matching {matchingModels === 1 ? 'model' : 'models'}</Link></>}
+            </p>
+            {grouped && visibleGroups.length > 1 && (
+              <p className="text-sm flex gap-3">
+                <button type="button" onClick={() => setClosed(new Set())} className="font-semibold text-primary dark:text-secondary hover:underline">Expand all</button>
+                <button type="button" onClick={() => setClosed(new Set(visibleGroups))} className="font-semibold text-primary dark:text-secondary hover:underline">Collapse all</button>
+              </p>
+            )}
+          </div>
+        </StickyBar>
 
         {grouped ? (
           BIAS_PROBLEMS.filter(p => filtered.some(b => b.problem === p.id)).map(p => (
-            <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-24 pt-4">
-              <h2 id={`${p.id}-title`} className="text-2xl font-bold text-primary dark:text-white flex items-center gap-2">
+            <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-48 pt-2">
+              <h3 id={`${p.id}-title`} className="text-2xl font-bold text-primary dark:text-white flex items-center gap-2">
                 <span className="text-secondary-dark dark:text-secondary">{problemIcon(p.id, 'w-6 h-6')}</span> {p.title}
-              </h2>
-              <p className="text-slate-600 dark:text-slate-400 mt-1 mb-6">{p.blurb}</p>
+              </h3>
+              <p className="text-slate-600 dark:text-slate-400 mt-1 mb-4">{p.blurb}</p>
               {BIAS_GROUPS.filter(g => g.problem === p.id).map(g => {
                 const items = filtered.filter(b => b.group === g.id);
                 if (!items.length) return null;
                 return (
-                  <div key={g.id} className="mb-10">
-                    <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200 mb-4 border-l-4 border-secondary pl-3">{g.title}</h3>
-                    {grid(items)}
-                  </div>
+                  <details key={g.id} open={!closed.has(g.id)} onToggle={e => toggleGroup(g.id, (e.currentTarget as HTMLDetailsElement).open)} className="group/g mb-6">
+                    <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden flex items-center gap-2 py-2 text-base font-semibold text-slate-800 dark:text-slate-200 border-l-4 border-secondary pl-3 hover:text-primary dark:hover:text-secondary">
+                      <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-open/g:rotate-90" aria-hidden="true" />
+                      <span>{g.title}</span>
+                      <span className="ml-auto text-xs font-normal text-slate-500 dark:text-slate-400">{items.length}</span>
+                    </summary>
+                    <div className="mt-3">{renderItems(items)}</div>
+                  </details>
                 );
               })}
             </section>
           ))
-        ) : grid(filtered)}
+        ) : renderItems(filtered, filter === START_SLUG && !q)}
 
         {filtered.length === 0 && (
           <div className="text-center py-20">

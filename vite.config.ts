@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
 import { execFileSync } from 'child_process'
+import { MODELS } from './pages/explore/modelData'
+import { BIAS_ENTRIES, MODELS_PATH, BIASES_PATH } from './pages/explore/library'
 
 const BASE_URL = 'https://nthakur.com'
 
@@ -10,6 +12,8 @@ interface SitemapRoute {
   path: string
   priority: number
   changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
+  /** Files whose last commit dates the page, for routes not mapped to a page file in AppContent.tsx. */
+  sources?: string[]
 }
 
 const SITEMAP_ROUTES: SitemapRoute[] = [
@@ -155,6 +159,14 @@ const SITEMAP_ROUTES: SitemapRoute[] = [
   { path: '/talks/seven-habits-devops-teams',                   priority: 0.7, changefreq: 'monthly' },
 ]
 
+// One page per mental model and per cognitive bias, dated by the data files they render.
+const MODEL_SOURCES = ['pages/explore/modelData.ts', 'pages/explore/modelDetails.ts', 'pages/explore/practitioners25.ts', 'pages/explore/ModelDetail.tsx']
+const BIAS_SOURCES = ['pages/explore/biasData.ts', 'pages/explore/modelDetails.ts', 'pages/explore/BiasDetail.tsx']
+SITEMAP_ROUTES.push(
+  ...MODELS.map(m => ({ path: `${MODELS_PATH}/${m.slug}`, priority: 0.6, changefreq: 'monthly' as const, sources: MODEL_SOURCES })),
+  ...BIAS_ENTRIES.map(b => ({ path: `${BIASES_PATH}/${b.slug}`, priority: 0.6, changefreq: 'monthly' as const, sources: BIAS_SOURCES })),
+)
+
 /**
  * lastmod for each route = date of the last git commit touching the page that
  * renders it, so the sitemap only changes when a page does.
@@ -197,7 +209,8 @@ function sitemapPlugin(): Plugin {
       const urlEntries = SITEMAP_ROUTES.map(r => {
         const loc = `${BASE_URL}${r.path}`
         const file = sources.get(r.path)
-        const lastmod = (file && gitDate(file)) ?? prevDates.get(loc) ?? today
+        const dates = (file ? [file] : r.sources ?? []).map(gitDate).filter((d): d is string => !!d).sort()
+        const lastmod = dates.at(-1) ?? prevDates.get(loc) ?? today
         return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority.toFixed(1)}</priority>\n  </url>`
       }).join('\n')
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>`

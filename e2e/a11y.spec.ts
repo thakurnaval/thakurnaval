@@ -12,6 +12,8 @@ const PAGES = [
   '/devops/assessment',
   '/explore/mental-models',
   '/explore/cognitive-biases',
+  '/explore/mental-models/inversion',
+  '/explore/cognitive-biases/sunk-cost-fallacy',
   '/articles/choosing-ai-use-cases',
   '/devops/sre',
   '/this-page-does-not-exist',
