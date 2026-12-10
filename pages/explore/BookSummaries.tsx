@@ -4,7 +4,7 @@ import { BookOpen } from 'lucide-react';
 
 const BookSummaries: React.FC = () => {
   return (
-    <SimplePage 
+    <SimplePage reading={false} 
       title="Book Summaries & Reading List" 
       subtitle="Curated notes from influential books in tech, leadership, and business."
       illustration="cartoon-reading"

@@ -104,14 +104,14 @@ const BetterTechnicalReviewsAndMeetings: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">The meeting that happens three times</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The meeting that happens three times</h2>
           <p className="leading-relaxed">Most engineers know the meeting. A design is presented, a few senior people share strong opinions, the discussion goes in circles, and it ends with "let's take it offline". A week later the same group meets again. Meanwhile the team waits, or quietly builds what it was going to build anyway.</p>
           <p className="leading-relaxed">Technical reviews matter. They catch risks early, spread knowledge and improve decisions. But badly run reviews cost a great deal of time and can make teams avoid asking for input at all. The difference is rarely the people in the room; it is the structure of the conversation.</p>
           <p className="leading-relaxed">The <Link to="/explore/toolkits/reviews-and-meetings" className="text-primary dark:text-secondary hover:underline">Better Reviews and Meetings Toolkit</Link> gives a five-step method and a 45-minute agenda. This article explains why it works.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The five steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The five steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Sparkles className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -142,19 +142,19 @@ const BetterTechnicalReviewsAndMeetings: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Why parallel thinking works</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Why parallel thinking works</h2>
           <p className="leading-relaxed">In a typical debate, one person argues for an idea while another argues against it. Each defends a position, and the discussion becomes about winning rather than understanding. Edward de Bono's Six Thinking Hats offers an alternative: the whole group looks at the same aspect at the same time.</p>
           <p className="leading-relaxed">First, everyone shares facts and data. Then everyone looks for benefits. Then alternatives. Then risks. Then a quick round of gut feel. The person most worried about risk gets their turn, but so does the person with a creative alternative, and neither drowns out the other. In practice, this often makes reviews shorter, because the group isn't revisiting the same arguments.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Watch for anchoring and authority</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Watch for anchoring and authority</h2>
           <p className="leading-relaxed">When the most senior person speaks first, everyone else tends to adjust their views towards that opinion. This is anchoring, combined with authority bias, and it quietly removes the value of having several perspectives in the room.</p>
           <p className="leading-relaxed">Two simple habits help. Ask people to write down their view before anyone speaks, then share in turn. And ask the most senior person to speak last. Both cost nothing and noticeably improve the quality of input, especially from newer or quieter team members.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">A 45-minute review</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">A 45-minute review</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <Sparkles className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -202,7 +202,7 @@ const BetterTechnicalReviewsAndMeetings: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Common pitfalls</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Common pitfalls</h2>
           <div className="space-y-4">
             <p>These habits turn reviews into a drain on the team:</p>
             <ul className="list-disc list-inside space-y-3">
@@ -216,7 +216,7 @@ const BetterTechnicalReviewsAndMeetings: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Async first, meetings second</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Async first, meetings second</h2>
           <p className="leading-relaxed">Many teams now default to written proposals with asynchronous comments, and meet only when the comments show real disagreement. This works especially well across time zones and gives people time to think. A short written decision record, such as an Architecture Decision Record, then captures the outcome.</p>
           <p className="leading-relaxed">AI assistants can help here too: summarising long comment threads, listing open questions, or drafting the decision record from the discussion. The decision itself should stay with the named owner.</p>
         </section>

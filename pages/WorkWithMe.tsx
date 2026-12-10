@@ -117,8 +117,8 @@ const WorkWithMe: React.FC = () => {
       {/* Hero */}
       <div className="relative overflow-hidden bg-primary text-white py-20">
         <HeroCaricature name="cartoon-happy" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-bold uppercase tracking-wider mb-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="eyebrow mb-6">
             Engagements
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Work With Naval</h1>
@@ -130,7 +130,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Availability signal */}
       <div className="bg-secondary/10 dark:bg-secondary/5 border-b border-secondary/20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse shrink-0"></span>
           <p className="text-sm text-slate-700 dark:text-slate-300">
             <strong>Currently accepting engagements for Q3 2026 onwards.</strong> For urgent requests, reach out directly at <a href="mailto:contact@nthakur.com" className="text-secondary-dark dark:text-secondary hover:underline font-semibold">contact@nthakur.com</a>.
@@ -140,7 +140,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Paid Offers */}
       <Section bg="white">
-        <div className="max-w-5xl mx-auto space-y-10">
+        <div className="space-y-10">
           {OFFERS.map(({ icon: Icon, tag, title, tagline, description, includes, formats, cta, topic, accent, sessionize }) => {
             const cls = accentClasses[accent];
             return (
@@ -210,7 +210,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Free tier */}
       <Section bg="gray">
-        <div className="max-w-5xl mx-auto">
+        <div>
           <div className="text-center mb-10">
             <div className="inline-block px-3 py-1 rounded-full bg-secondary/10 text-primary dark:text-secondary text-xs font-bold uppercase tracking-wider mb-3">
               Giving Back
@@ -242,7 +242,7 @@ const WorkWithMe: React.FC = () => {
 
       {/* Trust signals */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mb-12">
             {[
               { icon: Building2, label: 'Clients include', value: 'Energy, Tech & Global Delivery firms' },
@@ -266,7 +266,7 @@ const WorkWithMe: React.FC = () => {
       </Section>
 
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <NewsletterSignup />
         </div>
       </Section>

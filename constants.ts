@@ -18,7 +18,20 @@ export type SocialName = typeof SOCIAL_LINKS[number]['name'];
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', path: '/' },
-  { label: 'The Model', path: '/cognitiveops' },
+  {
+    label: 'The Model',
+    path: '/cognitiveops',
+    children: [
+      { label: 'The CognitiveOps Model', path: '/cognitiveops' },
+      { label: 'Layer 1: Manual', path: '/cognitiveops/layers/manual' },
+      { label: 'Layer 2: Automated', path: '/cognitiveops/layers/automated' },
+      { label: 'Layer 3: Intelligent', path: '/cognitiveops/layers/intelligent' },
+      { label: 'Layer 4: Cognitive', path: '/cognitiveops/layers/cognitive' },
+      { label: 'Agentic DevOps', path: '/cognitiveops/agentic-devops' },
+      { label: 'Maturity Assessment', path: '/cognitiveops/assessment' },
+      { label: 'CognitiveOps Playbook', path: '/cognitiveops/playbook' },
+    ]
+  },
   {
     label: 'Expertise',
     children: [

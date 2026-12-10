@@ -14,7 +14,7 @@ const FinancialImpactCloudNative: React.FC = () => {
         title="The Financial Impact of Cloud Native" 
         subtitle="How FinOps practices can reduce cloud spend by 30%."
       >
-        <div className="max-w-4xl mx-auto prose prose-slate dark:prose-invert lg:prose-lg">
+        <div>
           <p className="lead text-xl text-slate-600 dark:text-slate-300 mb-8">
             The migration to cloud-native architectures promised agility, scalability, and cost-efficiency. However, many enterprises have found that without proper management, cloud costs can spiral out of control, often exceeding on-premises budgets. The "Financial Impact of Cloud Native" is not just about the bill you receive from AWS or Azure; it's about the fundamental shift in how organizations must manage their technology spend.
           </p>
@@ -32,7 +32,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">The Cloud Cost Crisis</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">The Cloud Cost Crisis</h2>
           <p>
             In the traditional data center world, procurement was a slow, centralized process. In the cloud-native world, every developer with an API key is effectively a procurement officer. This decentralization is what enables speed, but it also leads to "Cloud Sprawl"—abandoned instances, oversized databases, and unoptimized storage that quietly drain the bottom line.
           </p>
@@ -40,7 +40,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             FinOps (Cloud Financial Management) is the discipline that brings financial accountability to the variable spend model of the cloud. It's not about "saving money" in a vacuum; it's about "making money" by ensuring every dollar spent on the cloud delivers maximum business value.
           </p>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Strategy 1: The "Inform" Phase – Visibility and Allocation</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Strategy 1: The "Inform" Phase – Visibility and Allocation</h2>
           <p>
             You cannot optimize what you cannot see. The first step toward a 30% reduction is achieving granular visibility. This means moving beyond "Total Monthly Spend" to "Cost per Service," "Cost per Team," and "Cost per Feature."
           </p>
@@ -50,7 +50,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             <li><strong>Real-time Dashboards:</strong> Providing engineering teams with their own cost data so they can see the financial impact of their architectural decisions immediately.</li>
           </ul>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Strategy 2: The "Optimize" Phase – Rightsizing and Waste Elimination</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Strategy 2: The "Optimize" Phase – Rightsizing and Waste Elimination</h2>
           <p>
             Optimization is where the bulk of the 30% savings is found. It's a continuous process of matching supply with demand.
           </p>
@@ -61,7 +61,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             <strong>Waste Elimination:</strong> Identifying and deleting "Zombie" resources—unattached EBS volumes, old snapshots, idle load balancers, and abandoned development environments. Automating the shutdown of non-production environments during off-hours is a "low-hanging fruit" that delivers instant results.
           </p>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Strategy 3: Commitment-Based Discounts</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Strategy 3: Commitment-Based Discounts</h2>
           <p>
             Cloud providers reward predictability. Once you have a stable baseline of usage, you can leverage Reserved Instances (RIs) and Savings Plans.
           </p>
@@ -93,7 +93,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Strategy 4: The "Operate" Phase – Governance and Automation</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Strategy 4: The "Operate" Phase – Governance and Automation</h2>
           <p>
             To sustain savings, you must automate governance. This means building "Guardrails" that prevent waste from re-entering the system.
           </p>
@@ -101,7 +101,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             Automated policies can prevent the creation of expensive instance types in development environments, alert teams when their spend exceeds a daily threshold, or automatically delete resources that haven't been used in 30 days. By moving governance into the CI/CD pipeline, you ensure that cost-efficiency is "baked in" to the deployment process.
           </p>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Strategy 5: Unit Economics – Measuring Business Value</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Strategy 5: Unit Economics – Measuring Business Value</h2>
           <p>
             The ultimate maturity level of FinOps is measuring <strong>Unit Economics</strong>. Instead of asking "How much did we spend on the cloud?", you ask "What was the cloud cost per customer transaction?" or "What was the cloud cost per active user?"
           </p>
@@ -140,7 +140,7 @@ const FinancialImpactCloudNative: React.FC = () => {
             </div>
           </div>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Strategy 6: Cultural Transformation</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Strategy 6: Cultural Transformation</h2>
           <p>
             FinOps is 80% culture and 20% tools. It requires a shift in mindset where engineers take pride in the efficiency of their code, not just its functionality.
           </p>
@@ -148,18 +148,18 @@ const FinancialImpactCloudNative: React.FC = () => {
             This is achieved through "Gamification," where teams compete to have the lowest waste or the best rightsizing score. It also requires leadership to support this shift by including cost-efficiency as a key performance indicator (KPI) for engineering teams. When cost becomes a first-class citizen alongside performance and security, the 30% savings goal becomes a natural outcome of the engineering process.
           </p>
 
-          <h2 className="text-3xl font-bold mt-12 mb-6">Conclusion</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mt-12 mb-4">Conclusion</h2>
           <p>
             The financial impact of cloud native is profound. It offers the opportunity for unprecedented transparency and efficiency, but only for those who embrace the discipline of FinOps. By following the lifecycle of Inform, Optimize, and Operate, enterprises can not only reduce their cloud spend by 30% but also turn their cloud infrastructure into a powerful engine for business growth.
           </p>
 
           <div className="mt-16 p-8 bg-slate-100 dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 text-center not-prose">
-            <h3 className="text-2xl font-bold text-primary dark:text-white mb-4">Ready to optimize your cloud spend?</h3>
+            <h3 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Ready to optimize your cloud spend?</h3>
             <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
               Naval Thakur helps organizations implement FinOps frameworks that deliver measurable savings and strategic value.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a href="/contact?topic=FinOps Consulting" className="px-8 py-3 bg-secondary text-primary font-bold rounded-lg hover:bg-secondary-hover transition-all">
+              <a href="/contact?topic=FinOps Consulting" className="btn btn-accent">
                 Start Your FinOps Journey
               </a>
               <a href="/talks" className="px-8 py-3 bg-white dark:bg-slate-700 text-primary dark:text-white font-bold rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 transition-all">

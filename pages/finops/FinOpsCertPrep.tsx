@@ -380,11 +380,11 @@ const FinOpsCertPrep: React.FC = () => {
 
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900/30"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+        <div className="absolute inset-0 bg-primary"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
+              <div className="eyebrow mb-6">
                 <Award size={14} /> FinOps Foundation Cert · FOCP
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">FinOps Cert Prep Pack</h1>
@@ -394,7 +394,7 @@ const FinOpsCertPrep: React.FC = () => {
               <div className="space-y-2">
                 {['All 6 FOCP exam domains covered', 'RI vs Savings Plans distinction (most-tested topic)', '4 practice questions with explained answers', '3-week study plan', 'Key FinOps vocabulary — 10 terms to know cold', 'Exam technique tips from a certified practitioner'].map(item => (
                   <div key={item} className="flex items-center gap-2 text-sm text-slate-300">
-                    <CheckCircle2 size={14} className="text-blue-400 shrink-0" />
+                    <CheckCircle2 size={14} className="text-secondary shrink-0" />
                     {item}
                   </div>
                 ))}
@@ -405,14 +405,14 @@ const FinOpsCertPrep: React.FC = () => {
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-2xl border border-slate-200/20">
               {status === 'success' ? (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Unlock className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+                  <div className="w-14 h-14 bg-primary/10 dark:bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Unlock className="w-7 h-7 text-primary dark:text-secondary" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Pack unlocked</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">Your cert prep pack is ready. Open and save as PDF.</p>
                   <button
                     onClick={() => generateFinOpsCertPrepPDF(email)}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors"
                   >
                     <Download size={16} /> Open &amp; Save PDF
                   </button>
@@ -421,8 +421,8 @@ const FinOpsCertPrep: React.FC = () => {
               ) : (
                 <>
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-                      <Lock className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+                    <div className="w-10 h-10 bg-primary/10 dark:bg-secondary/10 rounded-lg flex items-center justify-center">
+                      <Lock className="w-5 h-5 text-primary dark:text-secondary" />
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">Get the free prep pack</h3>
@@ -437,7 +437,7 @@ const FinOpsCertPrep: React.FC = () => {
                         <input
                           type="email" required value={email} onChange={e => setEmail(e.target.value)}
                           placeholder="you@company.com" disabled={status === 'submitting'}
-                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm disabled:opacity-50"
+                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm disabled:opacity-50"
                         />
                       </div>
                       {status === 'error' && (
@@ -448,7 +448,7 @@ const FinOpsCertPrep: React.FC = () => {
                     </div>
                     <button
                       type="submit" disabled={status === 'submitting'}
-                      className="w-full flex items-center justify-center gap-2 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors disabled:opacity-70"
+                      className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors disabled:opacity-70"
                     >
                       {status === 'submitting' ? <><Loader2 className="animate-spin" size={16} /> Unlocking…</> : <><Download size={16} /> Download Free Pack</>}
                     </button>
@@ -466,7 +466,7 @@ const FinOpsCertPrep: React.FC = () => {
 
       {/* Domains preview */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">Six exam domains covered</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">Each domain is equally weighted at 15–20% of the exam. The pack covers all six in depth.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -477,12 +477,12 @@ const FinOpsCertPrep: React.FC = () => {
                     <span className="text-xl mr-2">{d.icon}</span>
                     <span className="font-bold text-slate-900 dark:text-white text-sm">{d.domain}</span>
                   </div>
-                  <span className="text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-0.5 rounded-full shrink-0">{d.weight}</span>
+                  <span className="text-xs font-bold text-primary dark:text-secondary bg-primary/5 dark:bg-secondary/10 px-2 py-0.5 rounded-full shrink-0">{d.weight}</span>
                 </div>
                 <div className="space-y-1">
                   {d.topics.map(t => (
                     <div key={t} className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <CheckCircle2 size={11} className="text-blue-500 shrink-0 mt-0.5" /> {t}
+                      <CheckCircle2 size={11} className="text-secondary-dark dark:text-secondary shrink-0 mt-0.5" /> {t}
                     </div>
                   ))}
                 </div>
@@ -494,12 +494,12 @@ const FinOpsCertPrep: React.FC = () => {
 
       {/* Exam tips */}
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">Exam technique</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">The pack includes four exam technique tips. Here's a preview.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {EXAM_TIPS.map(t => (
-              <div key={t.tip} className="bg-white dark:bg-slate-800 rounded-xl border border-blue-100 dark:border-blue-900/30 border-l-4 border-l-blue-500 p-5">
+              <div key={t.tip} className="bg-white dark:bg-slate-800 rounded-xl border border-primary/20 dark:border-secondary/30 border-l-4 border-l-secondary p-5">
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-2">{t.tip}</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{t.detail}</p>
               </div>
@@ -512,11 +512,11 @@ const FinOpsCertPrep: React.FC = () => {
       <Section bg="white">
         <div className="max-w-3xl mx-auto text-center">
           <div className="bg-primary rounded-2xl p-8 text-white">
-            <BookOpen className="w-10 h-10 text-blue-400 mx-auto mb-4" />
+            <BookOpen className="w-10 h-10 text-secondary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">Practice before the real thing</h2>
             <p className="text-slate-200 mb-6">The FinOps assessment covers the same six domains as the exam. Use it to identify your weakest area before you sit.</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/finops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-400 transition-colors">
+              <Link to="/finops/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-hover transition-colors">
                 Take the FinOps Assessment <Target size={15} />
               </Link>
               <Link to="/finops" className="inline-flex items-center gap-2 px-7 py-3 border border-white/30 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-colors">

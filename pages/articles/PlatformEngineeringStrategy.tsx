@@ -104,14 +104,14 @@ const PlatformEngineeringStrategy: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Why many internal platforms struggle</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Why many internal platforms struggle</h2>
           <p className="leading-relaxed">Platform engineering promises a lot: self-service infrastructure, consistent security, faster onboarding and less cognitive load for product teams. Yet many internal platforms end up as expensive projects that developers work around. The platform team builds what it thinks is needed, adoption is slow, and leadership starts asking what the investment delivered.</p>
           <p className="leading-relaxed">The common thread is starting from technology rather than from the developers who will use it. A successful platform is a product. It has customers, a clear value proposition, a roadmap shaped by real pain points, and measures of success that reflect outcomes for those customers.</p>
           <p className="leading-relaxed">The <Link to="/explore/toolkits/platform-strategy" className="text-primary dark:text-secondary hover:underline">Platform Strategy Toolkit</Link> sets out a five-step method and a one-page strategy template. This article explains the reasoning behind it.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The five steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The five steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Compass className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -142,19 +142,19 @@ const PlatformEngineeringStrategy: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Treat the platform as a product</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Treat the platform as a product</h2>
           <p className="leading-relaxed">A product mindset changes how a platform team works. It means talking to developers regularly, watching how they actually use the platform, and treating every support question as a sign of a gap in the product or the documentation. It means having a product owner who can say no to features that don't serve the main users.</p>
           <p className="leading-relaxed">It also means accepting that developers are customers who can choose. Mandating a platform before it is good enough breeds resentment and workarounds. Making it the easiest path, with good defaults, clear documentation and fast support, makes adoption follow naturally.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Team structure matters</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Team structure matters</h2>
           <p className="leading-relaxed">Conway's law says systems tend to mirror the communication structures of the organisations that build them. A platform designed without thinking about team boundaries will create friction where those boundaries meet. Team Topologies offers a useful vocabulary: stream-aligned teams deliver product value, and a platform team reduces their cognitive load by providing services they can consume without needing to understand every detail.</p>
           <p className="leading-relaxed">The key is the interaction mode. Early on, the platform team should collaborate closely with a few product teams to learn what they need. As capabilities mature, the interaction should shift to self-service, with clear interfaces and documentation, so the platform team is not a bottleneck.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">A one-page platform strategy</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">A one-page platform strategy</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <Sparkles className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -202,7 +202,7 @@ const PlatformEngineeringStrategy: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Common pitfalls</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Common pitfalls</h2>
           <div className="space-y-4">
             <p>Watch for these patterns, which slow adoption and erode trust:</p>
             <ul className="list-disc list-inside space-y-3">
@@ -216,7 +216,7 @@ const PlatformEngineeringStrategy: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">How to show the platform is working</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">How to show the platform is working</h2>
           <p className="leading-relaxed">Measure what developers experience: time to create a new service, time from commit to production, time for a new joiner to ship a first change, and how many teams choose the golden path. Combine these with a short developer satisfaction survey every quarter. DORA metrics for teams on the platform, compared with teams not yet on it, make a strong case for further investment.</p>
           <p className="leading-relaxed">As AI coding assistants become common, the platform also becomes the place to provide them with safe context: templates, policies, approved patterns and guardrails that apply to code written by people and by agents alike.</p>
         </section>

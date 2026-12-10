@@ -133,8 +133,8 @@ const Assessments: React.FC = () => {
       {/* Hero */}
       <div className="relative overflow-hidden bg-primary text-white py-20">
         <HeroCaricature name="cartoon-thinking" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-bold uppercase tracking-wider mb-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="eyebrow mb-6">
             Free Tools
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Maturity Assessments</h1>
@@ -147,7 +147,7 @@ const Assessments: React.FC = () => {
 
       {/* How it works strip */}
       <div className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-10">
             {[
               { label: 'Answer', detail: '13–16 questions per assessment' },
@@ -170,7 +170,7 @@ const Assessments: React.FC = () => {
 
       {/* Assessment cards */}
       <Section bg="white">
-        <div className="max-w-5xl mx-auto">
+        <div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {ASSESSMENTS.map(({ icon: Icon, domain, title, description, layers, questions, minutes, route, accent }) => {
               const cls = accentMap[accent];

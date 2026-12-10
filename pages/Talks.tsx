@@ -194,20 +194,19 @@ An honest assessment of where distributed ledger technology actually delivers en
         title="Talks & Webinars | Naval Thakur"
         description="Keynote speaker on DevOps culture, Cloud Native Security, and FinOps strategies. Watch recent talks and download speaker kit."
       />
-      <div className="relative overflow-hidden bg-primary text-white py-20 md:py-28">
+      <div className="relative overflow-hidden bg-primary text-white py-20 md:py-32">
         <img
-          src="/assets/img/gallery/naval-hero-slide.webp"
+          src="/assets/img/gallery/naval-on-stage.webp"
           alt=""
           aria-hidden="true"
-          width="1600"
-          height="901"
+          width="800"
+          height="900"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-right"
+          className="hidden lg:block absolute inset-y-0 right-0 h-full w-auto aspect-[10/9] object-cover object-top [mask-image:linear-gradient(to_right,transparent,black_40%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/20"></div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Talks & Webinars</h1>
-          <p className="text-xl text-slate-100 max-w-2xl">
+          <p className="text-xl text-slate-100 max-w-xl">
             Keynotes, workshops, and technical deep-dives for conferences and corporate events.
           </p>
         </div>
@@ -276,7 +275,7 @@ An honest assessment of where distributed ledger technology actually delivers en
                {!showKitForm && (
                  <button
                    onClick={() => setShowKitForm(true)}
-                   className="w-full flex items-center justify-center py-2 border border-slate-300 dark:border-slate-600 rounded text-slate-700 dark:text-slate-300 font-medium hover:bg-white dark:hover:bg-slate-700 hover:text-primary dark:hover:text-white transition-colors mb-3"
+                   className="btn btn-outline w-full !py-2"
                  >
                    <Download size={16} className="mr-2" /> Download Speaker Kit
                  </button>
@@ -303,7 +302,7 @@ An honest assessment of where distributed ledger technology actually delivers en
                      <button
                        type="submit"
                        disabled={kitStatus === 'submitting'}
-                       className="w-full flex items-center justify-center gap-2 py-2 bg-primary text-white text-sm font-bold rounded hover:bg-primary/90 transition-colors disabled:opacity-60"
+                       className="btn btn-primary w-full !py-2 text-sm"
                      >
                        {kitStatus === 'submitting'
                          ? <><Loader2 size={14} className="animate-spin" /> Sending…</>
@@ -325,14 +324,14 @@ An honest assessment of where distributed ledger technology actually delivers en
                  href="https://sessionize.com/nthakur/"
                  target="_blank"
                  rel="noopener noreferrer"
-                 className="w-full flex items-center justify-center py-2 border border-slate-300 dark:border-slate-600 rounded text-slate-700 dark:text-slate-300 font-medium hover:bg-white dark:hover:bg-slate-700 hover:text-primary dark:hover:text-white transition-colors mb-4"
+                 className="btn btn-outline w-full !py-2"
                >
                  <ExternalLink size={16} className="mr-2" /> View on Sessionize
                </a>
 
                <div className="text-center">
                  <p className="text-xs text-slate-400 uppercase tracking-wide font-bold mb-2">Book for your event</p>
-                 <Link to="/contact?topic=Speaking Engagement" className="block w-full py-3 bg-secondary text-primary font-bold rounded hover:bg-secondary-hover transition-colors">
+                 <Link to="/contact?topic=Speaking Engagement" className="btn btn-primary w-full">
                    Contact Naval
                  </Link>
                </div>

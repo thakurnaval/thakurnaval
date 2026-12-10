@@ -375,7 +375,7 @@ const SevenCsDevOps: React.FC = () => {
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-400/40 bg-slate-400/10 text-slate-300 text-sm font-bold mb-6">
@@ -463,7 +463,7 @@ const SevenCsDevOps: React.FC = () => {
 
       {/* The 7 Cs */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">The 7 Cs — framework overview</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">The Cs are ordered intentionally. Culture and Collaboration are preconditions. Continuous Learning sustains everything.</p>
           <div className="space-y-4">
@@ -506,13 +506,13 @@ const SevenCsDevOps: React.FC = () => {
       </Section>
 
       <Section bg="white">
-        <div className="max-w-3xl mx-auto">
+        <div>
           <div className="bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-6 text-center">
             <Layers className="w-8 h-8 text-slate-400 mx-auto mb-3" />
             <h3 className="font-bold text-slate-900 dark:text-white mb-2">More digital resources</h3>
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">The 7 Cs is one of four free practitioner guides. Explore the others.</p>
             <div className="flex flex-wrap justify-center gap-3 text-sm">
-              <Link to="/devops/roadmap-guide" className="text-blue-600 dark:text-blue-400 hover:underline">DevOps Maturity Roadmap</Link>
+              <Link to="/devops/roadmap-guide" className="text-primary dark:text-secondary hover:underline">DevOps Maturity Roadmap</Link>
               <span className="text-slate-300 dark:text-slate-600">·</span>
               <Link to="/finops/30-day-guide" className="text-green-600 dark:text-green-400 hover:underline">30 Days of FinOps</Link>
               <span className="text-slate-300 dark:text-slate-600">·</span>

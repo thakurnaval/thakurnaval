@@ -413,7 +413,7 @@ const AgileAssessment: React.FC = () => {
       <SEO title="Agile Maturity Assessment | Naval Thakur" description={`${TOTAL_QUESTIONS} questions across Team Practices, Delivery Flow, Planning, and Culture. Find your agile maturity layer and download a personalised report.`} />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+          <div className="eyebrow mb-6">
             Agile Maturity Assessment
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">How agile is your team — really?</h1>
@@ -565,7 +565,7 @@ const AgileAssessment: React.FC = () => {
       <SEO title={`Agile Results: ${LAYER_NAMES[overallLayer]} | Naval Thakur`} description={`Your team is at Agile Layer ${overallLayer}: ${LAYER_NAMES[overallLayer]}.`} />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">Your Results</div>
+          <div className="eyebrow mb-6">Your Results</div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <div className="bg-secondary/10 border-2 border-secondary/40 rounded-2xl px-8 py-5 text-center shrink-0">
               <div className="text-xs font-bold uppercase tracking-widest text-secondary mb-1">Overall</div>

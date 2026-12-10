@@ -18,9 +18,8 @@ for (const f of html) {
 // Marker classes that intentionally have no CSS of their own.
 const IGNORE = new Set([
   'group', 'peer', 'dark', 'sr-only-focusable', 'recharts-responsive-container',
-  // Known no-ops that also did nothing under the old CDN: the typography plugin was never
-  // loaded (prose*), and primary-light is not a defined colour.
-  'prose', 'prose-slate', 'dark:prose-invert', 'lg:prose-lg', 'not-prose', 'dark:text-primary-light',
+  // not-prose opts a block out of the .article-body reading styles; primary-light is not a defined colour.
+  'not-prose', 'dark:text-primary-light',
 ]);
 // A leading digit is escaped as \3N plus an optional space; minifiers drop the space (.\32xl\:flex).
 const hasRule = t => css.includes('.' + esc(t)) || css.includes('.' + esc(t).replace(/^(\\3\d) /, '$1'));

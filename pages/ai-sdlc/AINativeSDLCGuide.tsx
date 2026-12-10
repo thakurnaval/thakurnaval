@@ -395,11 +395,11 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Hero + gate */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900/30"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+        <div className="absolute inset-0 bg-primary"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
+              <div className="eyebrow mb-6">
                 <Repeat size={14} /> Free PDF Â· Field Guide
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">The AI-Native SDLC Field Guide</h1>
@@ -409,7 +409,7 @@ const AINativeSDLCGuide: React.FC = () => {
               <div className="space-y-2">
                 {['5-level maturity ladder across all six SDLC stages', 'The advise Â· enforce Â· approve control model', 'Per-stage artifacts, controls, metrics and traps', 'Readiness checklist and a 90-day adoption plan'].map(item => (
                   <div key={item} className="flex items-center gap-2 text-sm text-slate-300">
-                    <CheckCircle2 size={14} className="text-blue-400 shrink-0" /> {item}
+                    <CheckCircle2 size={14} className="text-secondary shrink-0" /> {item}
                   </div>
                 ))}
               </div>
@@ -418,12 +418,12 @@ const AINativeSDLCGuide: React.FC = () => {
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-2xl border border-slate-200/20">
               {status === 'success' ? (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Unlock className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+                  <div className="w-14 h-14 bg-primary/10 dark:bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Unlock className="w-7 h-7 text-primary dark:text-secondary" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Field guide unlocked</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">Your 7-page guide is ready. Open it and save as PDF.</p>
-                  <button onClick={() => generateFieldGuidePDF(email)} className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors">
+                  <button onClick={() => generateFieldGuidePDF(email)} className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors">
                     <Download size={16} /> Open &amp; Save PDF
                   </button>
                   <p className="text-xs text-slate-400 mt-3">Use "Save as PDF" in the print dialog.</p>
@@ -431,8 +431,8 @@ const AINativeSDLCGuide: React.FC = () => {
               ) : (
                 <>
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-                      <Lock className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+                    <div className="w-10 h-10 bg-primary/10 dark:bg-secondary/10 rounded-lg flex items-center justify-center">
+                      <Lock className="w-5 h-5 text-primary dark:text-secondary" />
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 dark:text-white">Get the free field guide</h3>
@@ -447,7 +447,7 @@ const AINativeSDLCGuide: React.FC = () => {
                         <input
                           id="guide-email" type="email" required value={email} onChange={e => setEmail(e.target.value)}
                           placeholder="you@company.com" disabled={status === 'submitting'}
-                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm disabled:opacity-50"
+                          className="w-full pl-9 pr-4 py-3 border border-slate-200 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-sm disabled:opacity-50"
                         />
                       </div>
                       {status === 'error' && (
@@ -456,7 +456,7 @@ const AINativeSDLCGuide: React.FC = () => {
                         </div>
                       )}
                     </div>
-                    <button type="submit" disabled={status === 'submitting'} className="w-full flex items-center justify-center gap-2 py-3 bg-blue-700 text-white font-bold rounded-xl hover:bg-blue-800 transition-colors disabled:opacity-70">
+                    <button type="submit" disabled={status === 'submitting'} className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 dark:bg-secondary dark:text-primary dark:hover:bg-secondary-hover transition-colors disabled:opacity-70">
                       {status === 'submitting' ? <><Loader2 className="animate-spin" size={16} /> Unlockingâ€¦</> : <><Download size={16} /> Download the Field Guide</>}
                     </button>
                   </form>
@@ -471,7 +471,7 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* The shift */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center">The bottleneck moved</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8 max-w-3xl mx-auto">
             Agents turn a clear plan into tested code in hours. The steps around them (requirements, review, release) still run at meeting speed. An AI-native SDLC keeps your control objectives and changes how they are enforced: each stage hands the next a file it can act on.
@@ -479,8 +479,8 @@ const AINativeSDLCGuide: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
             {['intent.md', 'spec.md', 'plan.md', 'change + tests', 'PR record', 'incident'].map((a, i, arr) => (
               <React.Fragment key={a}>
-                <span className="px-3 py-1.5 rounded-full bg-blue-700 text-white text-xs font-bold font-mono">{a}</span>
-                <span className="text-blue-600 dark:text-blue-400 font-bold">{i < arr.length - 1 ? 'â†’' : 'â†º'}</span>
+                <span className="px-3 py-1.5 rounded-full bg-primary text-white dark:bg-secondary dark:text-primary text-xs font-bold font-mono">{a}</span>
+                <span className="text-primary dark:text-secondary font-bold">{i < arr.length - 1 ? 'â†’' : 'â†º'}</span>
               </React.Fragment>
             ))}
           </div>
@@ -497,13 +497,13 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Control model */}
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><ShieldCheck className="text-blue-600 dark:text-blue-400" /> Advise Â· Enforce Â· Approve</h2>
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><ShieldCheck className="text-primary dark:text-secondary" /> Advise Â· Enforce Â· Approve</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">Every control around an agent is one of three kinds. Most failed rollouts rely on the first alone.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {CONTROL_LAYERS.map(l => (
               <div key={l.name} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                <h3 className="font-bold text-blue-700 dark:text-blue-400 text-lg mb-2">{l.name}</h3>
+                <h3 className="font-bold text-primary dark:text-secondary text-lg mb-2">{l.name}</h3>
                 <p className="text-sm text-slate-700 dark:text-slate-300 mb-2">{l.what}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{l.effect}</p>
               </div>
@@ -514,13 +514,13 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Stages */}
       <Section bg="white">
-        <div className="max-w-5xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center">Six stages, one loop</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">The PDF covers each stage in full: artifact, agent role, human decision, controls, metric and the trap to avoid.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {STAGES.map((s, i) => (
               <div key={s.name} className="rounded-xl border border-slate-200 dark:border-slate-700 p-5">
-                <div className="text-xs font-black text-blue-600 dark:text-blue-400 mb-1">0{i + 1}</div>
+                <div className="text-xs font-black text-primary dark:text-secondary mb-1">0{i + 1}</div>
                 <h3 className="font-bold text-slate-900 dark:text-white mb-1">{s.name}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">{s.shift}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400"><span className="font-semibold text-slate-700 dark:text-slate-300">Artifact: </span>{s.artifact}</p>
@@ -532,19 +532,19 @@ const AINativeSDLCGuide: React.FC = () => {
 
       {/* Readiness check */}
       <Section bg="gray">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><Gauge className="text-blue-600 dark:text-blue-400" /> Two-minute readiness check</h2>
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3 text-center flex items-center justify-center gap-2"><Gauge className="text-primary dark:text-secondary" /> Two-minute readiness check</h2>
           <p className="text-slate-600 dark:text-slate-400 text-center mb-8">Answer for your organisation, not your best team.</p>
           <ol className="space-y-3">
             {READINESS.map((q, i) => (
               <li key={q} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                 <fieldset>
-                  <legend className="text-sm text-slate-800 dark:text-slate-200 mb-3"><span className="font-bold text-blue-700 dark:text-blue-400 mr-1">{i + 1}.</span>{q}</legend>
+                  <legend className="text-sm text-slate-800 dark:text-slate-200 mb-3"><span className="font-bold text-primary dark:text-secondary mr-1">{i + 1}.</span>{q}</legend>
                   <div className="flex gap-2">
                     {ANSWERS.map(a => {
                       const selected = answers[i] === a.score;
                       return (
-                        <label key={a.label} className={`cursor-pointer px-4 py-1.5 rounded-lg border text-sm font-medium transition-colors ${selected ? 'bg-blue-700 border-blue-700 text-white' : 'border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-blue-500'}`}>
+                        <label key={a.label} className={`cursor-pointer px-4 py-1.5 rounded-lg border text-sm font-medium transition-colors ${selected ? 'bg-primary border-primary text-white dark:bg-secondary dark:border-secondary dark:text-primary' : 'border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary dark:hover:border-secondary'}`}>
                           <input type="radio" name={`q${i}`} className="sr-only" checked={selected} onChange={() => setAnswers(prev => prev.map((v, j) => (j === i ? a.score : v)))} />
                           {a.label}
                         </label>
@@ -560,7 +560,7 @@ const AINativeSDLCGuide: React.FC = () => {
               <p className="text-sm text-slate-300"><ClipboardCheck className="inline mr-2" size={16} />{answered} of {READINESS.length} answered. Your result appears when you finish.</p>
             ) : (
               <>
-                <div className="text-xs uppercase tracking-widest text-blue-300 font-bold mb-1">Your score: {score} / 24</div>
+                <div className="text-xs uppercase tracking-widest text-secondary font-bold mb-1">Your score: {score} / 24</div>
                 <div className="text-2xl font-bold mb-2">{band.level}</div>
                 <p className="text-slate-200 text-sm">{band.text}</p>
               </>
@@ -573,11 +573,11 @@ const AINativeSDLCGuide: React.FC = () => {
       <Section bg="white">
         <div className="max-w-3xl mx-auto text-center">
           <div className="bg-primary rounded-2xl p-8 text-white">
-            <Brain className="w-10 h-10 text-blue-400 mx-auto mb-4" />
+            <Brain className="w-10 h-10 text-secondary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">Go deeper than the checklist</h2>
             <p className="text-slate-200 mb-6">The GenAI Readiness and CognitiveOps Maturity assessments score you across every domain and give you a prioritised plan.</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/genai/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-400 transition-colors">
+              <Link to="/genai/assessment" className="inline-flex items-center gap-2 px-7 py-3 bg-secondary text-primary font-bold rounded-xl hover:bg-secondary-hover transition-colors">
                 GenAI Readiness Assessment <ArrowRight size={15} />
               </Link>
               <Link to="/cognitiveops/assessment" className="inline-flex items-center gap-2 px-7 py-3 border border-white/30 bg-white/10 text-white font-bold rounded-xl hover:bg-white/20 transition-colors">

@@ -186,8 +186,8 @@ const CaseStudies: React.FC = () => {
 
       <div className="relative overflow-hidden bg-primary text-white py-20">
         <HeroCaricature name="naval-standing" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <div className="inline-block px-3 py-1 rounded-full bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-bold uppercase tracking-wider mb-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="eyebrow mb-6">
             Proof of Work
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Case Studies</h1>
@@ -199,7 +199,7 @@ const CaseStudies: React.FC = () => {
 
       {/* Outcome summary bar */}
       <div className="bg-secondary/10 dark:bg-secondary/5 border-b border-secondary/20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-secondary/20">
             {[
               { value: '$600K+', label: 'Cost saved (single engagement)' },
@@ -217,7 +217,7 @@ const CaseStudies: React.FC = () => {
       </div>
 
       <Section>
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div className="space-y-6">
           {CASE_STUDIES.map((cs) => {
             const Icon = cs.icon;
             const isOpen = expanded === cs.id;

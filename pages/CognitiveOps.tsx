@@ -6,6 +6,8 @@ import Section from '../components/Section';
 import SEO from '../components/SEO';
 import NewsletterSignup from '../components/NewsletterSignup';
 import { HeroCaricature } from '../components/Caricature';
+import { DIMENSIONS, LAYERS, layerPath } from './cognitiveops/cognitiveopsLayers';
+import { AGENTIC_PATH, AGENTIC_PLAYBOOK_PATH } from './cognitiveops/agenticModel';
 
 interface MaturityLayer {
   level: number;
@@ -144,8 +146,8 @@ const CognitiveOps: React.FC = () => {
           <div className="w-full h-full bg-gradient-to-l from-secondary to-transparent"></div>
         </div>
         <HeroCaricature name="cartoon-super-intelligent" show="2xl:block" className="!top-1/2 !h-auto !w-72 -translate-y-1/2" />
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
-          <div className="inline-block px-4 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="eyebrow mb-6">
             Original Framework by Naval Thakur
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
@@ -173,7 +175,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* The Core Insight */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl font-bold text-primary dark:text-white mb-6">The Insight Behind the Model</h2>
@@ -222,7 +224,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* Interactive Maturity Model */}
       <Section bg="gray">
-        <div className="max-w-5xl mx-auto">
+        <div>
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">The Four Layers</h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
@@ -260,6 +262,7 @@ const CognitiveOps: React.FC = () => {
               <div>
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{active.label}</h3>
                 <p className="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed max-w-3xl">{active.description}</p>
+                <Link to={layerPath(active.level)} className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-primary dark:text-secondary hover:underline">Read the full Layer {active.level} guide <ArrowRight size={14} /></Link>
               </div>
             </div>
 
@@ -297,9 +300,55 @@ const CognitiveOps: React.FC = () => {
         </div>
       </Section>
 
+      {/* Compare the layers */}
+      <Section bg="white" id="compare">
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Compare the layers</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-3xl">The same seven dimensions at every layer. Open a layer for signals, anti-patterns, metrics and the steps to move up.</p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+          <table className="w-full min-w-[56rem] text-sm">
+            <thead>
+              <tr className="bg-slate-50 dark:bg-slate-800 text-left">
+                <th className="p-4 w-40 text-slate-500 dark:text-slate-400 font-semibold">Dimension</th>
+                {LAYERS.map(l => (
+                  <th key={l.slug} className="p-4 align-bottom">
+                    <Link to={layerPath(l.level)} className="group">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Layer {l.level}</span>
+                      <span className="text-base font-bold text-primary dark:text-secondary group-hover:underline">{l.name}</span>
+                    </Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {DIMENSIONS.map(d => (
+                <tr key={d.key} className="border-t border-slate-200 dark:border-slate-700 align-top">
+                  <th scope="row" className="p-4 text-left font-semibold text-slate-900 dark:text-white">{d.name}</th>
+                  {LAYERS.map(l => <td key={l.slug} className="p-4 text-slate-600 dark:text-slate-300">{l.dimensions[d.key]}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      {/* Agentic DevOps */}
+      <Section bg="gray">
+        <div className="rounded-2xl bg-primary text-white p-8 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div className="lg:col-span-2">
+            <div className="eyebrow mb-4">Layers 3–4 in practice</div>
+            <h2 className="text-3xl font-bold mb-3">Agentic DevOps: how work runs at the top two layers</h2>
+            <p className="text-slate-100 leading-relaxed">At Layers 3 and 4, AI agents carry a real share of the work. Agentic DevOps is the operating model for that: one Project Brain, an agent and an owner for each of eleven SDLC phases, autonomy levels A0–A3 and four human-in-the-loop gates.</p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <Link to={AGENTIC_PATH} className="btn btn-accent">Explore the model <ArrowRight size={16} /></Link>
+            <Link to={AGENTIC_PLAYBOOK_PATH} className="btn btn-outline-light">Get the free playbook</Link>
+          </div>
+        </div>
+      </Section>
+
       {/* The Four Pillars */}
       <Section bg="white">
-        <div className="max-w-5xl mx-auto">
+        <div>
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">The Four Pillars</h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
@@ -331,7 +380,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* Where Are You? CTA */}
       <Section className="py-12 bg-slate-900 dark:bg-slate-950 border-y border-slate-800">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <div className="bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-8 md:p-12 shadow-2xl border border-slate-700 relative overflow-hidden">
             <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -356,7 +405,7 @@ const CognitiveOps: React.FC = () => {
 
       {/* Newsletter */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <NewsletterSignup />
         </div>
       </Section>

@@ -104,14 +104,14 @@ const TeamHealthCheck: React.FC = () => {
     >
       <div className="space-y-10">
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">When the metrics look fine but something feels wrong</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">When the metrics look fine but something feels wrong</h2>
           <p className="leading-relaxed">Delivery metrics tell you a lot about a team: how often it ships, how long changes take and how often they fail. They tell you much less about whether the team is sustainable. A team can hit every target while people are exhausted, frustrated with their tools, or unsure what their work is for. By the time that shows up in the metrics, someone has usually already left.</p>
           <p className="leading-relaxed">A team health check is a short, regular conversation that makes these things visible. The team rates itself on a handful of dimensions, discusses the patterns and chooses one or two improvements. Done well, it takes an hour a quarter and catches problems while they are still small.</p>
           <p className="leading-relaxed">The <Link to="/explore/toolkits/team-health-check" className="text-primary dark:text-secondary hover:underline">Team Health Check Toolkit</Link> gives the steps and a ready-made board. This article explains how to make it work.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">The five steps</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">The five steps</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
               <Sparkles className="w-10 h-10 text-secondary-dark dark:text-secondary mb-4" />
@@ -142,21 +142,21 @@ const TeamHealthCheck: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Safety comes first</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Safety comes first</h2>
           <p className="leading-relaxed">A health check only works if people answer honestly, and people only answer honestly if they trust what will happen with the answers. The fastest way to destroy that trust is to use the results to compare teams or judge managers. Once people suspect that a red rating will be held against them, every rating turns green.</p>
           <p className="leading-relaxed">This is Goodhart's law in action: when a measure becomes a target, it stops being a good measure. Keep health check results with the team. If leaders want a view across teams, ask each team to share the themes and requests they choose to share, not the raw scores.</p>
           <p className="leading-relaxed">Rating privately before revealing also matters. If people rate one at a time, aloud, they anchor on the first answers they hear, and the most confident voice sets the tone.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Reading the results</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Reading the results</h2>
           <p className="leading-relaxed">The most useful information is usually in the disagreements. If half the team rates workload green and half rates it red, that is worth a conversation: perhaps work is unevenly spread, or some people are carrying on-call or support load that others don't see.</p>
           <p className="leading-relaxed">Trends matter more than snapshots. A dimension that moved from green to amber since last quarter deserves attention even if it isn't red yet. Ask what changed. Often the answer points to something specific, such as a reorganisation, a new process or a growing backlog of technical debt.</p>
           <p className="leading-relaxed">When you find a problem, ask "why" a few times before deciding what to do. Low ratings for speed might come from slow pipelines, unclear priorities or too many dependencies on other teams, and each needs a different fix.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Running a good session</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Running a good session</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex items-start">
               <Sparkles className="w-6 h-6 text-secondary-dark dark:text-secondary mr-4 shrink-0 mt-1" />
@@ -204,7 +204,7 @@ const TeamHealthCheck: React.FC = () => {
         </section>
 
         <section className="bg-slate-50 dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-6">Common pitfalls</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Common pitfalls</h2>
           <div className="space-y-4">
             <p>These patterns turn a useful practice into a box-ticking exercise:</p>
             <ul className="list-disc list-inside space-y-3">
@@ -218,7 +218,7 @@ const TeamHealthCheck: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">Connecting health to delivery</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">Connecting health to delivery</h2>
           <p className="leading-relaxed">Team health and delivery performance reinforce each other. Teams with clear purpose, good tools and a sustainable pace tend to deliver more reliably, and teams that deliver reliably tend to feel better about their work. Looking at the health check alongside delivery metrics, such as the DORA measures, gives a fuller picture than either alone.</p>
           <p className="leading-relaxed">For managers, the health check is also a regular prompt to ask what the team needs. The requests that come out of it, such as fewer interruptions, time to fix a flaky test suite or clearer priorities, are often among the highest-value things a manager can act on.</p>
         </section>

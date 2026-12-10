@@ -154,7 +154,7 @@ const FinOps: React.FC = () => {
                  Naval helps teams prepare for the FinOps Certified Practitioner exam and build their Cloud Center of Excellence (CCoE).
                </p>
                <div className="space-y-3">
-                 <Link to="/contact?topic=Workshop / Training" className="block w-full py-3 bg-secondary text-primary text-center font-bold rounded hover:bg-secondary-hover transition-colors">
+                 <Link to="/contact?topic=Workshop / Training" className="btn btn-primary w-full">
                    Request Strategy Workshop
                  </Link>
                  <Link to="/articles" className="block w-full py-3 bg-white dark:bg-slate-800 border border-secondary text-primary dark:text-white text-center font-bold rounded hover:bg-secondary/10 transition-colors">

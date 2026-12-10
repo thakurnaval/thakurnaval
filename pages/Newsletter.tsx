@@ -100,9 +100,9 @@ const Newsletter: React.FC = () => {
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-primary to-secondary/20 opacity-80"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl flex items-center justify-between gap-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex items-center justify-between gap-10">
           <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+          <div className="eyebrow mb-6">
             <Mail size={14} /> Bi-weekly · Free
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">The CognitiveOps Brief</h1>
@@ -136,7 +136,7 @@ const Newsletter: React.FC = () => {
 
       {/* Upcoming Issues */}
       <Section bg="white">
-        <div className="max-w-3xl mx-auto">
+        <div>
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Upcoming Issues</h2>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
@@ -198,7 +198,7 @@ const Newsletter: React.FC = () => {
 
       {/* What you get */}
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">Every issue includes</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[

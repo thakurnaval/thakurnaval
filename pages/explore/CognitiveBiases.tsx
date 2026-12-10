@@ -142,7 +142,7 @@ const CognitiveBiases: React.FC = () => {
     : <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">{items.map((b, i) => <BiasRow key={b.slug} b={b} rank={ranked ? i + 1 : undefined} />)}</ul>;
 
   return (
-    <SimplePage
+    <SimplePage reading={false}
       title="Cognitive Biases for Engineering Leaders"
       illustration="naval-confused"
       subtitle="The predictable ways good engineers and leaders misjudge, organised by the problem our minds are trying to solve, with what each looks like in a team and what to do about it."

@@ -17,6 +17,8 @@ const GROUPS: { title: string; intro: string; icon: React.ElementType; items: Re
     items: [
       { title: 'The AI-Native SDLC Field Guide', to: '/ai-sdlc/field-guide', format: '7-page PDF', desc: 'Run Plan, Design, Build, Test, Release and Operate with AI agents without losing control. Includes a readiness check.' },
       { title: 'The CognitiveOps Playbook', to: '/cognitiveops/playbook', format: 'PDF', desc: 'The CognitiveOps Model in practice: moving DevOps, SecOps, FinOps and GenAI from manual to cognitive.' },
+      { title: 'The Agentic DevOps Playbook', to: '/cognitiveops/agentic-devops/playbook', format: 'PDF', desc: 'Running delivery with AI agents: autonomy levels A0–A3, gate checklists, agent specs for 11 SDLC phases and a rollout plan by layer.' },
+      { title: 'Agentic DevOps model', to: '/cognitiveops/agentic-devops', format: 'Interactive', desc: 'The operating model for CognitiveOps Layers 3–4: explore each SDLC phase, its agent, owner, autonomy and gate.' },
       { title: 'The DevSecOps Playbook', to: '/secops/devsecops-playbook', format: '6-page PDF', desc: 'Controls, tools, gates and metrics for every pipeline stage, and a 90-day rollout.' },
       { title: 'The GenAI Adoption Framework', to: '/genai/adoption-framework', format: '5-page PDF', desc: 'Five stages from Explore to Lead, use-case scoring, risk tiers and an operating model.' },
       { title: 'DevOps Maturity Roadmap', to: '/devops/roadmap-guide', format: '4-page PDF', desc: 'Five maturity levels across six capability domains, with DORA benchmarks and a 90-day plan.' },
@@ -68,8 +70,8 @@ const Resources: React.FC = () => (
     />
     <div className="relative overflow-hidden bg-primary text-white py-20">
         <HeroCaricature name="naval-amazed" />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-400/40 bg-blue-400/10 text-blue-300 text-sm font-bold mb-6">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="eyebrow mb-6">
           <BookOpen size={14} /> Free resources
         </div>
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Guides, templates and assessments</h1>
@@ -78,21 +80,21 @@ const Resources: React.FC = () => (
     </div>
     {GROUPS.map((g, gi) => (
       <Section key={g.title} bg={gi % 2 === 0 ? 'white' : 'gray'}>
-        <div className="max-w-5xl mx-auto">
+        <div>
           <div className="flex items-center gap-3 mb-2">
-            <g.icon className="w-6 h-6 text-blue-700 dark:text-blue-400" />
+            <g.icon className="w-6 h-6 text-primary dark:text-secondary" />
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{g.title}</h2>
           </div>
           <p className="text-slate-500 dark:text-slate-400 mb-6">{g.intro}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {g.items.map(r => (
-              <Link key={r.to} to={r.to} className="group rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 hover:border-blue-500 transition-colors">
+              <Link key={r.to} to={r.to} className="group rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 hover:border-primary dark:hover:border-secondary transition-colors">
                 <div className="flex items-start justify-between gap-3 mb-1">
-                  <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">{r.title}</h3>
-                  <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300">{r.format}</span>
+                  <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-primary dark:group-hover:text-secondary">{r.title}</h3>
+                  <span className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/5 dark:bg-secondary/10 text-primary dark:text-secondary">{r.format}</span>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{r.desc}</p>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-400">Open <ArrowRight size={14} /></span>
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary dark:text-secondary">Open <ArrowRight size={14} /></span>
               </Link>
             ))}
           </div>

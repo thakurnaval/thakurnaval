@@ -59,7 +59,7 @@ const TopicArticle: React.FC<{ content: TopicContent }> = ({ content: c }) => {
     <>
       <SEO title={`${c.title} | Naval Thakur`} description={c.description} type="article" structuredData={schema} />
       <div className="bg-primary text-white py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-slate-300 mb-4">
             <Link to="/" className="hover:underline">Home</Link> <span aria-hidden="true">/</span>{' '}
             <Link to={c.parent.to} className="hover:underline">{c.parent.label}</Link>
@@ -70,7 +70,7 @@ const TopicArticle: React.FC<{ content: TopicContent }> = ({ content: c }) => {
       </div>
 
       <Section bg="white">
-        <article className="max-w-3xl mx-auto text-slate-700 dark:text-slate-300 leading-relaxed">
+        <article className="article-body">
           {c.quote ? (
             <blockquote className="bg-slate-100 dark:bg-slate-800 p-6 rounded-lg mb-8 italic border-l-4 border-primary dark:border-secondary">
               "{c.quote.text}" <span className="not-italic text-sm text-slate-600 dark:text-slate-400">— {c.quote.by}</span>
@@ -81,7 +81,7 @@ const TopicArticle: React.FC<{ content: TopicContent }> = ({ content: c }) => {
 
           {c.sections.map(s => (
             <section key={s.heading} className="mt-10">
-              <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">{s.heading}</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-primary dark:text-white mb-4">{s.heading}</h2>
               {s.body.map(p => <p key={p.slice(0, 40)} className="mb-4">{p}</p>)}
               {s.terms ? (
                 <dl className="mt-4 space-y-3">

@@ -467,10 +467,10 @@ const CognitiveOpsPlaybook: React.FC = () => {
       {/* Hero */}
       <div className="relative bg-primary text-white py-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-primary to-secondary/20"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-sm font-bold mb-6">
+              <div className="eyebrow mb-6">
                 <BookOpen size={14} /> Free Download · PDF · 20 pages
               </div>
               <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">The CognitiveOps Playbook</h1>
@@ -568,7 +568,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* What's inside */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">What's inside</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-10">8 chapters · 20 pages · Printable PDF</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -587,7 +587,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* Four layers preview */}
       <Section bg="gray">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">The Four Layers</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
@@ -609,7 +609,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* Four pillars */}
       <Section bg="white">
-        <div className="max-w-4xl mx-auto">
+        <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 text-center">Four pillars. All must move.</h2>
           <p className="text-slate-500 dark:text-slate-400 text-center mb-8 max-w-2xl mx-auto">
             Your overall CognitiveOps layer is the minimum across all four pillars. A Layer 3 DevOps team with Layer 1 FinOps is, at the organisational level, a Layer 1 operation.
@@ -632,7 +632,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
 
       {/* CTA */}
       <Section bg="gray">
-        <div className="max-w-3xl mx-auto">
+        <div>
           <div className="bg-primary rounded-2xl p-8 md:p-12 text-center text-white">
             <Layers className="w-10 h-10 text-secondary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-3">Take the free maturity assessment</h2>
