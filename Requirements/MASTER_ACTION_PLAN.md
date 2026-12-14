@@ -1,5 +1,5 @@
 # Naval Thakur — Master Action Plan
-*Last updated: 10 December 2026*
+*Last updated: 14 December 2026*
 
 This file holds the plan: priorities, status and decisions across the website, LinkedIn, content, assessments and newsletter. **Open to-dos live in [GitHub Issues](https://github.com/thakurnaval/thakurnaval/issues) on the project board nThakur-dot-com**, labelled `site`, `content`, `needs-naval`, `tech-debt`, `performance` and `later`. A pull request closes its issue; this file links to the issues instead of repeating them.
 
@@ -30,18 +30,19 @@ This file holds the plan: priorities, status and decisions across the website, L
 | Website — digital products (Tier 2 free) | ✅ AI-Native SDLC Field Guide, DevSecOps Playbook, GenAI Adoption Framework, Terraform & Bicep templates (Nov 2026) |
 | Website — Free Resources hub | ✅ `/resources` lists every guide, template, assessment and library; in the Insights menu |
 | Website — assessment results | ✅ Pillar-by-pillar plans (80) in DevOps, FinOps, SecOps, GenAI and CognitiveOps results and PDFs |
-| Website — mental models | ✅ 240 models and 136 cognitive biases, each with its own page; filters in the URL; Practitioner's 25; 7 toolkits · bias–model pairs [#15](https://github.com/thakurnaval/thakurnaval/issues/15) |
+| Website — mental models | ✅ 261 models and tools and 136 cognitive biases, each with its own page; every model page is a ready reckoner (sections + figure on 233); Tool Selector; Practitioner's 25; 7 toolkits · next: bias–model pairs [#15](https://github.com/thakurnaval/thakurnaval/issues/15), then bias pages as ready reckoners |
 | Website — CognitiveOps depth | ✅ A page per layer (`/cognitiveops/layers/*`), comparison matrix; Agentic DevOps model, gated playbook, kit interest capture (Dec 2026) · paid kit [#36](https://github.com/thakurnaval/thakurnaval/issues/36) |
 | Website — performance | ✅ Bundle split per route (Dec 2026); Lighthouse re-run [#13](https://github.com/thakurnaval/thakurnaval/issues/13) |
-| Website — tech debt | 🔲 One constant for the form URL [#17](https://github.com/thakurnaval/thakurnaval/issues/17) · forms report real failures [#18](https://github.com/thakurnaval/thakurnaval/issues/18) · ESLint [#19](https://github.com/thakurnaval/thakurnaval/issues/19) |
-| Off-site — recognition and Topmate | 🔲 MVP nomination and other targets [#31](https://github.com/thakurnaval/thakurnaval/issues/31) · Topmate profile [#32](https://github.com/thakurnaval/thakurnaval/issues/32) |
+| Website — tech debt | 🔲 **Next up, in this order:** one constant for the form URL [#17](https://github.com/thakurnaval/thakurnaval/issues/17) (copied in 18 files) → forms report real failures [#18](https://github.com/thakurnaval/thakurnaval/issues/18) (`no-cors` in 20 places, so failed submissions still show success and leads can be lost) · ESLint [#19](https://github.com/thakurnaval/thakurnaval/issues/19) |
+| Off-site — recognition and Topmate | 🔲 MVP nomination [#31](https://github.com/thakurnaval/thakurnaval/issues/31) (due now) · Top Voice [#39](https://github.com/thakurnaval/thakurnaval/issues/39) · Nasscom [#40](https://github.com/thakurnaval/thakurnaval/issues/40) · Gartner Peer Insights [#41](https://github.com/thakurnaval/thakurnaval/issues/41) · GDE, FinOps Foundation Fellow, Forbes Technology Council [#50](https://github.com/thakurnaval/thakurnaval/issues/50) · Topmate profile [#32](https://github.com/thakurnaval/thakurnaval/issues/32) |
+| Off-site — X and LinkedIn Newsletter | 🔲 Pinned CognitiveOps thread on X [#48](https://github.com/thakurnaval/thakurnaval/issues/48) · LinkedIn Newsletter mirroring the email issues [#49](https://github.com/thakurnaval/thakurnaval/issues/49) |
 | Website — premium report | 🟡 Interest capture live at `/cognitiveops/premium-report`; build on first customer request |
 | Website — DevOpsism page | ✅ Book page + early-reader list at `/devopsism` |
 | Website — projects | ✅ GaadiGanit live at gg.nthakur.com; home page shows 4 projects |
 | Website — security & ops | ✅ Dependabot high/moderate fixed (React Router 7, Vite 7.3.8); Cloud Run 5xx email alert; all services scale to zero |
 | Website — privacy & consent | ✅ `/privacy` policy (DPDP Act + GDPR), analytics consent banner, privacy note on all 18 forms |
 | Website — measurement | ✅ GA4 `generate_lead` + `file_download` events (consent-gated); setup and monthly review in `MEASUREMENT.md` |
-| Website — performance & checks | ✅ Compiled Tailwind, HSTS + enforcing CSP, real 404s, pages hydrate instead of re-rendering; 189 Playwright tests (smoke, accessibility, CSP + hydration on every page) run in CI before deploy |
+| Website — performance & checks | ✅ Compiled Tailwind, HSTS + enforcing CSP, real 404s, pages hydrate instead of re-rendering; 650 Playwright tests (smoke, accessibility, CSP + hydration on every page) run in CI after merge, before deploy. PR checks are CodeQL only, so run `npx playwright test` locally before merging |
 
 ---
 
@@ -63,6 +64,15 @@ The quotes that were on the home page were placeholders with invented attributio
 - [x] Toolkits: Incident Review, Architecture Decisions, Platform Strategy, Better Reviews and Meetings (`pages/explore/toolkitData.ts`)
 - [x] "Generate ideas" strengthened (5 to 9 models): Brainstorming, Crazy 8s, How Might We, Design Thinking
 - [x] 3 more toolkits (Nov 2026): FinOps cost review, AI use-case selection, team health check. 7 in total.
+- [x] **Memory Jogger tools (Dec 2026, PR #45):** 21 quality and planning tools added (check sheet, run chart, control chart, histogram, scatter, Pareto chart, Gantt, force field, interrelationship digraph, matrix, radar, affinity, tree, PDPC, NGT, multivoting, flowchart and others), 7 existing pages expanded, and a **Tool Selector** at `/explore/tool-selector`. About 40 figures redrawn from the book's ready reckoners with original software-team examples; toolkits link the new tools at the matching steps.
+- [x] **Every model page is a ready reckoner (Dec 2026, PR #46–#47):** all 261 pages have When to use it, What it does for you, How to do it, How to read it, Variations, Tips, Watch out for and Related; 233 have a figure built from 13 reusable templates (`pages/explore/modelFigures.tsx`, content in `pages/explore/enrich/`).
+
+### P1 — Biases ⏳ NEXT
+- → Pair each bias with the models that counter it, shown both ways: [#15](https://github.com/thakurnaval/thakurnaval/issues/15). Today only 56 of the 136 biases link to any model, and model pages show no biases.
+- Then give the 136 bias pages the same ready-reckoner treatment as the model pages (sections and a figure each). *Proposed Dec 2026; no issue yet.*
+
+### Reference material
+- Book photos, PDFs and images for repurposing go in `Requirements/references/`. Its own `.gitignore` keeps everything there out of the public repo. Repurpose with original examples and our own words; never copy.
 
 ### P3 — Newsletter Archive Page ✅ COMPLETE
 - [x] Create `/newsletter` route and page (`pages/Newsletter.tsx`)
@@ -101,7 +111,7 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 
 ## 3 — Content Publishing
 
-### Articles — 11 Published ✅
+### Articles — 12 Published ✅
 - BecomingFinOpsCertifiedPractitioner
 - CloudComputingFundamentals
 - GamifyingDevOpsPipeline
@@ -131,7 +141,7 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 - Short-form takes on DevOps, FinOps, GenAI, and CognitiveOps
 - Repurpose LinkedIn posts as threads (split into 3–5 tweets)
 - Engage with FinOps Foundation, CNCF, and DevOps community accounts
-- Pin thread: CognitiveOps Maturity Model overview → link to nthakur.com/cognitiveops
+- Pin thread: CognitiveOps Maturity Model overview → link to nthakur.com/cognitiveops · [#48](https://github.com/thakurnaval/thakurnaval/issues/48)
 
 **YouTube rhythm (2x / month):**
 - **Format A — Screen-record explainer** (8–12 min): Walk through a topic with slides or the website open. E.g., "How to use the CognitiveOps Maturity Model in your org"
@@ -163,6 +173,7 @@ Six draft topics are ready. The goal is one issue every 2 weeks, under 5 minutes
 
 **Build tasks:**
 - → Tracked in [#22](https://github.com/thakurnaval/thakurnaval/issues/22)
+- → LinkedIn Newsletter, posted 48 hours after each email issue: [#49](https://github.com/thakurnaval/thakurnaval/issues/49)
 - [x] Add newsletter archive page to site (see Section 1 P3)
 
 ---
@@ -283,7 +294,7 @@ The site now has a lot of free content and lead capture. The next phase is makin
 - [x] Lighthouse re-run (Dec 2026, local production build served with gzip, mobile): home 98, DevOps assessment 97 (was 67, LCP 6.9 s → 2.1 s), Mental Models 87, Agentic DevOps 86; accessibility, best practices and SEO 100. Cookie banner layout shift and the unused animation library fixed. Closes [#13](https://github.com/thakurnaval/thakurnaval/issues/13).
 - [x] Bundle split per route (PR #9, Dec 2026): entry bundle 660 KB → 86 KB gzipped; each page loads its own chunk.
 - [x] Build-time checks (`npm run check`, run in the Docker build): CSS coverage, internal links and anchors, CSP hashes.
-- [x] Playwright smoke tests (Nov 2026): `npm run build` then `npm run test:e2e`. 13 tests on desktop and mobile Chrome: key pages render without errors, home shows the 4 latest articles, consent Decline loads no analytics, DevOps assessment through to results, gated guide unlock. Lead capture and GA are stubbed, so tests never write to the Sheet. Now 189 tests incl. accessibility and CSP, served by `scripts/serve-dist.mjs` (same file resolution and 404 handling as nginx), and run in CI: the deploy job waits for the `test` job.
+- [x] Playwright smoke tests (Nov 2026): `npm run build` then `npm run test:e2e`. 13 tests on desktop and mobile Chrome: key pages render without errors, home shows the 4 latest articles, consent Decline loads no analytics, DevOps assessment through to results, gated guide unlock. Lead capture and GA are stubbed, so tests never write to the Sheet. Now 650 tests (Dec 2026) incl. accessibility and CSP, served by `scripts/serve-dist.mjs` (same file resolution and 404 handling as nginx), and run in CI: the deploy job waits for the `test` job.
 - [x] 404 page (Nov 2026): catch-all NotFound route prerendered to `dist/404.html`; nginx returns a real 404 (verified in nginx:alpine). Unknown toolkit slugs use it too.
 - [x] Social links on more pages (Nov 2026): header (desktop and mobile menu), home hero, a "Follow Naval" box at the end of every article and topic page, footer; one list in `constants.ts` (`SOCIAL_LINKS`), also used for schema `sameAs`.
 - [x] Home page "Thinking Tools" section (Nov 2026): 6 of the Practitioner's 25 with "How I use it" notes, each linking to its card on /explore/mental-models.
@@ -368,3 +379,5 @@ These items are done. Listed here for context only.
 | Compiled Tailwind, HSTS, CSP (report-only), build-time link/CSS/CSP checks | Nov 2026 |
 | GA4 lead and download events; MEASUREMENT.md | Nov 2026 |
 | "Keep going" next-step block on all 7 topic pages | Nov 2026 |
+| Memory Jogger tools, Tool Selector and book figures (PR #45) | Dec 2026 |
+| Ready-reckoner structure and figures on every model page (PR #46–#47) | Dec 2026 |
