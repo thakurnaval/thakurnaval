@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -9,7 +10,6 @@ import {
 import Section from '../../components/Section';
 import SEO from '../../components/SEO';
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const SEVEN_CS = [
   { c: 'Culture', icon: '🌱', tagline: 'The foundation before the pipeline', color: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800', accentColor: 'text-green-700 dark:text-green-400', desc: 'DevOps without a culture change is automation theatre. The shift from "Dev throws code over the wall to Ops" to "everyone owns the product end-to-end" is a people transformation, not a tool purchase.' },
@@ -356,7 +356,7 @@ const SevenCsDevOps: React.FC = () => {
       form.append('name', '7 Cs of DevOps Download');
       form.append('topic', '7 Cs of DevOps Mini-Guide Download');
       form.append('message', 'User requested 7 Cs of DevOps Mini-Guide.');
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('7cs-devops');
       setStatus('success');
     } catch {

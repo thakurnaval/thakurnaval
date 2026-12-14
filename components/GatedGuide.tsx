@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../src/services/analytics';
+import { submitLead } from '../src/services/leads';
 import PrivacyNote from './PrivacyNote';
 import { CheckCircle2, Download, Lock, Mail, Unlock, Loader2, AlertCircle } from 'lucide-react';
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 /** Escape text for the printable HTML guides. */
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -61,7 +61,7 @@ export const GatedGuideHero: React.FC<Props> = (p) => {
       form.append('name', p.topic);
       form.append('topic', p.topic);
       form.append('message', `User requested: ${p.title}.`);
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead(p.topic);
       setStatus('success');
       p.onUnlocked?.(email);

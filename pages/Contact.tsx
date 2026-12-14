@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { trackLead } from '../src/services/analytics';
+import { submitLead } from '../src/services/leads';
 import PrivacyNote from '../components/PrivacyNote';
 import { useLocation } from 'react-router-dom';
 import { Mail, MapPin, Send, Loader2, AlertCircle } from 'lucide-react';
@@ -10,16 +11,6 @@ import SEO from '../components/SEO';
 
 const Contact: React.FC = () => {
   const location = useLocation();
-  
-  /**
-   * CONFIGURATION:
-   * 1. Create a Google Sheet.
-   * 2. Go to Extensions > Apps Script.
-   * 3. Paste the 'doPost' script provided in the documentation.
-   * 4. Deploy as Web App (Access: Anyone).
-   * 5. Replace this URL with your deployment URL.
-   */
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
   const [formData, setFormData] = useState({
     name: '',
@@ -51,17 +42,9 @@ const Contact: React.FC = () => {
       form.append('topic', formData.topic);
       form.append('message', formData.message);
 
-      // Using mode: 'no-cors' allows the request to reach Google Scripts 
-      // without needing complex CORS configuration on the server side.
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        body: form,
-        mode: 'no-cors' 
-      });
+      await submitLead(form);
       trackLead('contact-form');
 
-      // Since 'no-cors' doesn't return a readable response body, 
-      // we assume success if the fetch doesn't throw.
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', topic: 'Workshop / Training', message: '' });
     } catch (error) {

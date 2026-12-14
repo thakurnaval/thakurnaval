@@ -1,6 +1,13 @@
 
 import { NavItem, TalkProps, ArticleProps, FinOpsChartData, GalleryImage, ProjectProps, SpeakingAppearance } from './types';
 
+/**
+ * Google Apps Script web app that saves every lead (forms, assessments, guide unlocks) to the
+ * Sheet and emails a notification. Editing the existing deployment keeps this URL; a new
+ * deployment changes it, so update it here. Send leads with `submitLead` in src/services/leads.ts.
+ */
+export const LEAD_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
+
 export const PROFILE_IMAGE_URL = "/assets/img/gallery/profile.jpg";
 
 /** Site logo (header, footer): the DevOpsism emblem, 96px for sharp display at 40-48px. Favicons are in index.html. */

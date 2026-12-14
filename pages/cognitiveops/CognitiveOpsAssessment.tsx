@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -336,7 +337,6 @@ const generateReportHTML = (overallLayer: number, scores: PillarScore[], email: 
 </body></html>`;
 };
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 const TOTAL_QUESTIONS = PILLARS.reduce((n, p) => n + p.questions.length, 0);
 
 const computeScores = (answers: Answers): PillarScore[] =>
@@ -386,7 +386,7 @@ const CognitiveOpsAssessment: React.FC = () => {
         `Assessment complete. Overall: Layer ${overallLayer} (${LAYER_NAMES[overallLayer]}). ` +
         pillarScores.map(p => `${p.key}=L${p.layer}`).join(', ')
       );
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('cognitiveops-assessment');
       setStep(RESULTS_STEP);
     } catch {

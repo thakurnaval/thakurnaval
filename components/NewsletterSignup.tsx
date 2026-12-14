@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { trackLead } from '../src/services/analytics';
+import { submitLead } from '../src/services/leads';
 import PrivacyNote from './PrivacyNote';
 import { Mail, ArrowRight, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 
@@ -9,7 +10,6 @@ const NewsletterSignup: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   // Deployment URL from Google Apps Script
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,11 +22,7 @@ const NewsletterSignup: React.FC = () => {
       form.append('topic', 'Newsletter Subscription'); 
       form.append('message', 'User subscribed via website newsletter form.');
 
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        body: form,
-        mode: 'no-cors'
-      });
+      await submitLead(form);
       trackLead('newsletter');
 
       setStatus('success');
