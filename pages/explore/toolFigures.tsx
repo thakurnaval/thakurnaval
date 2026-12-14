@@ -8,6 +8,8 @@
  */
 import React from 'react';
 import { DIAGRAMS, ID_NODES, ID_EDGES } from './toolDiagrams';
+import { SpecFigure } from './modelFigures';
+import { ENRICH_FIGURES } from './enrich';
 import { W, H, M, PW, PH, lin, MARK_FILL, MARK_STROKE, SURFACE_STROKE, GRID, REF, TEXT, TEXT_STRONG, Figure, YGrid, Dot, RefLine, RefLabel } from './figureKit';
 
 // ── Run chart ─────────────────────────────────────────────────────────────
@@ -437,10 +439,15 @@ const FIGURES: Record<string, React.FC> = {
   'matrix-diagram': MatrixDiagram,
 };
 
-/** The illustrative figure for a tool's page, if it has one. */
-/** The figures for a library entry: its chart (if any), then its worked-example diagrams. */
+/** The figures for a library entry: its chart (if any), its worked-example diagrams, then any spec-driven figures. */
 export const ToolFigure: React.FC<{ slug: string }> = ({ slug }) => {
   const figures = [FIGURES[slug], ...(DIAGRAMS[slug] ?? [])].filter(Boolean);
-  if (!figures.length) return null;
-  return <div className="space-y-6">{figures.map((F, i) => <F key={i} />)}</div>;
+  const specs = ENRICH_FIGURES[slug] ?? [];
+  if (!figures.length && !specs.length) return null;
+  return (
+    <div className="space-y-6">
+      {figures.map((F, i) => <F key={i} />)}
+      {specs.map((spec, i) => <SpecFigure key={`s${i}`} spec={spec} id={`${slug}-fig-${i}`} />)}
+    </div>
+  );
 };
