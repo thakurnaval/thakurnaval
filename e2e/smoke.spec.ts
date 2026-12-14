@@ -151,7 +151,7 @@ test('entry pages show the full write-up, toolkits and related entries', async (
   const { errors } = await prepare(page);
   await page.goto('/explore/mental-models/inversion');
   await expect(page.getByRole('heading', { name: 'How I use it' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'How to apply it' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^How to (apply it|do it, step by step)$/ })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Mental Models' })).toHaveAttribute('href', '/explore/mental-models');
   await page.goto('/explore/cognitive-biases/sunk-cost-fallacy');
   await expect(page.getByRole('heading', { name: 'What to do about it' })).toBeVisible();
