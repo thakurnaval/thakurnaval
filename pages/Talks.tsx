@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead } from '../src/services/analytics';
+import { submitLead } from '../src/services/leads';
 import PrivacyNote from '../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import { Mic2, Download, ExternalLink, Mail, Loader2, CheckCircle2 } from 'lucide-react';
@@ -9,7 +10,6 @@ import { RECENT_TALKS, PROFILE_IMAGE_URL } from '../constants';
 
 // Naval presenting the Seven Habits talk; the slide is a mirrored pair, so the left half is kept dark.
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const Talks: React.FC = () => {
   const [showKitForm, setShowKitForm] = useState(false);
@@ -179,7 +179,7 @@ An honest assessment of where distributed ledger technology actually delivers en
       form.append('name', 'Speaker Kit Download');
       form.append('topic', 'Speaker Kit Download');
       form.append('message', 'User requested Speaker Kit download.');
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('speaker-kit');
       setKitStatus('success');
       triggerKitDownload(kitEmail);

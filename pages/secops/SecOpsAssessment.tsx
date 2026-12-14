@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -259,7 +260,6 @@ const RECOMMENDATIONS: Record<number, string[]> = {
 const NUM_PILLARS = PILLARS.length;
 const EMAIL_STEP = NUM_PILLARS + 1;
 const RESULTS_STEP = NUM_PILLARS + 2;
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 const TOTAL_QUESTIONS = PILLARS.reduce((n, p) => n + p.questions.length, 0);
 
 interface PillarScore { key: string; score: number; layer: number; }
@@ -316,7 +316,7 @@ const SecOpsAssessment: React.FC = () => {
       form.append('email', email); form.append('name', name || 'Assessment Respondent');
       form.append('topic', 'Cloud Security Maturity Assessment');
       form.append('message', `SecOps assessment complete. Overall: Layer ${overallLayer} (${LAYER_NAMES[overallLayer]}). ` + pillarScores.map(p => `${p.key}=L${p.layer}`).join(', '));
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('secops-assessment');
       setStep(RESULTS_STEP);
     } catch { setEmailStatus('error'); }

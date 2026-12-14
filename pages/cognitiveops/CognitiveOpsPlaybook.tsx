@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -10,7 +11,6 @@ import {
 import Section from '../../components/Section';
 import SEO from '../../components/SEO';
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const CHAPTERS = [
   { num: '01', title: 'The Problem with "Automated"', desc: 'Why hitting Layer 2 is necessary but not sufficient — and what organisations mistake for transformation.' },
@@ -448,7 +448,7 @@ const CognitiveOpsPlaybook: React.FC = () => {
       form.append('name', 'Playbook Download');
       form.append('topic', 'CognitiveOps Playbook Download');
       form.append('message', 'User requested CognitiveOps Playbook download.');
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('cognitiveops-playbook');
       setStatus('success');
     } catch {

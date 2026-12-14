@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -9,7 +10,6 @@ import {
 import Section from '../../components/Section';
 import SEO from '../../components/SEO';
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const WEEKS = [
   { week: 'Week 1', theme: 'FinOps Foundations', color: 'bg-primary/5 dark:bg-secondary/10 border-primary/20 dark:border-secondary/30', days: 'Days 1–7', desc: 'The mindset shift, lifecycle phases, and mapping where you are today.' },
@@ -366,7 +366,7 @@ const FinOps30DayGuide: React.FC = () => {
       form.append('name', '30 Days of FinOps Download');
       form.append('topic', '30 Days of FinOps Guide Download');
       form.append('message', 'User requested 30 Days of FinOps Guide.');
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('finops-30-day');
       setStatus('success');
     } catch {

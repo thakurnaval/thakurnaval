@@ -1,5 +1,6 @@
 ﻿import React, { useMemo, useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -9,7 +10,6 @@ import {
 import Section from '../../components/Section';
 import SEO from '../../components/SEO';
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 const PAGE_URL = 'https://nthakur.com/ai-sdlc/field-guide';
 
 // â”€â”€ Content (shared by the page and the PDF) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -377,7 +377,7 @@ const AINativeSDLCGuide: React.FC = () => {
       form.append('name', 'AI-Native SDLC Field Guide Download');
       form.append('topic', 'AI-Native SDLC Field Guide PDF Download');
       form.append('message', `User requested the AI-Native SDLC Field Guide.${answered === READINESS.length ? ` Readiness score: ${score}/24 (${band.level}).` : ''}`);
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('field-guide');
       setStatus('success');
     } catch {

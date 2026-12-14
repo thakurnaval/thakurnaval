@@ -70,7 +70,10 @@ test.describe('Content-Security-Policy', () => {
   // The printable guide opens in a popup that inherits the page's CSP.
   test('printable guide popup has no violations', async ({ page, context }) => {
     const violations = await withEnforcedCsp(page, 'denied');
-    await page.route(/script\.google\.com/, r => r.fulfill({ status: 200, body: 'ok' }));
+    await page.route(/script\.google\.com/, r => r.fulfill({
+      status: 200, contentType: 'text/plain',
+      headers: { 'access-control-allow-origin': '*' }, body: 'Success',
+    }));
     await page.goto('/secops/devsecops-playbook');
     await page.locator('#gate-email').fill('csp-test@example.com');
     await page.locator('form').filter({ has: page.locator('#gate-email') }).getByRole('button').last().click();

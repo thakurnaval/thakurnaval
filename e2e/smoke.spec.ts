@@ -5,16 +5,29 @@ const LEAD_ENDPOINT = /script\.google\.com/;
 const ANALYTICS = /googletagmanager\.com|google-analytics\.com/;
 
 /**
+ * How the stubbed Apps Script answers. 'success' is what the live script sends (plain text
+ * "Success", readable from any origin); 'error' is an error reply from the script; 'crash' is
+ * the HTML page Google serves when the script throws or returns nothing.
+ */
+type LeadReply = 'success' | 'error' | 'crash';
+
+function fulfillLead(reply: LeadReply) {
+  const headers = { 'access-control-allow-origin': '*' };
+  if (reply === 'crash') return { status: 200, contentType: 'text/html', headers, body: '<title>Error</title>' };
+  return { status: 200, contentType: 'text/plain', headers, body: reply === 'success' ? 'Success' : 'Error: Sheet not found' };
+}
+
+/**
  * Stub lead capture (records each POST so tests can assert on it), block analytics,
  * collect page errors, and pre-set the consent choice unless the test wants the banner.
  */
-async function prepare(page: Page, opts: { showConsent?: boolean } = {}) {
+async function prepare(page: Page, opts: { showConsent?: boolean; leadReply?: LeadReply } = {}) {
   const leads: string[] = [];
   const analytics: string[] = [];
   const errors: string[] = [];
   await page.route(LEAD_ENDPOINT, route => {
     leads.push(route.request().postData() ?? '');
-    return route.fulfill({ status: 200, body: 'ok' });
+    return route.fulfill(fulfillLead(opts.leadReply ?? 'success'));
   });
   await page.route(ANALYTICS, route => {
     analytics.push(route.request().url());
@@ -112,6 +125,31 @@ test('gated guide unlocks after email', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Open & Save PDF' })).toBeVisible();
   expect(leads.length).toBe(1);
   expect(errors).toEqual([]);
+});
+
+// Forms must not report success unless the script confirms it saved the lead (issue #18).
+for (const reply of ['error', 'crash'] as const) {
+  test(`gated guide stays locked when the lead endpoint replies "${reply}"`, async ({ page }) => {
+    const { leads } = await prepare(page, { leadReply: reply });
+    await page.goto('/secops/devsecops-playbook');
+    await page.locator('#gate-email').fill('smoke-test@example.com');
+    await page.locator('form').filter({ has: page.locator('#gate-email') }).getByRole('button').last().click();
+    await expect(page.getByText('Something went wrong. Please try again.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open & Save PDF' })).toHaveCount(0);
+    expect(leads.length).toBe(1);
+  });
+}
+
+test('contact form shows an error, not thanks, when the lead endpoint fails', async ({ page }) => {
+  const { leads } = await prepare(page, { leadReply: 'error' });
+  await page.goto('/contact');
+  const form = page.locator('form').filter({ has: page.locator('textarea') });
+  await form.locator('input[name="name"]').fill('Smoke Test');
+  await form.locator('input[name="email"]').fill('smoke-test@example.com');
+  await form.locator('textarea').fill('Testing the failure path.');
+  await form.getByRole('button', { name: /send/i }).click();
+  await expect(page.getByText(/Something went wrong. Please try again or email me directly/)).toBeVisible();
+  expect(leads.length).toBe(1);
 });
 
 test('unknown URL shows the 404 page, marked noindex', async ({ page }) => {

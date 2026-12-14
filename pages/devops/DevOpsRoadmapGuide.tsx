@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { trackLead, trackDownload } from '../../src/services/analytics';
+import { submitLead } from '../../src/services/leads';
 import PrivacyNote from '../../components/PrivacyNote';
 import { Link } from 'react-router-dom';
 import {
@@ -9,7 +10,6 @@ import {
 import Section from '../../components/Section';
 import SEO from '../../components/SEO';
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx03K6mwLMtq6X5q8JIAHKQ4qSxCk9LEavNeO0IWo1jg9IxhzFoxvZM0DwKtgMegKDz1Q/exec';
 
 const MATURITY_LEVELS = [
   { level: 'L1', name: 'Ad Hoc', color: 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700', desc: 'Manual processes, siloed teams, heroic deployments. Every release is a risk event.' },
@@ -322,7 +322,7 @@ const DevOpsRoadmapGuide: React.FC = () => {
       form.append('name', 'DevOps Roadmap Download');
       form.append('topic', 'DevOps Maturity Roadmap PDF Download');
       form.append('message', 'User requested DevOps Maturity Roadmap PDF.');
-      await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: form, mode: 'no-cors' });
+      await submitLead(form);
       trackLead('devops-roadmap');
       setStatus('success');
     } catch {
