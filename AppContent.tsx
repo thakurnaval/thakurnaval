@@ -125,6 +125,7 @@ import MentalModels from './pages/explore/MentalModels';
 import CognitiveBiases from './pages/explore/CognitiveBiases';
 import ModelDetail from './pages/explore/ModelDetail';
 import BiasDetail from './pages/explore/BiasDetail';
+import ToolSelector from './pages/explore/ToolSelector';
 
 // Article Pages
 import CloudComputingFundamentals from './pages/articles/CloudComputingFundamentals';
@@ -263,6 +264,7 @@ const AppContent: React.FC = () => (
         <Route path="/explore/cognitive-biases" element={<CognitiveBiases />} />
         <Route path="/explore/mental-models/:slug" element={<ModelDetail />} />
         <Route path="/explore/cognitive-biases/:slug" element={<BiasDetail />} />
+        <Route path="/explore/tool-selector" element={<ToolSelector />} />
         <Route path="/explore/toolkits" element={<ToolkitsIndex />} />
         <Route path="/explore/toolkits/:slug" element={<ToolkitPage />} />
 
