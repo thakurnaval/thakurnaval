@@ -175,7 +175,7 @@ const SITEMAP_ROUTES: SitemapRoute[] = [
 ]
 
 // One page per mental model and per cognitive bias, dated by the data files they render.
-const MODEL_SOURCES = ['pages/explore/modelData.ts', 'pages/explore/modelDetails.ts', 'pages/explore/toolDetails.ts', 'pages/explore/toolFigures.tsx', 'pages/explore/toolDiagrams.tsx', 'pages/explore/figureKit.tsx', 'pages/explore/toolSelectorData.ts', 'pages/explore/practitioners25.ts', 'pages/explore/ModelDetail.tsx']
+const MODEL_SOURCES = ['pages/explore/modelData.ts', 'pages/explore/modelDetails.ts', 'pages/explore/toolDetails.ts', 'pages/explore/toolFigures.tsx', 'pages/explore/toolDiagrams.tsx', 'pages/explore/figureKit.tsx', 'pages/explore/modelFigures.tsx', 'pages/explore/enrich', 'pages/explore/toolSelectorData.ts', 'pages/explore/practitioners25.ts', 'pages/explore/ModelDetail.tsx']
 const BIAS_SOURCES = ['pages/explore/biasData.ts', 'pages/explore/modelDetails.ts', 'pages/explore/BiasDetail.tsx']
 SITEMAP_ROUTES.push(
   ...MODELS.map(m => ({ path: `${MODELS_PATH}/${m.slug}`, priority: 0.6, changefreq: 'monthly' as const, sources: MODEL_SOURCES })),

@@ -5,6 +5,7 @@
  * The hands-on quality and team tools (charts, diagrams, team methods) live in toolDetails.ts.
  */
 import { TOOL_DETAILS } from './toolDetails';
+import { ENRICH_DETAILS } from './enrich';
 
 export interface ModelDetail {
   /** The situation that calls for this model. */
@@ -2304,4 +2305,11 @@ const BASE_DETAILS: Record<string, ModelDetail> = {
 };
 
 /** Every entry's detail: the models and biases above, plus the hands-on tools. */
-export const MODEL_DETAILS: Record<string, ModelDetail> = { ...BASE_DETAILS, ...TOOL_DETAILS };
+const MERGED: Record<string, ModelDetail> = { ...BASE_DETAILS, ...TOOL_DETAILS };
+// The ready-reckoner sections (benefits, steps, variations, tips...) layered over each entry.
+for (const [slug, extra] of Object.entries(ENRICH_DETAILS)) {
+  const merged = { ...MERGED[slug], ...extra } as ModelDetail;
+  if (!merged.whenToUse || !merged.howTo || !merged.watchOut || !merged.related) throw new Error(`Model detail for ${slug} is incomplete`);
+  MERGED[slug] = merged;
+}
+export const MODEL_DETAILS: Record<string, ModelDetail> = MERGED;
