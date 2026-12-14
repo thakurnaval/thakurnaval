@@ -49,6 +49,7 @@ export const ToolkitsIndex: React.FC = () => (
       </div>
       <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
         Every model in these toolkits is explained in the <Link to="/explore/mental-models" className="text-primary dark:text-secondary underline">mental models library</Link>, with when to use it, how to apply it and what to watch out for.
+        For a single hands-on tool, such as a Pareto chart, a control chart or a team charter, use the <Link to="/explore/tool-selector" className="text-primary dark:text-secondary underline">tool selector</Link>.
       </p>
     </Section>
   </>

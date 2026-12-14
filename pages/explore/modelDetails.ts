@@ -1,20 +1,31 @@
 /**
- * Fuller detail for mental models, shown under "More detail" on each card.
- * Keys are model anchors (see slugOf in MentalModels.tsx); `related` holds anchors too.
+ * Fuller detail for mental models and biases, shown on each entry's page.
+ * Keys are model anchors (see slugOf in library.ts); `related` holds anchors too.
  * Written for the Practitioner's 25 first; add more models here over time.
+ * The hands-on quality and team tools (charts, diagrams, team methods) live in toolDetails.ts.
  */
+import { TOOL_DETAILS } from './toolDetails';
+
 export interface ModelDetail {
   /** The situation that calls for this model. */
   whenToUse: string;
-  /** Three or four practical steps. */
+  /** What it does for the team. Mostly for hands-on tools. */
+  benefits?: string[];
+  /** Practical steps: three or four for a model, as many as a tool needs. */
   howTo: string[];
+  /** How to read or interpret the result, for charts and diagrams. */
+  howToRead?: string[];
+  /** Common forms of the tool and when to pick each: [name, description]. */
+  variations?: [string, string][];
+  /** Practical advice from using it. */
+  tips?: string[];
   /** The common ways it gets misused. */
   watchOut: string;
   /** Anchors of closely related models. */
   related: string[];
 }
 
-export const MODEL_DETAILS: Record<string, ModelDetail> = {
+const BASE_DETAILS: Record<string, ModelDetail> = {
   'arguing-from-first-principles': {
     whenToUse: 'When a process, standard or "best practice" is slowing a team down and nobody can say why it exists, or when an AI or cloud shift changes the economics everyone assumed.',
     howTo: [
@@ -111,8 +122,12 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
       'Work the top items until the curve flattens.',
       'Re-sort regularly; the top items change as you fix them.',
     ],
+    tips: [
+      'Draw it as a Pareto chart: sorted bars with a cumulative line make the vital few obvious to everyone in the room.',
+      'Measure by more than one yardstick. Sorted by count and by cost, the top items are often different.',
+    ],
     watchOut: 'The rarest items can still be the most important, such as a security risk or a once-a-year outage. Don\'t let the long tail hide high-severity issues.',
-    related: ['eisenhower-matrix', 'power-laws', 'opportunity-costs'],
+    related: ['pareto-chart', 'eisenhower-matrix', 'power-laws', 'opportunity-costs'],
   },
   'goodharts-law': {
     whenToUse: 'Setting targets or OKRs, introducing DORA metrics, or measuring AI adoption and productivity.',
@@ -293,14 +308,35 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
   // ── Wave 2 ──────────────────────────────────────────────────────────────
   'fishbone-diagram': {
     whenToUse: 'Complex incidents or chronic problems with several contributing causes, where a single 5 Whys chain would oversimplify.',
+    benefits: [
+      'Keeps the discussion on the content of the problem, not its history or people\'s positions.',
+      'Captures what the whole team knows in one picture, which builds support for the fix.',
+      'Pushes past symptoms towards causes, level by level.',
+    ],
     howTo: [
       'Write the problem as the fish\'s head, stated as an observable effect ("p95 latency doubled after Tuesday\'s release").',
       'Draw the bones as categories: People, Process, Technology, Tooling, Environment, Dependencies.',
-      'Brainstorm causes under each bone with the people closest to the work, then mark the ones supported by evidence.',
-      'Pick the two or three best-supported causes and dig into each with 5 Whys.',
+      'Brainstorm causes under each bone with the people closest to the work. For each cause, ask "Why does this happen?" and add the answer as a smaller bone, until the team runs out of answers.',
+      'Mark the causes supported by evidence, and those that appear on several bones.',
+      'Pick the two or three best-supported causes, dig into each with 5 Whys, and test them with data such as a check sheet or a scatter diagram.',
+    ],
+    howToRead: [
+      'A bone with many layers is where the team\'s knowledge is deepest, or where the problem really lives.',
+      'A cause that appears under several categories is often a root cause.',
+      'Empty bones can mean a blind spot. Ask who is missing from the room.',
+    ],
+    variations: [
+      ['Dispersion analysis', 'Start from cause categories and ask "Why?" of each cause in turn. The classic form.'],
+      ['Process classification', 'Use the steps of the process (request, build, test, deploy, run) as the bones, so causes are tied to where they happen.'],
+      ['Category sets', 'The 6 Ms (Methods, Machines, Materials, Measurement, Mother Nature, Manpower) for production; Policies, Procedures, Plant and People for services. There is no perfect set: choose the categories that fit the problem.'],
+      ['Fishbone with cards (CEDAC)', 'Causes on cards beside the bones, with facts and proposed fixes added over time as the team learns.'],
+    ],
+    tips: [
+      'Brainstorm the causes first, then sort them onto bones. Starting from empty categories can limit thinking.',
+      'Write causes as specific, testable statements, not single words like "training".',
     ],
     watchOut: 'A fishbone full of guesses looks thorough but proves nothing. Separate what the data shows from what people suspect.',
-    related: ['5-whys', 'root-cause-analysis', 'blameless-post-mortem'],
+    related: ['5-whys', 'root-cause-analysis', 'blameless-post-mortem', 'scatter-diagram', 'interrelationship-digraph'],
   },
   'root-cause-analysis': {
     whenToUse: 'After significant incidents, repeat failures, or any time a quick fix has been applied twice to the same problem.',
@@ -337,14 +373,27 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
   },
   'pdca': {
     whenToUse: 'Any improvement you are not sure will work: a new on-call rota, WIP limits, an AI coding assistant pilot.',
+    benefits: [
+      'Gives a team a repeatable, shared set of steps for any improvement.',
+      'Keeps changes small and testable, so a failed idea costs little.',
+      'Builds learning into the work, cycle after cycle.',
+    ],
     howTo: [
       'Plan: state the change, the expected result and how you will measure it.',
       'Do: try it at small scale, with one team or for a few weeks.',
       'Check: compare the results with the expectation, honestly.',
       'Act: adopt, adapt or abandon, then start the next cycle.',
     ],
+    variations: [
+      ['Improvement storyboard', 'PDCA spelled out in seven steps, each with typical tools. Plan: 1. choose the problem and describe the opportunity (check sheet, Pareto chart); 2. describe the current process (flowchart); 3. find the possible causes and agree the root cause (fishbone, interrelationship digraph, scatter diagram); 4. develop a solution and action plan with targets (tree diagram, Gantt chart). Do: 5. implement it. Check: 6. review the results (run chart, control chart). Act: 7. standardise what worked and reflect on what you learned.'],
+      ['PDSA', 'Deming\'s later name, Plan-Do-Study-Act, which stresses learning from the results rather than inspecting them.'],
+    ],
+    tips: [
+      'Write the expected result down before the Do step, or Check turns into rationalising whatever happened.',
+      'Tell the story of each cycle on one page, with its data. That is what an A3 is for.',
+    ],
     watchOut: 'Skipping Check is the classic failure: the pilot quietly becomes the standard without anyone confirming it worked.',
-    related: ['kaizen', 'scientific-method', 'a3-problem-solving'],
+    related: ['kaizen', 'scientific-method', 'a3-problem-solving', 'dmaic', 'run-chart'],
   },
   'a3-problem-solving': {
     whenToUse: 'A problem worth a structured look that has to be explained to leadership or other teams, such as rising cloud cost or slow releases.',
@@ -557,14 +606,29 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
   },
   'weighted-decision-matrix': {
     whenToUse: 'Comparing tools, vendors, architectures or cloud services where several criteria matter.',
+    benefits: [
+      'Surfaces disagreements about what matters early, when they are cheap to resolve.',
+      'Forces a choice of the best few options rather than trying to do everything.',
+      'Exposes hidden agendas and pet projects, because the criteria are on the table.',
+      'Builds follow-through, because the team agreed each step from criteria to conclusion.',
+    ],
     howTo: [
       'Agree the criteria and their weights before scoring any option.',
       'Score each option against each criterion on the same scale.',
       'Multiply by the weights and total the scores.',
       'Discuss surprises and sensitivity: would a small change in weights flip the result?',
     ],
+    variations: [
+      ['Full analytical criteria method', 'Every criterion is compared with every other, pair by pair (for example 10 = much more important, 5 = more, 1 = equal, 1/5 = less, 1/10 = much less), and each option is compared pairwise on every criterion. Thorough and slow: best for small teams, five to ten options, three to six criteria and high stakes.'],
+      ['Consensus criteria method', 'Weights come from a quick weighted vote and options are ranked rather than compared in pairs. Faster: suits larger teams, ten to 20 options and six to 15 criteria.'],
+      ['Combination ID and matrix method', 'Options are compared on cause and effect (does A drive B?) rather than against criteria. Use it when the options are strongly interrelated and the one with the most knock-on impact is the best place to start.'],
+    ],
+    tips: [
+      'Normalise the weights so they add up to 1. Totals are then easy to compare and explain.',
+      'If the top two scores are close, the matrix has done its job: discuss those two properly instead of trusting a small difference.',
+    ],
     watchOut: 'Weights can be tuned to justify a favourite. Agree them first, ideally with someone who doesn\'t have a preferred option.',
-    related: ['kepner-tregoe-decision-analysis', 'opportunity-costs', 'sensitivity-analysis'],
+    related: ['kepner-tregoe-decision-analysis', 'opportunity-costs', 'sensitivity-analysis', 'matrix-diagram', 'nominal-group-technique'],
   },
   // ── Wave 3 (part 1): thinking, bias, systems and risk ───────────────────
   'the-map-is-not-the-territory': {
@@ -1354,14 +1418,31 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
   },
   'brainstorming': {
     whenToUse: 'When a team needs a wide range of options before choosing, such as ways to reduce toil, improve onboarding or cut cloud costs.',
+    benefits: [
+      'Breaks a team out of "the way we have always done it".',
+      'Involves everyone, so a few people do not dominate.',
+      'Lets people build on each other\'s ideas while staying on one question.',
+    ],
     howTo: [
-      'Write the question where everyone can see it, phrased as a problem to solve.',
+      'Write the question where everyone can see it, phrased as a problem to solve. Ask someone to paraphrase it, to check it is understood.',
       'Give people a few minutes to write ideas silently first, so the loudest voice does not set the direction.',
-      'Share and build on each other\'s ideas without judging them, aiming for quantity.',
-      'Group similar ideas, then use dot voting or impact and effort to pick a few to try.',
+      'Share and build on each other\'s ideas without judging them, aiming for quantity. Record each idea in the speaker\'s own words.',
+      'Keep it short, five to 20 minutes, and stop when ideas run out.',
+      'Remove only true duplicates; small differences in wording can matter. Then group similar ideas with an affinity diagram, and use multivoting or impact and effort to pick a few to try.',
+    ],
+    variations: [
+      ['Round-robin (structured)', 'Each person offers one idea in turn, or passes, until everyone passes. Even participation, but it can make shy people anxious.'],
+      ['Free-for-all (unstructured)', 'Anyone offers ideas at any time. More energy, but louder people dominate.'],
+      ['Brainwriting (6-3-5)', 'Six people each write three ideas in five minutes, then pass the sheet on to build on. After six rounds there are up to 108 ideas, generated in silence.'],
+      ['Analogies', 'Compare the problem with something unrelated ("If our release process were a restaurant kitchen...") to force new connections.'],
+      ['Visual brainstorming', 'People sketch how they see the problem or solution, then share the sketches.'],
+    ],
+    tips: [
+      'No criticism, ever, during generation. Judging comes in a separate, later step.',
+      'Wild ideas are useful: they are easier to tame than dull ideas are to make bold.',
     ],
     watchOut: 'Open, shout-out brainstorming often produces fewer and safer ideas, because people anchor on the first suggestions. Silent writing first, and a separate step for judging, fix most of this.',
-    related: ['how-might-we', 'crazy-8s', 'divergent-vs-convergent-thinking'],
+    related: ['how-might-we', 'crazy-8s', 'divergent-vs-convergent-thinking', 'affinity-diagram', 'multivoting'],
   },
   'crazy-8s': {
     whenToUse: 'Exploring the design of a screen, report, dashboard, workflow or API when the team is anchored on one idea.',
@@ -2221,3 +2302,6 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
     related: ['niches', 'red-queen-effect', 'swiss-cheese-model'],
   },
 };
+
+/** Every entry's detail: the models and biases above, plus the hands-on tools. */
+export const MODEL_DETAILS: Record<string, ModelDetail> = { ...BASE_DETAILS, ...TOOL_DETAILS };

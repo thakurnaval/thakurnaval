@@ -4,6 +4,7 @@ import Caricature from '../../components/Caricature';
 import { Search, Brain, Zap, Target, Layers, Shield, Users, BarChart, Workflow, Compass, Wrench, Lightbulb, Star, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { TOOLKITS } from './toolkitData';
+import { TOOL_SELECTOR_PATH } from './toolSelectorData';
 import { isBias, libraryHref, resolveAnchor, BIAS_COUNT, BIAS_ENTRIES, BIASES_PATH } from './library';
 import { MODELS, MODELS_AZ, TOP_MODELS, SITUATIONS, situationBySlug, situationSlug, modelBySlug, type Model, type Situation } from './modelData';
 import { AzBar, Chip, StickyBar, ViewToggle, letterId, letterOf, useUrlState, type View } from './libraryUi';
@@ -183,6 +184,9 @@ const MentalModels: React.FC = () => {
             </Link>
           ))}
         </div>
+        <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+          Need a hands-on tool, such as a check sheet, control chart or affinity diagram? <Link to={TOOL_SELECTOR_PATH} className="font-semibold text-primary dark:text-secondary hover:underline">Use the tool selector →</Link>
+        </p>
       </section>
 
       {/* Pointer to the companion biases library */}

@@ -6,8 +6,14 @@ import { MODELS, MODELS_AZ, modelBySlug, situationHref } from './modelData';
 import { MODEL_DETAILS } from './modelDetails';
 import { MODELS_PATH, isBias, libraryHref, resolveAnchor, toolkitsUsing } from './library';
 import { Block, EntryPage, RelatedLinks, SideBox, Tag } from './libraryUi';
+import { ToolFigure } from './toolFigures';
+import { TOOL_SELECTOR_PATH, selectorRowsFor } from './toolSelectorData';
 
 const LIBRARY = { title: 'Mental Models', to: MODELS_PATH };
+
+const BulletList: React.FC<{ items: string[] }> = ({ items }) => (
+  <ul className="list-disc pl-5 space-y-2">{items.map(item => <li key={item}>{item}</li>)}</ul>
+);
 
 /** /explore/mental-models/:slug — one mental model on its own page. */
 const ModelDetail: React.FC = () => {
@@ -24,6 +30,7 @@ const ModelDetail: React.FC = () => {
 
   const d = MODEL_DETAILS[model.slug];
   const toolkits = toolkitsUsing(model.slug);
+  const selectorRows = selectorRowsFor(model.slug);
   const sameSituation = MODELS_AZ.filter(m => m.situation === model.situation);
   const i = MODELS_AZ.indexOf(model);
   const prev = MODELS_AZ[i - 1];
@@ -56,6 +63,18 @@ const ModelDetail: React.FC = () => {
             </ul>
           </SideBox>
         )}
+        {selectorRows.length > 0 && (
+          <SideBox title="In the tool selector">
+            <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
+              {selectorRows.map(r => (
+                <li key={r.group}><span className="font-semibold">{r.group}:</span> {r.uses.join(', ').toLowerCase()}</li>
+              ))}
+            </ul>
+            <Link to={TOOL_SELECTOR_PATH} className="inline-block mt-3 text-sm font-semibold text-primary dark:text-secondary hover:underline">
+              Find the right tool for the job →
+            </Link>
+          </SideBox>
+        )}
         <SideBox title={`More for: ${model.situation}`}>
           <ul className="space-y-1.5 text-sm">
             {more.map(m => (
@@ -69,13 +88,29 @@ const ModelDetail: React.FC = () => {
         <Link to={MODELS_PATH} className="block text-sm font-semibold text-primary dark:text-secondary hover:underline">← All {MODELS.length} mental models</Link>
       </>}
     >
+      <ToolFigure slug={model.slug} />
       {model.example && <Block title="Example" tone="example"><p>{model.example}</p></Block>}
       {model.top && <Block title="How I use it" tone="note"><p>{model.top.howIUse}</p></Block>}
       {d && <>
         <Block title="When to use it"><p>{d.whenToUse}</p></Block>
-        <Block title="How to apply it">
+        {d.benefits && <Block title="What it does for you"><BulletList items={d.benefits} /></Block>}
+        <Block title={d.howTo.length > 4 ? 'How to do it, step by step' : 'How to apply it'}>
           <ol className="list-decimal pl-5 space-y-2">{d.howTo.map(step => <li key={step}>{step}</li>)}</ol>
         </Block>
+        {d.howToRead && <Block title="How to read it"><BulletList items={d.howToRead} /></Block>}
+        {d.variations && (
+          <Block title="Variations">
+            <dl className="space-y-3">
+              {d.variations.map(([name, what]) => (
+                <div key={name}>
+                  <dt className="font-semibold text-slate-900 dark:text-white">{name}</dt>
+                  <dd>{what}</dd>
+                </div>
+              ))}
+            </dl>
+          </Block>
+        )}
+        {d.tips && <Block title="Tips" tone="note"><BulletList items={d.tips} /></Block>}
         <Block title="Watch out for"><p>{d.watchOut}</p></Block>
       </>}
       {d && d.related.length > 0 && <Block title="Related"><RelatedLinks anchors={d.related} self={model.slug} /></Block>}

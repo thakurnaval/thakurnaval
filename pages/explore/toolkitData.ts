@@ -52,13 +52,13 @@ export const TOOLKITS: Toolkit[] = [
         title: 'Find the contributing causes',
         what: 'Look for several causes, not one culprit. Use a fishbone to map categories, 5 Whys to dig into the strongest ones, and the Swiss cheese model to see which defences missed.',
         prompts: ['What made this easy to get wrong?', 'Which other layer (review, tests, canary, alerting) could have caught it?', 'Why did detection take as long as it did?'],
-        models: [['fishbone-diagram', 'Fishbone (Ishikawa) Diagram'], ['5-whys', '5 Whys'], ['swiss-cheese-model', 'Swiss Cheese Model'], ['root-cause-analysis', 'Root Cause Analysis']],
+        models: [['fishbone-diagram', 'Fishbone (Ishikawa) Diagram'], ['5-whys', '5 Whys'], ['swiss-cheese-model', 'Swiss Cheese Model'], ['root-cause-analysis', 'Root Cause Analysis'], ['interrelationship-digraph', 'Interrelationship Digraph']],
       },
       {
         title: 'Choose a few actions that matter',
         what: 'Rank the candidate actions by impact and effort and keep three to five. Each gets one owner and a date.',
         prompts: ['Which action removes the most risk for the least effort?', 'Who owns it, and when will we check it worked?'],
-        models: [['pareto-principle', 'Pareto Principle (80/20 Rule)'], ['directly-responsible-individual', 'Directly Responsible Individual (DRI)']],
+        models: [['pareto-principle', 'Pareto Principle (80/20 Rule)'], ['directly-responsible-individual', 'Directly Responsible Individual (DRI)'], ['pareto-chart', 'Pareto Chart']],
       },
       {
         title: 'Close the loop',
@@ -123,7 +123,7 @@ export const TOOLKITS: Toolkit[] = [
         title: 'Stress-test the favourite',
         what: 'Before committing, imagine it failed and ask why. Check failure modes and how much headroom the design has.',
         prompts: ['It is a year from now and this decision was a mistake. What happened?', 'What are the worst failure modes, and how would we detect them?'],
-        models: [['pre-mortem', 'Pre-mortem'], ['fmea', 'FMEA (Failure Mode and Effects Analysis)'], ['margin-of-safety', 'Margin of Safety']],
+        models: [['pre-mortem', 'Pre-mortem'], ['fmea', 'FMEA (Failure Mode and Effects Analysis)'], ['margin-of-safety', 'Margin of Safety'], ['process-decision-program-chart', 'Process Decision Program Chart (PDPC)']],
       },
       {
         title: 'Record it and revisit it',
@@ -244,13 +244,13 @@ export const TOOLKITS: Toolkit[] = [
         title: 'Set the purpose, owner and pre-read',
         what: 'Every review has one decision owner and a short pre-read sent a day ahead, so the meeting starts from shared context.',
         prompts: ['What decision should we leave with?', 'Who owns that decision?'],
-        models: [['directly-responsible-individual', 'Directly Responsible Individual (DRI)'], ['working-backwards', 'Working Backwards']],
+        models: [['directly-responsible-individual', 'Directly Responsible Individual (DRI)'], ['working-backwards', 'Working Backwards'], ['team-charter', 'Team Charter']],
       },
       {
         title: 'Run the discussion in parallel, not as a debate',
         what: 'Look at the proposal through one lens at a time so cautious and creative views each get a fair hearing. Separate generating ideas from choosing between them.',
         prompts: ['What are the facts? What do we feel? What could go wrong? What are the benefits? What else could we try?'],
-        models: [['six-thinking-hats', 'Six Thinking Hats'], ['divergent-vs-convergent-thinking', 'Divergent vs Convergent Thinking'], ['appreciate-the-art-of-thoughtful-disagreement', 'Appreciate the art of thoughtful disagreement']],
+        models: [['six-thinking-hats', 'Six Thinking Hats'], ['divergent-vs-convergent-thinking', 'Divergent vs Convergent Thinking'], ['appreciate-the-art-of-thoughtful-disagreement', 'Appreciate the art of thoughtful disagreement'], ['affinity-diagram', 'Affinity Diagram'], ['multivoting', 'Multivoting (Dot Voting)']],
       },
       {
         title: 'Surface risks before they surface you',
@@ -309,7 +309,7 @@ export const TOOLKITS: Toolkit[] = [
         title: 'Explain the change, not just the total',
         what: 'Break the month-on-month change into its drivers: more usage, new services, price or rate changes, and waste. Most of a change usually comes from a few services, so start there.',
         prompts: ['Which three services explain most of the change?', 'Was the change caused by growth, a design choice, a price change or waste?', 'What did we expect to spend, and why were we wrong?'],
-        models: [['pareto-principle', 'Pareto Principle (80/20 Rule)'], ['root-cause-analysis', 'Root Cause Analysis'], ['regression-to-the-mean', 'Regression to the Mean']],
+        models: [['pareto-principle', 'Pareto Principle (80/20 Rule)'], ['root-cause-analysis', 'Root Cause Analysis'], ['regression-to-the-mean', 'Regression to the Mean'], ['pareto-chart', 'Pareto Chart'], ['run-chart', 'Run Chart']],
       },
       {
         title: 'Connect cost to value',
