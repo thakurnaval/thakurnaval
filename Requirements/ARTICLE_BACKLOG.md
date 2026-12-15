@@ -102,3 +102,4 @@ Already live, so don't propose these again.
 | Choosing AI Use Cases | GenAI | Nov 2026 |
 | Team Health Check | Ways of working | Nov 2026 |
 | From DevOps to CognitiveOps: What Changes, Really? | CognitiveOps | Dec 2026 |
+| Self-Healing Pipelines: Let the Agent Fix the Build, Not Ship It | DevOps | Dec 2026 |

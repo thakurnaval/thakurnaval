@@ -274,6 +274,12 @@ export const FEATURED_ARTICLES: ArticleProps[] = [
     tag: "DevOps",
     link: "/articles/devops-to-cognitiveops",
     image: "1451187580459-43490279c0fa"
+  },
+  {
+    title: "Self-Healing Pipelines: Let the Agent Fix the Build, Not Ship It",
+    summary: "When CI fails, an AI agent can diagnose the cause, propose a fix and re-run the build. How to design that loop so it saves hours without quietly lowering the bar.",
+    tag: "DevOps",
+    link: "/articles/self-healing-pipelines"
   }
 ];
 
