@@ -310,6 +310,36 @@ export const FEATURED_ARTICLES: ArticleProps[] = [
     summary: "Coding agents can now do anything from finishing a line to shipping a feature. The real question is how far to slide autonomy for each kind of work, and what evidence should move it.",
     tag: "GenAI",
     link: "/articles/autonomy-slider-coding-agents"
+  },
+  {
+    title: "Your Layer Is Not Where You Think It Is: 5 CognitiveOps Misdiagnoses",
+    summary: "Most teams place themselves a layer higher than they are, or a layer lower in the one place that matters. Five common misreadings of CognitiveOps maturity, and how to get an honest answer.",
+    tag: "DevOps",
+    link: "/articles/cognitiveops-layer-misdiagnoses"
+  },
+  {
+    title: "The Hidden Cost of “Good Enough” Cloud Architecture",
+    summary: "Shortcuts in cloud architecture rarely fail on day one. They fail a year later, as cost, outages and changes nobody dares to make. How to tell a sensible shortcut from an expensive one.",
+    tag: "Architecture",
+    link: "/articles/hidden-cost-good-enough-cloud-architecture"
+  },
+  {
+    title: "Threat Modelling in a Sprint: STRIDE Without the Ceremony",
+    summary: "Threat modelling does not need a workshop, a specialist or a week. A one-hour version that fits inside a normal sprint, and still finds the flaws that matter.",
+    tag: "SecOps",
+    link: "/articles/threat-modelling-in-a-sprint"
+  },
+  {
+    title: "LLMOps in Practice: Versioning, Evaluating and Rolling Back Models",
+    summary: "An LLM feature can get worse without a single line of your code changing. How to version, evaluate and roll back the parts of an AI system that traditional release practice does not cover.",
+    tag: "GenAI",
+    link: "/articles/llmops-in-practice"
+  },
+  {
+    title: "Unit Economics for Engineers: Picking the One Cost Metric That Matters",
+    summary: "Total cloud spend tells you almost nothing about whether engineering is efficient. One well-chosen unit cost does. How to pick it, calculate it and use it to make better decisions.",
+    tag: "FinOps",
+    link: "/articles/unit-economics-for-engineers"
   }
 ];
 

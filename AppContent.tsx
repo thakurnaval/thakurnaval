@@ -132,6 +132,11 @@ import CloudComputingFundamentals from './pages/articles/CloudComputingFundament
 import GamifyingDevOpsPipeline from './pages/articles/GamifyingDevOpsPipeline';
 import SecOpsBridgingTheGap from './pages/articles/SecOpsBridgingTheGap';
 import BecomingFinOpsCertifiedPractitioner from './pages/articles/BecomingFinOpsCertifiedPractitioner';
+import UnitEconomicsForEngineers from './pages/articles/UnitEconomicsForEngineers';
+import LlmopsInPractice from './pages/articles/LlmopsInPractice';
+import ThreatModellingInASprint from './pages/articles/ThreatModellingInASprint';
+import HiddenCostGoodEnoughCloudArchitecture from './pages/articles/HiddenCostGoodEnoughCloudArchitecture';
+import CognitiveopsLayerMisdiagnoses from './pages/articles/CognitiveopsLayerMisdiagnoses';
 import AutonomySliderCodingAgents from './pages/articles/AutonomySliderCodingAgents';
 import GenaiInOperationsMistakes from './pages/articles/GenaiInOperationsMistakes';
 import MeasureDevopsMaturityWithoutGaming from './pages/articles/MeasureDevopsMaturityWithoutGaming';
@@ -279,6 +284,11 @@ const AppContent: React.FC = () => (
         <Route path="/articles/gamifying-devops-pipeline" element={<GamifyingDevOpsPipeline />} />
         <Route path="/articles/secops-bridging-the-gap" element={<SecOpsBridgingTheGap />} />
         <Route path="/articles/finops-certified-practitioner" element={<BecomingFinOpsCertifiedPractitioner />} />
+        <Route path="/articles/unit-economics-for-engineers" element={<UnitEconomicsForEngineers />} />
+        <Route path="/articles/llmops-in-practice" element={<LlmopsInPractice />} />
+        <Route path="/articles/threat-modelling-in-a-sprint" element={<ThreatModellingInASprint />} />
+        <Route path="/articles/hidden-cost-good-enough-cloud-architecture" element={<HiddenCostGoodEnoughCloudArchitecture />} />
+        <Route path="/articles/cognitiveops-layer-misdiagnoses" element={<CognitiveopsLayerMisdiagnoses />} />
         <Route path="/articles/autonomy-slider-coding-agents" element={<AutonomySliderCodingAgents />} />
         <Route path="/articles/genai-in-operations-mistakes" element={<GenaiInOperationsMistakes />} />
         <Route path="/articles/measure-devops-maturity-without-gaming" element={<MeasureDevopsMaturityWithoutGaming />} />
