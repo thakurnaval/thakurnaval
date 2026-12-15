@@ -280,6 +280,36 @@ export const FEATURED_ARTICLES: ArticleProps[] = [
     summary: "When CI fails, an AI agent can diagnose the cause, propose a fix and re-run the build. How to design that loop so it saves hours without quietly lowering the bar.",
     tag: "DevOps",
     link: "/articles/self-healing-pipelines"
+  },
+  {
+    title: "Cognitive DevSecOps: Security That Reasons, Not Just Scans",
+    summary: "Scanners find patterns. The flaws that hurt you are usually about intent. How AI adds reasoning to the security pipeline, and the guardrails that keep people in charge of risk.",
+    tag: "SecOps",
+    link: "/articles/cognitive-devsecops-security-that-reasons"
+  },
+  {
+    title: "Why Most FinOps Efforts Fail After the First Savings Win",
+    summary: "The first round of cloud savings is the easy part. What happens in the six months after it decides whether FinOps becomes a practice or a one-off project.",
+    tag: "FinOps",
+    link: "/articles/finops-after-first-savings-win"
+  },
+  {
+    title: "How to Measure DevOps Maturity Without Gaming the Metrics",
+    summary: "Every delivery metric can be gamed, and most eventually are. How to measure DevOps maturity so the numbers keep telling you the truth.",
+    tag: "DevOps",
+    link: "/articles/measure-devops-maturity-without-gaming"
+  },
+  {
+    title: "What Enterprise Teams Get Wrong About GenAI in Operations",
+    summary: "Most GenAI pilots in operations work in the demo and stall before production. The reasons are rarely the model. Five mistakes, and what the teams that get through do differently.",
+    tag: "GenAI",
+    link: "/articles/genai-in-operations-mistakes"
+  },
+  {
+    title: "The Autonomy Slider: How Much Should Your Coding Agent Decide?",
+    summary: "Coding agents can now do anything from finishing a line to shipping a feature. The real question is how far to slide autonomy for each kind of work, and what evidence should move it.",
+    tag: "GenAI",
+    link: "/articles/autonomy-slider-coding-agents"
   }
 ];
 

@@ -132,6 +132,11 @@ import CloudComputingFundamentals from './pages/articles/CloudComputingFundament
 import GamifyingDevOpsPipeline from './pages/articles/GamifyingDevOpsPipeline';
 import SecOpsBridgingTheGap from './pages/articles/SecOpsBridgingTheGap';
 import BecomingFinOpsCertifiedPractitioner from './pages/articles/BecomingFinOpsCertifiedPractitioner';
+import AutonomySliderCodingAgents from './pages/articles/AutonomySliderCodingAgents';
+import GenaiInOperationsMistakes from './pages/articles/GenaiInOperationsMistakes';
+import MeasureDevopsMaturityWithoutGaming from './pages/articles/MeasureDevopsMaturityWithoutGaming';
+import FinopsAfterFirstSavingsWin from './pages/articles/FinopsAfterFirstSavingsWin';
+import CognitiveDevsecopsSecurityThatReasons from './pages/articles/CognitiveDevsecopsSecurityThatReasons';
 import SelfHealingPipelines from './pages/articles/SelfHealingPipelines';
 import DevopsToCognitiveops from './pages/articles/DevopsToCognitiveops';
 import TeamHealthCheck from './pages/articles/TeamHealthCheck';
@@ -274,6 +279,11 @@ const AppContent: React.FC = () => (
         <Route path="/articles/gamifying-devops-pipeline" element={<GamifyingDevOpsPipeline />} />
         <Route path="/articles/secops-bridging-the-gap" element={<SecOpsBridgingTheGap />} />
         <Route path="/articles/finops-certified-practitioner" element={<BecomingFinOpsCertifiedPractitioner />} />
+        <Route path="/articles/autonomy-slider-coding-agents" element={<AutonomySliderCodingAgents />} />
+        <Route path="/articles/genai-in-operations-mistakes" element={<GenaiInOperationsMistakes />} />
+        <Route path="/articles/measure-devops-maturity-without-gaming" element={<MeasureDevopsMaturityWithoutGaming />} />
+        <Route path="/articles/finops-after-first-savings-win" element={<FinopsAfterFirstSavingsWin />} />
+        <Route path="/articles/cognitive-devsecops-security-that-reasons" element={<CognitiveDevsecopsSecurityThatReasons />} />
         <Route path="/articles/self-healing-pipelines" element={<SelfHealingPipelines />} />
         <Route path="/articles/devops-to-cognitiveops" element={<DevopsToCognitiveops />} />
         <Route path="/articles/team-health-check" element={<TeamHealthCheck />} />

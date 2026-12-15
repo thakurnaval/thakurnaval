@@ -19,7 +19,7 @@ This file holds the plan: priorities, status and decisions across the website, L
 | Website — Sessionize integration | ✅ Added to Talks page + WorkWithMe page |
 | LinkedIn — tagline & About | ✅ Content ready — apply manually |
 | LinkedIn — Featured section | 🔲 Not updated · [#29](https://github.com/thakurnaval/thakurnaval/issues/29) |
-| Content publishing | ✅ 13 articles live (7 Nov 2026 articles approved; "From DevOps to CognitiveOps" and "Self-Healing Pipelines" Dec 2026) — next titles in `ARTICLE_BACKLOG.md` |
+| Content publishing | ✅ 18 articles live (7 Nov 2026 articles approved; 7 in Dec 2026). The Dec 2026 batch of five uses typical examples where Naval's own were planned: swap them in when ready — next titles in `ARTICLE_BACKLOG.md` |
 | Website — brand | ✅ DevOpsism emblem as logo and favicon; profile photo at `gallery/profile.jpg`; unused images removed |
 | Newsletter issues | 🟡 Issues 1–6 drafted in `content/newsletter/` (Dec 2026) — none sent · [#22](https://github.com/thakurnaval/thakurnaval/issues/22) |
 | Conference CFP | 🔲 Not submitted · [#24](https://github.com/thakurnaval/thakurnaval/issues/24) · [#30](https://github.com/thakurnaval/thakurnaval/issues/30) |
@@ -111,13 +111,13 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 
 ## 3 — Content Publishing
 
-### Articles — 13 Published ✅
+### Articles — 18 Published ✅
 - BecomingFinOpsCertifiedPractitioner
 - CloudComputingFundamentals
 - GamifyingDevOpsPipeline
 - SecOpsBridgingTheGap
 - Nov 2026, one per toolkit (sources in `content/articles/*.md`, regenerate with `node scripts/generate-article.mjs`): BlamelessIncidentReview, ArchitectureDecisionRecords, PlatformEngineeringStrategy, BetterTechnicalReviewsAndMeetings, MonthlyFinopsCostReview, ChoosingAiUseCases, TeamHealthCheck. *(Reviewed and approved by Naval, 25 Nov 2026.)*
-- Dec 2026: DevopsToCognitiveops, SelfHealingPipelines.
+- Dec 2026: DevopsToCognitiveops, SelfHealingPipelines, CognitiveDevsecopsSecurityThatReasons, FinopsAfterFirstSavingsWin, MeasureDevopsMaturityWithoutGaming, GenaiInOperationsMistakes, AutonomySliderCodingAgents. *(The last five use typical examples; Naval's own examples, listed in the backlog's old "Needs from Naval" column, can replace them.)*
 
 ### Next Articles — Keep the Cadence
 - → Tracked in [#20](https://github.com/thakurnaval/thakurnaval/issues/20) · [#21](https://github.com/thakurnaval/thakurnaval/issues/21)

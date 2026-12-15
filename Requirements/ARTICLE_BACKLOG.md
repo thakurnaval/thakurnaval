@@ -18,10 +18,6 @@ These fill the gaps the plans name: CognitiveOps and SecOps, plus newsletter iss
 
 | # | Title | Domain | Search target | Links to | Reuse | Needs from Naval |
 |---|-------|--------|---------------|----------|-------|------------------|
-| 2 | Cognitive DevSecOps: Security That Reasons, Not Just Scans | SecOps | cognitive devsecops | /secops/cognitive-devsecops, /secops/devsecops-playbook, /secops/assessment | Book ch 6 | A pipeline security finding that a rules-only scan would have missed |
-| 3 | Why Most FinOps Efforts Fail After the First Savings Win | FinOps | finops practitioner guide | /finops/culture, /finops/30-day-guide, /explore/toolkits/finops-cost-review | NL 2 · Book ch 5 · case study | What happened after the first savings at SLB ($600K+ story) |
-| 4 | How to Measure DevOps Maturity Without Gaming the Metrics | DevOps | devops maturity model enterprise | /devops/maturity, /devops/assessment, /devops/roadmap-guide | NL 3 | A metric you saw gamed, and what replaced it |
-| 5 | What Enterprise Teams Get Wrong About GenAI in Operations | GenAI | genai enterprise operations | /genai/adoption-framework, /genai/assessment, /talks/genai-enterprise-operations-patterns | NL 5 · Book ch 7 | A GenAI pilot that stalled, and why |
 | 6 | Your Layer Is Not Where You Think It Is: 5 CognitiveOps Misdiagnoses | CognitiveOps | ai ops maturity | /cognitiveops/assessment, /cognitiveops/playbook | LinkedIn "Layer Check" series | Patterns from people who took the assessment |
 
 ## Next: Mar – May 2027
@@ -59,7 +55,6 @@ These titles respond to two practitioners: Matt Pocock's agent skills (github.co
 
 | # | Title | Built on | Search target | Links to | Needs from Naval |
 |---|-------|----------|---------------|----------|------------------|
-| 26 | The Autonomy Slider: How Much Should Your Coding Agent Decide? | Karpathy's "autonomy slider" and partial-autonomy apps (Software 3.0 talk, 2025), mapped onto the CognitiveOps layers Manual → Automated → Intelligent → Autonomous | ai coding agent autonomy | /cognitiveops, /ai-sdlc/field-guide, /cognitiveops/assessment | Where you set the slider for different kinds of work, and why |
 | 27 | Grill Before You Build: AI Coding Starts With an Interview, Not a Prompt | Pocock's `grill-me` / `grill-with-docs`: the agent questions you until the design is settled, before any code | ai requirements gathering | /ai-sdlc/requirements, /explore/toolkits/architecture-decisions | A time an agent confidently built the wrong thing |
 | 28 | Keep the Agent on a Leash: The Generation–Verification Loop | Karpathy: small increments, keep the human verify step fast. Also the verification bottleneck now that agents write most of the code | ai code review | /ai-sdlc/code-review, /ai-sdlc/testing | How your team reviews agent-written PRs; what slipped through |
 | 29 | Spec-Kit or Small Skills? How Much Process to Give Your Coding Agent | Pocock argues that process-heavy frameworks (Spec-Kit, BMAD, GSD) "take away your control"; you use Spec-Kit in your own projects | spec driven development ai | /ai-sdlc/field-guide, /ai-sdlc/requirements | Your honest experience of both: where Spec-Kit helped and where it got in the way |
@@ -103,3 +98,8 @@ Already live, so don't propose these again.
 | Team Health Check | Ways of working | Nov 2026 |
 | From DevOps to CognitiveOps: What Changes, Really? | CognitiveOps | Dec 2026 |
 | Self-Healing Pipelines: Let the Agent Fix the Build, Not Ship It | DevOps | Dec 2026 |
+| Cognitive DevSecOps: Security That Reasons, Not Just Scans | SecOps | Dec 2026 |
+| Why Most FinOps Efforts Fail After the First Savings Win | FinOps | Dec 2026 |
+| How to Measure DevOps Maturity Without Gaming the Metrics | DevOps | Dec 2026 |
+| What Enterprise Teams Get Wrong About GenAI in Operations | GenAI | Dec 2026 |
+| The Autonomy Slider: How Much Should Your Coding Agent Decide? | GenAI | Dec 2026 |
