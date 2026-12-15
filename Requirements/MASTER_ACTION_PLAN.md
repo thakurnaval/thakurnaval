@@ -19,7 +19,7 @@ This file holds the plan: priorities, status and decisions across the website, L
 | Website — Sessionize integration | ✅ Added to Talks page + WorkWithMe page |
 | LinkedIn — tagline & About | ✅ Content ready — apply manually |
 | LinkedIn — Featured section | 🔲 Not updated · [#29](https://github.com/thakurnaval/thakurnaval/issues/29) |
-| Content publishing | ✅ 12 articles live (7 Nov 2026 articles approved; "From DevOps to CognitiveOps" Dec 2026) — next titles in `ARTICLE_BACKLOG.md` |
+| Content publishing | ✅ 13 articles live (7 Nov 2026 articles approved; "From DevOps to CognitiveOps" and "Self-Healing Pipelines" Dec 2026) — next titles in `ARTICLE_BACKLOG.md` |
 | Website — brand | ✅ DevOpsism emblem as logo and favicon; profile photo at `gallery/profile.jpg`; unused images removed |
 | Newsletter issues | 🟡 Issues 1–6 drafted in `content/newsletter/` (Dec 2026) — none sent · [#22](https://github.com/thakurnaval/thakurnaval/issues/22) |
 | Conference CFP | 🔲 Not submitted · [#24](https://github.com/thakurnaval/thakurnaval/issues/24) · [#30](https://github.com/thakurnaval/thakurnaval/issues/30) |
@@ -33,7 +33,7 @@ This file holds the plan: priorities, status and decisions across the website, L
 | Website — mental models | ✅ 261 models and tools and 136 cognitive biases, each with its own page; every model page is a ready reckoner (sections + figure on 233); Tool Selector; Practitioner's 25; 7 toolkits · next: bias–model pairs [#15](https://github.com/thakurnaval/thakurnaval/issues/15), then bias pages as ready reckoners |
 | Website — CognitiveOps depth | ✅ A page per layer (`/cognitiveops/layers/*`), comparison matrix; Agentic DevOps model, gated playbook, kit interest capture (Dec 2026) · paid kit [#36](https://github.com/thakurnaval/thakurnaval/issues/36) |
 | Website — performance | ✅ Bundle split per route (Dec 2026); Lighthouse re-run [#13](https://github.com/thakurnaval/thakurnaval/issues/13) |
-| Website — tech debt | 🔲 **Next up, in this order:** one constant for the form URL [#17](https://github.com/thakurnaval/thakurnaval/issues/17) (copied in 18 files) → forms report real failures [#18](https://github.com/thakurnaval/thakurnaval/issues/18) (`no-cors` in 20 places, so failed submissions still show success and leads can be lost) · ESLint [#19](https://github.com/thakurnaval/thakurnaval/issues/19) |
+| Website — tech debt | 🟡 Done in PR #52 (Dec 2026): one constant for the form URL [#17](https://github.com/thakurnaval/thakurnaval/issues/17), and forms report real failures [#18](https://github.com/thakurnaval/thakurnaval/issues/18) · **Next up:** ESLint [#19](https://github.com/thakurnaval/thakurnaval/issues/19) |
 | Off-site — recognition and Topmate | 🔲 MVP nomination [#31](https://github.com/thakurnaval/thakurnaval/issues/31) (due now) · Top Voice [#39](https://github.com/thakurnaval/thakurnaval/issues/39) · Nasscom [#40](https://github.com/thakurnaval/thakurnaval/issues/40) · Gartner Peer Insights [#41](https://github.com/thakurnaval/thakurnaval/issues/41) · GDE, FinOps Foundation Fellow, Forbes Technology Council [#50](https://github.com/thakurnaval/thakurnaval/issues/50) · Topmate profile [#32](https://github.com/thakurnaval/thakurnaval/issues/32) |
 | Off-site — X and LinkedIn Newsletter | 🔲 Pinned CognitiveOps thread on X [#48](https://github.com/thakurnaval/thakurnaval/issues/48) · LinkedIn Newsletter mirroring the email issues [#49](https://github.com/thakurnaval/thakurnaval/issues/49) |
 | Website — premium report | 🟡 Interest capture live at `/cognitiveops/premium-report`; build on first customer request |
@@ -111,12 +111,13 @@ All 8 assessments built and live. Hub page at `/assessments` added to nav. DevOp
 
 ## 3 — Content Publishing
 
-### Articles — 12 Published ✅
+### Articles — 13 Published ✅
 - BecomingFinOpsCertifiedPractitioner
 - CloudComputingFundamentals
 - GamifyingDevOpsPipeline
 - SecOpsBridgingTheGap
 - Nov 2026, one per toolkit (sources in `content/articles/*.md`, regenerate with `node scripts/generate-article.mjs`): BlamelessIncidentReview, ArchitectureDecisionRecords, PlatformEngineeringStrategy, BetterTechnicalReviewsAndMeetings, MonthlyFinopsCostReview, ChoosingAiUseCases, TeamHealthCheck. *(Reviewed and approved by Naval, 25 Nov 2026.)*
+- Dec 2026: DevopsToCognitiveops, SelfHealingPipelines.
 
 ### Next Articles — Keep the Cadence
 - → Tracked in [#20](https://github.com/thakurnaval/thakurnaval/issues/20) · [#21](https://github.com/thakurnaval/thakurnaval/issues/21)

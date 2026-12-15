@@ -151,6 +151,7 @@ const SITEMAP_ROUTES: SitemapRoute[] = [
   { path: '/articles/gamifying-devops-pipeline',      priority: 0.8, changefreq: 'monthly' },
   { path: '/articles/secops-bridging-the-gap',        priority: 0.8, changefreq: 'monthly' },
   { path: '/articles/finops-certified-practitioner',  priority: 0.8, changefreq: 'monthly' },
+  { path: '/articles/self-healing-pipelines',   priority: 0.8, changefreq: 'monthly' },
   { path: '/articles/devops-to-cognitiveops',   priority: 0.8, changefreq: 'monthly' },
   { path: '/articles/team-health-check',   priority: 0.8, changefreq: 'monthly' },
   { path: '/articles/choosing-ai-use-cases',   priority: 0.8, changefreq: 'monthly' },
