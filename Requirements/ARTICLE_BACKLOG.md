@@ -18,16 +18,13 @@ These fill the gaps the plans name: CognitiveOps and SecOps, plus newsletter iss
 
 | # | Title | Domain | Search target | Links to | Reuse | Needs from Naval |
 |---|-------|--------|---------------|----------|-------|------------------|
-| 6 | Your Layer Is Not Where You Think It Is: 5 CognitiveOps Misdiagnoses | CognitiveOps | ai ops maturity | /cognitiveops/assessment, /cognitiveops/playbook | LinkedIn "Layer Check" series | Patterns from people who took the assessment |
+
+*All published in Dec 2026 (see Published). Write from Next.*
 
 ## Next: Mar – May 2027
 
 | # | Title | Domain | Search target | Links to | Reuse | Needs from Naval |
 |---|-------|--------|---------------|----------|-------|------------------|
-| 7 | The Hidden Cost of "Good Enough" Cloud Architecture | Architecture | cloud architecture best practices | /architecture/cloud-architecture, /architecture/assessment | NL 4 | A shortcut that became expensive a year later |
-| 8 | Threat Modelling in a Sprint: STRIDE Without the Ceremony | SecOps | shift left security framework | /secops/threat-modeling, /secops/assessment | — | A threat model you ran in under a day |
-| 9 | LLMOps in Practice: Versioning, Evaluating and Rolling Back Models | GenAI | llmops framework | /genai/llmops, /ai-sdlc/deployment | — | How you'd handle (or did handle) a bad model release |
-| 10 | Unit Economics for Engineers: Picking the One Cost Metric That Matters | FinOps | unit economics cloud | /finops/unit-economics, /finops/assessment | — | A unit cost you defined and what decision it changed |
 | 11 | The Real ROI of Well-Architected Reviews | Architecture | well-architected review | /architecture/assessment, /explore/toolkits/reviews-and-meetings | NL 6 | Findings from a review and what they saved |
 | 12 | Moving from Layer 2 to Layer 3: What It Actually Takes | CognitiveOps | devops maturity layers | /cognitiveops, /cognitiveops/assessment | Book ch 3 | Time, people and tools a Layer 2 → 3 move needed |
 
@@ -103,3 +100,8 @@ Already live, so don't propose these again.
 | How to Measure DevOps Maturity Without Gaming the Metrics | DevOps | Dec 2026 |
 | What Enterprise Teams Get Wrong About GenAI in Operations | GenAI | Dec 2026 |
 | The Autonomy Slider: How Much Should Your Coding Agent Decide? | GenAI | Dec 2026 |
+| Your Layer Is Not Where You Think It Is: 5 CognitiveOps Misdiagnoses | CognitiveOps | Dec 2026 |
+| The Hidden Cost of “Good Enough” Cloud Architecture | Architecture | Dec 2026 |
+| Threat Modelling in a Sprint: STRIDE Without the Ceremony | SecOps | Dec 2026 |
+| LLMOps in Practice: Versioning, Evaluating and Rolling Back Models | GenAI | Dec 2026 |
+| Unit Economics for Engineers: Picking the One Cost Metric That Matters | FinOps | Dec 2026 |
