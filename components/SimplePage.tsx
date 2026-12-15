@@ -27,9 +27,10 @@ const SimplePage: React.FC<SimplePageProps> = ({ title, subtitle, children, stru
       <SEO title={seoTitle} description={seoDesc} type={type} structuredData={structuredData} />
       <div className="bg-primary text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-10">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">{title}</h1>
-            <p className="text-xl text-slate-100 max-w-2xl">
+          {/* Title and subtitle share one readable width; balance stops a lone last word on the title. */}
+          <div className="max-w-4xl">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-balance">{title}</h1>
+            <p className="text-xl text-slate-100 max-w-3xl text-pretty">
               {subtitle}
             </p>
           </div>
