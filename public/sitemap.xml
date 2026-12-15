@@ -715,6 +715,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nthakur.com/articles/autonomy-slider-coding-agents</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/articles/genai-in-operations-mistakes</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/articles/measure-devops-maturity-without-gaming</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/articles/finops-after-first-savings-win</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nthakur.com/articles/cognitive-devsecops-security-that-reasons</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nthakur.com/articles/self-healing-pipelines</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
